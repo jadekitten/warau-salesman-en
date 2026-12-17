@@ -51,7 +51,35 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 
 ---
 
-## How to Build
+## Quick Patching (Recommended)
+
+A pre-built **xdelta3** binary patch (~961 KB) is included in [`patch/`](patch/):
+
+- **`patch/Warau Salesman (English Sub) (Track 1).xdelta`** — binary delta for Track 1
+- **`patch/Warau Salesman (English Sub).cue`** — matching `.cue` sheet (references patched Track 1 + untouched original Tracks 2 & 3)
+
+### How to Apply
+1. Obtain your legal Redump dump of **Warau Salesman (Japan)** (`Track 1.bin`, `Track 2.bin`, `Track 3.bin`).
+2. Apply `patch/Warau Salesman (English Sub) (Track 1).xdelta` to `Warau Salesman (Japan) (Track 1).bin` using **Delta Patcher**, **RomPatcher.js**, or the `xdelta3` CLI:
+   ```bash
+   xdelta3 -d -s "Warau Salesman (Japan) (Track 1).bin" \
+     "patch/Warau Salesman (English Sub) (Track 1).xdelta" \
+     "Warau Salesman (English Sub) (Track 1).bin"
+   ```
+3. Place `patch/Warau Salesman (English Sub).cue`, your newly created `Warau Salesman (English Sub) (Track 1).bin`, and your original `Warau Salesman (Japan) (Track 2).bin` and `Track 3.bin` in the same folder.
+4. Load **`Warau Salesman (English Sub).cue`** in **RetroArch (Genesis Plus GX)**, **MAME**, **MiSTer**, **MegaSD**, or real Sega Mega-CD hardware.
+
+### Checksums (Redump Track 1 Verification)
+
+| File | Size | SHA-256 | MD5 |
+| :--- | :---: | :--- | :--- |
+| `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `8C8FFF19860CBEC4D3C507F09DA399107741E143A7417445CDB4020FFF53B13C` | `075A65461098F94F253E51F89F40D95E` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 984,520 B | `43C4F2254ECCDE86800612ACA6EDB699B45781C250A60A262C721A9E1192DB8D` | — |
+
+---
+
+## How to Build From Source
 
 ### Prerequisites
 - Python 3.10+ with `Pillow` and `capstone`:

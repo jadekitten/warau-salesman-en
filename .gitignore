@@ -3,6 +3,7 @@
 *.BIN
 *.cue
 *.CUE
+!patch/*.cue
 *.iso
 *.ISO
 *.TSK
@@ -19,6 +20,7 @@ nvram/
 snap/
 work/extracted/
 work/engine/
+work/tools/
 work/mame_roms/
 work/mame_state/
 work/audio_wav/

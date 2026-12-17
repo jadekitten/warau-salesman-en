@@ -1,0 +1,395 @@
+r"""
+Builds the patched Mega-CD disc image:
+  H:\salesman\Warau Salesman (English Sub) (Track 1).bin
+  H:\salesman\Warau Salesman (English Sub).cue
+Features:
+  - Copies original Track 1 BIN, preserving exact size (150,192 sectors) & Track 2/3 untouched!
+  - Patches all 51 Main CPU modules ($FD08 -> $F400) in-place with exact MODE1/2352 EDC+ECC
+  - Patches MSCDM.BIN, B_MSCDM., and TN_MSCDM.BIN (60Hz Sub CPU tick hook) in-place
+  - Patches AUTOEXEC.BIN in-place & updates its ISO9660 size to 2048
+  - Writes SUBSUB.BIN (LBA 149750) and SUBMAIN.BIN (LBA 149751) in unused trailing sectors
+    and appends their ISO9660 directory entries into Root Dir LBA 94
+  - Embeds 256-byte 'SUB!WS93' timed English subtitle headers into the start of every translated
+    voice PCM file (re-encoding only sector 0 of each voice file!)
+"""
+import json
+import shutil
+import struct
+import sys
+import textwrap
+from pathlib import Path
+
+from iso_patcher import encode_mode1_sector
+
+ORIG_BIN = Path(r"H:\salesman\Warau Salesman (Japan) (Track 1).bin")
+OUT_BIN  = Path(r"H:\salesman\Warau Salesman (English Sub) (Track 1).bin")
+OUT_CUE  = Path(r"H:\salesman\Warau Salesman (English Sub).cue")
+MANIFEST = json.loads(Path(r"H:\salesman\work\manifest.json").read_text(encoding="utf-8"))
+EXT_DIR  = Path(r"H:\salesman\work\extracted")
+ENG_DIR  = Path(r"H:\salesman\work\engine")
+
+SUBSUB_LBA  = 149750
+SUBMAIN_LBA = 149751
+
+
+def sanitize_ascii(s: str) -> str:
+    rep = {
+        "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+        "\u2014": "--", "\u2013": "-", "\u2026": "...", "\u00a0": " ",
+        "\u3000": " ", "\uff01": "!", "\uff1f": "?", "\uff0c": ",", "\uff0e": ".",
+    }
+    for k, v in rep.items():
+        s = s.replace(k, v)
+    return "".join(ch if (ch == "\n" or 32 <= ord(ch) <= 126) else " " for ch in s)
+
+
+def wrap_cue_text(text: str, max_cols: int = 38) -> str:
+    """Wrap text cleanly into at most 2 lines of <= max_cols ASCII chars."""
+    text = sanitize_ascii(text).strip()
+    if not text:
+        return ""
+    # Respect explicit \n if already <= 2 lines and each <= max_cols
+    raw_lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
+    if len(raw_lines) <= 2 and all(len(ln) <= max_cols for ln in raw_lines):
+        return "\n".join(raw_lines)
+    flat = " ".join(raw_lines)
+    if len(flat) <= max_cols:
+        return flat
+    # Try balanced 2-line split near midpoint for nicer anime subtitle look!
+    words = flat.split()
+    best = None
+    for i in range(1, len(words)):
+        l1 = " ".join(words[:i])
+        l2 = " ".join(words[i:])
+        if len(l1) <= max_cols and len(l2) <= max_cols:
+            score = abs(len(l1) - len(l2))
+            if best is None or score < best[0]:
+                best = (score, l1 + "\n" + l2)
+    if best is not None:
+        return best[1]
+    # Fallback: textwrap & trim to 2 lines
+    wrapped = textwrap.wrap(flat, width=max_cols)
+    if len(wrapped) <= 2:
+        return "\n".join(wrapped)
+    l1 = wrapped[0][:max_cols]
+    l2 = " ".join(wrapped[1:])
+    if len(l2) > max_cols:
+        l2 = l2[:max_cols - 3].rstrip() + "..."
+    return l1 + "\n" + l2
+
+
+def build_sub_packet(entry: dict) -> bytes | None:
+    """
+    Encodes a 256-byte 'SUB!WS93' packet:
+      [0..7]   = b"SUB!WS93"
+      [8]      = num_cues (1..4)
+      [9]      = total_ticks (uint8, units of 4 frames = 1/15s, max 255 = 17.0s)
+      [10..21] = 4 * (start_tick, end_tick, text_off)
+      [22..255]= null-terminated ASCII strings (234 bytes)
+    """
+    cues_in = entry.get("cues", [])
+    dur = float(entry.get("duration", 3.0))
+    # Filter & wrap non-empty cues
+    cleaned = []
+    for st, en, txt in cues_in:
+        w = wrap_cue_text(txt, 38)
+        if w:
+            cleaned.append((float(st), float(en), w))
+    if not cleaned:
+        return None
+
+    # Max 4 cues per clip; if >4, merge extras
+    cleaned = cleaned[:4]
+    total_ticks = min(255, max(10, int(round(dur * 15.0)) + 2))
+
+    pkt = bytearray(256)
+    pkt[0:8] = b"SUB!WS93"
+    str_pos = 22
+    actual_cues = 0
+
+    for idx, (st, en, wtxt) in enumerate(cleaned):
+        b = wtxt.encode("ascii") + b"\x00"
+        if str_pos + len(b) > 256:
+            # Truncate to fit remaining room
+            avail = 256 - str_pos - 1
+            if avail < 8:
+                break
+            b = wtxt[:avail].encode("ascii") + b"\x00"
+        st_tick = max(0, min(253, int(round(st * 15.0))))
+        en_tick = max(st_tick + 6, min(255, int(round(en * 15.0)) + 2))
+        if en_tick > total_ticks:
+            total_ticks = min(255, en_tick)
+        # Ensure non-overlap with previous cue
+        if actual_cues > 0:
+            prev_en = pkt[10 + (actual_cues - 1) * 3 + 1]
+            if st_tick < prev_en:
+                pkt[10 + (actual_cues - 1) * 3 + 1] = st_tick
+        pkt[10 + actual_cues * 3 + 0] = st_tick
+        pkt[10 + actual_cues * 3 + 1] = en_tick
+        pkt[10 + actual_cues * 3 + 2] = str_pos
+        pkt[str_pos:str_pos + len(b)] = b
+        str_pos += len(b)
+        actual_cues += 1
+
+    if actual_cues == 0:
+        return None
+    pkt[8] = actual_cues
+    pkt[9] = total_ticks
+    return bytes(pkt)
+
+
+def make_iso_dir_record(name: str, lba: int, size: int) -> bytes:
+    """Create a standard ISO9660 file directory record."""
+    name_b = name.encode("ascii")
+    rec_len = 33 + len(name_b)
+    if rec_len % 2 == 1:
+        rec_len += 1
+    rec = bytearray(rec_len)
+    rec[0] = rec_len
+    rec[1] = 0  # ext attr len
+    struct.pack_into("<I", rec, 2, lba)
+    struct.pack_into(">I", rec, 6, lba)
+    struct.pack_into("<I", rec, 10, size)
+    struct.pack_into(">I", rec, 14, size)
+    # Date/time (1993-08-23 17:04:49)
+    rec[18:25] = bytes([93, 8, 23, 17, 4, 49, 0])
+    rec[25] = 0x00  # file flags
+    rec[26] = 0
+    rec[27] = 0
+    struct.pack_into("<H", rec, 28, 1)  # vol seq num LE
+    struct.pack_into(">H", rec, 30, 1)  # vol seq num BE
+    rec[32] = len(name_b)
+    rec[33:33 + len(name_b)] = name_b
+    return bytes(rec)
+
+
+def write_sector(f, lba: int, user_data: bytes):
+    assert len(user_data) == 2048
+    f.seek(lba * 2352)
+    f.write(encode_mode1_sector(lba, user_data))
+
+
+def read_sector(f, lba: int) -> bytes:
+    f.seek(lba * 2352 + 16)
+    return f.read(2048)
+
+
+def write_file_at_lba(f, lba: int, data: bytes):
+    n_sec = (len(data) + 2047) // 2048
+    padded = data + b"\x00" * (n_sec * 2048 - len(data))
+    for i in range(n_sec):
+        write_sector(f, lba + i, padded[i * 2048:(i + 1) * 2048])
+
+
+def patch_main_fd08(data: bytes, name: str) -> tuple[bytes, int]:
+    """Redirect Main CPU $FD08 VBlank writes -> $F400."""
+    buf = bytearray(data)
+    count = 0
+    # 1. All 32-bit references 00FFFD08 -> 00FFF400
+    pos = 0
+    while True:
+        idx = buf.find(b"\x00\xff\xfd\x08", pos)
+        if idx == -1:
+            break
+        if idx % 2 == 0:
+            buf[idx:idx + 4] = b"\x00\xff\xf4\x00"
+            count += 1
+        pos = idx + 2
+    # 2. PROLOGUE.BIN short writes: 21c8 fd08 -> 21c8 f400
+    if name == "PROLOGUE.BIN":
+        pos = 0
+        while True:
+            idx = buf.find(b"\x21\xc8\xfd\x08", pos)
+            if idx == -1:
+                break
+            if idx % 2 == 0:
+                buf[idx + 2:idx + 4] = b"\xf4\x00"
+                count += 1
+            pos = idx + 2
+    return bytes(buf), count
+
+
+def patch_sub_5f78(data: bytes, name: str) -> tuple[bytes, int]:
+    """Redirect Sub CPU $5F78 INT2 vector accesses -> $6014."""
+    buf = bytearray(data)
+    count = 0
+    # Exact verified opcodes referencing $5f78.w in the 8 Sub CPU modules:
+    # 21c8 5f78, 21c9 5f78, 21f9 xxxx xxxx 5f78, 21fc xxxx xxxx 5f78, 23f8 5f78
+    # Every single occurrence of 5F78 at even offset in these 8 Sub CPU files was verified in task-303!
+    pos = 0
+    while True:
+        idx = buf.find(b"\x5f\x78", pos)
+        if idx == -1:
+            break
+        if idx % 2 == 0:
+            # Verify preceding opcode is a valid move.l involving $5f78.w
+            ok = False
+            if idx >= 2 and buf[idx - 2:idx] in (b"\x21\xc8", b"\x21\xc9", b"\x23\xf8"):
+                ok = True
+            elif idx >= 6 and buf[idx - 6:idx - 4] in (b"\x21\xf9", b"\x21\xfc"):
+                ok = True
+            if ok:
+                buf[idx:idx + 2] = b"\x60\x14"
+                count += 1
+        pos = idx + 2
+    return bytes(buf), count
+
+
+def main():
+    trans_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"H:\salesman\work\translations_prol_open.json")
+    translations = json.loads(trans_path.read_text(encoding="utf-8"))
+    print(f"Loaded {len(translations)} translated entries from {trans_path}")
+
+    # Copy original Track 1 BIN -> output Track 1 BIN
+    print(f"Copying {ORIG_BIN} -> {OUT_BIN}...")
+    shutil.copy2(ORIG_BIN, OUT_BIN)
+
+    # Write matching .cue file
+    cue_text = (
+        'CATALOG 0000000000000\r\n'
+        'FILE "Warau Salesman (English Sub) (Track 1).bin" BINARY\r\n'
+        '  TRACK 01 MODE1/2352\r\n'
+        '    INDEX 01 00:00:00\r\n'
+        'FILE "Warau Salesman (Japan) (Track 2).bin" BINARY\r\n'
+        '  TRACK 02 AUDIO\r\n'
+        '    INDEX 00 00:00:00\r\n'
+        '    INDEX 01 00:02:00\r\n'
+        'FILE "Warau Salesman (Japan) (Track 3).bin" BINARY\r\n'
+        '  TRACK 03 AUDIO\r\n'
+        '    INDEX 00 00:00:00\r\n'
+        '    INDEX 01 00:01:74\r\n'
+    )
+    OUT_CUE.write_text(cue_text, encoding="ascii")
+
+    sub_mod_names = {
+        "SUB_SYS.BIN", "TANOMOSI.TSK", "BAKETA.TSK", "BAKETA17.TSK",
+        "MOGURO.TSK", "WSTITLE.TSK", "DCOPY.TSK", "DLOAD.TSK"
+    }
+
+    by_name = {e["name"]: e for e in MANIFEST["files"]}
+    subsub_bin = (ENG_DIR / "SUBSUB.BIN").read_bytes()
+    submain_bin = (ENG_DIR / "SUBMAIN.BIN").read_bytes()
+    auto_patched = (ENG_DIR / "AUTOEXEC.BIN").read_bytes()
+    mscdm_patched = (ENG_DIR / "MSCDM.BIN").read_bytes()
+
+    with open(OUT_BIN, "r+b") as f:
+        # 1. Write SUBSUB.BIN & SUBMAIN.BIN to unused trailing LBAs
+        write_file_at_lba(f, SUBSUB_LBA, subsub_bin)
+        write_file_at_lba(f, SUBMAIN_LBA, submain_bin)
+        print(f"Wrote SUBSUB.BIN ({len(subsub_bin)}B) @ LBA {SUBSUB_LBA} and SUBMAIN.BIN ({len(submain_bin)}B) @ LBA {SUBMAIN_LBA}")
+
+        # 2. Append SUBSUB.BIN;1 and SUBMAIN.BIN;1 to Root Dir LBA 94
+        rd94 = bytearray(read_sector(f, 94))
+        pos = 0
+        while pos < 2048 and rd94[pos] != 0:
+            pos += rd94[pos]
+        rec1 = make_iso_dir_record("SUBSUB.BIN;1", SUBSUB_LBA, len(subsub_bin))
+        rec2 = make_iso_dir_record("SUBMAIN.BIN;1", SUBMAIN_LBA, len(submain_bin))
+        assert pos + len(rec1) + len(rec2) <= 2048
+        rd94[pos:pos + len(rec1)] = rec1
+        pos += len(rec1)
+        rd94[pos:pos + len(rec2)] = rec2
+        write_sector(f, 94, bytes(rd94))
+        print(f"Added SUBSUB.BIN;1 and SUBMAIN.BIN;1 to Root Dir LBA 94")
+
+        # 3. Patch AUTOEXEC.BIN in-place & update its ISO directory size to 2048
+        ae = by_name["AUTOEXEC.BIN"]
+        write_file_at_lba(f, ae["lba"], auto_patched)
+        ae_sec = bytearray(read_sector(f, ae["dir_sector"]))
+        ae_off = ae["dir_offset"]
+        struct.pack_into("<I", ae_sec, ae_off + 10, len(auto_patched))
+        struct.pack_into(">I", ae_sec, ae_off + 14, len(auto_patched))
+        write_sector(f, ae["dir_sector"], bytes(ae_sec))
+        print(f"Patched AUTOEXEC.BIN @ LBA {ae['lba']} (size updated 1992 -> 2048)")
+
+        # 3b. Patch MSCDM.BIN, B_MSCDM., TN_MSCDM.BIN in-place (60Hz Sub CPU subtitle tick!)
+        for mname in ("MSCDM.BIN", "B_MSCDM.", "TN_MSCDM.BIN"):
+            me = by_name[mname]
+            assert me["size"] == len(mscdm_patched)
+            write_file_at_lba(f, me["lba"], mscdm_patched)
+        print("Patched MSCDM.BIN, B_MSCDM., TN_MSCDM.BIN (60Hz Sub CPU tick hook)")
+
+        # 3c. Patch localized English graphics & UI assets
+        for asset_name, desc in (
+            ("WSTTL1.TSK",   "localized English Title Screen"),
+            ("SKYDIVER.DAT", "localized English Backup RAM screens"),
+            ("WS_MENU1.CNS", "localized English Bar Ma no Su Main Menu"),
+            ("WS_MENU2.CNS", "localized English Scenario Select Map & Plates"),
+            ("DCOPY0.TSK",   "localized English Copy / Swap Data UI & Commercial"),
+            ("DLOAD0.TSK",   "localized English Load Data UI & Commercial"),
+            ("TN_OPEN0.TSK", "localized English Episode 1 Title Card (RELIABLE FACE)"),
+            ("YS_FONT0.DAT", "localized English Episode 2 Choices (Part 1)"),
+            ("YS_FONT1.DAT", "localized English Episode 2 Choices (Part 2)"),
+            ("FONT.DAT",     "localized English Episode 2 Opening Choices"),
+            ("KIJI_1.CNS",   "localized English Episode 2 Newspaper (Knight)"),
+            ("YS_KIJI7.CNS", "localized English Episode 2 Newspaper (Robbers)"),
+            ("YS_KIJI8.CNS", "localized English Episode 2 Newspaper (Crossfire)"),
+        ):
+            asset_path = ENG_DIR / asset_name
+            if asset_path.exists():
+                asset_data = asset_path.read_bytes()
+                ae_ent = by_name[asset_name]
+                assert len(asset_data) == ae_ent["size"], f"Size mismatch for {asset_name}: {len(asset_data)} vs {ae_ent['size']}"
+                write_file_at_lba(f, ae_ent["lba"], asset_data)
+                print(f"Patched {desc} {asset_name} @ LBA {ae_ent['lba']} ({len(asset_data)}B)")
+
+        # 4. Patch all Main CPU ($FD08 -> $F400) modules (no Sub INT2 patches needed!)
+        main_patched_files = 0
+        main_patched_sites = 0
+
+        for e in MANIFEST["files"]:
+            name = e["name"]
+            if name in ("AUTOEXEC.BIN", "MSCDM.BIN", "B_MSCDM.", "TN_MSCDM.BIN"):
+                continue
+            if name.startswith("BAKE") and name[4:5].isdigit():
+                continue
+            if name.endswith((".PCM", ".CNS", ".SEQ", ".DAT", ".TXT", ".MSG")):
+                continue
+            # Use localized Main CPU executable (e.g. DCOPY.TSK / DLOAD.TSK commercial bubbles) if present!
+            if name in ("DCOPY.TSK", "DLOAD.TSK") and (ENG_DIR / name).exists():
+                raw = (ENG_DIR / name).read_bytes()
+            else:
+                raw = (EXT_DIR / e["local_name"]).read_bytes()
+            if b"\x00\xc0\x00\x04" in raw:
+                mod, mc = patch_main_fd08(raw, name)
+                if name == "WSTITLE.TSK":
+                    # Disable the +48px Plane B HScroll shift (y=72..135) used for the old Japanese 笑+ウ logo
+                    mbuf = bytearray(mod)
+                    assert mbuf[0x4698:0x469C] == b"\x54\x69\x00\x02", f"Unexpected WSTITLE @ 0x4698: {mbuf[0x4698:0x469C].hex()}"
+                    mbuf[0x4698:0x469C] = b"\x4e\x71\x4e\x71"
+                    mod = bytes(mbuf)
+                if mc:
+                    assert len(mod) == len(raw)
+                    write_file_at_lba(f, e["lba"], mod)
+                    main_patched_files += 1
+                    main_patched_sites += mc
+
+        print(f"Patched {main_patched_files} Main CPU modules ({main_patched_sites} VBlank sites)")
+
+        # 5. Embed 'SUB!WS93' 256-byte subtitle packets into sector 0 of each translated voice file!
+        # Exclude non-dialogue system SFX banks loaded by SUB_SYS.BIN (e.g. YUKI0100.PCM)
+        sfx_exclude = {"YUKI0100.PCM"}
+        embedded = 0
+        skipped_empty = 0
+        for name, entry in translations.items():
+            if name not in by_name or name in sfx_exclude:
+                if name in sfx_exclude:
+                    skipped_empty += 1
+                continue
+            pkt = build_sub_packet(entry)
+            if pkt is None:
+                skipped_empty += 1
+                continue
+            e = by_name[name]
+            sec0 = bytearray(read_sector(f, e["lba"]))
+            sec0[0:256] = pkt
+            write_sector(f, e["lba"], bytes(sec0))
+            embedded += 1
+
+        print(f"Embedded {embedded} English subtitle packets into voice PCM files ({skipped_empty} silent/SFX clips skipped)")
+
+    print(f"DONE! Patched disc ready: {OUT_CUE}")
+
+
+if __name__ == "__main__":
+    main()

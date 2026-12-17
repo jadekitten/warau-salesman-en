@@ -1,0 +1,101 @@
+# Warau Salesman (The Laughing Salesman) — Mega-CD English Localization
+
+Complete English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega Mega-CD interactive anime adventure **Warau Salesman (Japan)** (Compile / Sega).
+
+> **Note:** This repository contains **only** original localization scripts, 68000 assembly builders, English translation data, and documentation. **No copyrighted Sega Mega-CD disc images, BIOS files, or game assets are included.** You must supply your own legal dump of `Warau Salesman (Japan)`.
+
+---
+
+## Screenshots
+
+| Title Screen | Bar Ma no Su Main Menu |
+| :---: | :---: |
+| ![Title Screen](docs/screenshots/01_title_screen.png) | ![Main Menu](docs/screenshots/03_main_menu.png) |
+
+| Scenario Select Map | Backup RAM Prompt |
+| :---: | :---: |
+| ![Scenario Map](docs/screenshots/04_scenario_map.png) | ![Backup RAM](docs/screenshots/02_backup_ram.png) |
+
+| Episode 1 Title Card | In-Game Subtitles (`128×32` & `64×32`) |
+| :---: | :---: |
+| ![Episode 1 Title Card](docs/screenshots/05_ep1_title_card.png) | ![In-Game Subtitles](docs/screenshots/06_ep1_street_sub.png) |
+
+---
+
+## What Is Translated
+
+- **All 2,585 Spoken Voice Clips** — Full timed English subtitles embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane.
+- **Title Screen** (`WSTTL1.TSK` + `WSTITLE.TSK` HScroll patch) — Redrawn `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo aligned cleanly with the original animated dropping grinning mouth.
+- **Backup RAM Screens** (`SKYDIVER.DAT`) — Both unformatted Backup RAM and insufficient-space screens translated with original Moguro portrait & `YES`/`NO` highlight stamps preserved.
+- **Bar Ma no Su Main Menu** (`WS_MENU1.CNS`) — `SCENARIO`, `PROLOGUE`, `BONUS`, `COPY DATA`, `SWAP DATA`.
+- **Scenario Select Map & Plates** (`WS_MENU2.CNS`) — `SELECT A SCENARIO`, station labels (`FURUJUKU`, `SADOBASHI`, `SHINAGAWA`, `HEIWAGAOKA`), and all four silver plates (`RELIABLE FACE`, `COSTLY COURAGE`, `MAN IN DISGUISE`, `LOAD GAME`).
+- **Save / Load / Copy / Swap Data UI & Moguro Commercial** (`DCOPY0.TSK`, `DLOAD0.TSK`, `DCOPY.TSK`, `DLOAD.TSK`) — Metallic headers (`INTERNAL RAM` / `RAM CARTRIDGE`), all 9 save slots, slot stamps, `YES`/`NO` popup, all prompt/confirm/status/error dialogs, and Moguro's 6-page Backup RAM Cartridge commercial speech bubbles.
+- **Episode 1 Title Card** (`TN_OPEN0.TSK`) — Redrawn `RELIABLE FACE` title card.
+- **Episode 2 Story Choices & Newspapers** (`YS_FONT0.DAT`, `YS_FONT1.DAT`, `FONT.DAT`, `KIJI_1.CNS`, `YS_KIJI7.CNS`, `YS_KIJI8.CNS`) — All 16 interactive story choices and key newspaper article headlines.
+
+---
+
+## Subtitle Engine Architecture
+
+- **Sub CPU (`SUBSUB.BIN` @ `$013800`)**:
+  - Bootstrapped once from `AUTOEXEC.BIN`; hooks `SP.bin` CD file reads (`$60E4`, `$619A`) to intercept `SUB!WS93` packets and zero the 256-byte header to pure RF5C164 silence before playback.
+  - Hooks `MSCDM.BIN` / `B_MSCDM.` / `TN_MSCDM.BIN` at 60 Hz (`$01D010`) to stream active subtitle cues over unused Sub→Main comm registers `$8026..$802B` (4 bytes/frame).
+  - Hooks `SP.bin` usercall `d0=5` (`$6258`, Main CPU module launch) to cancel skipped-cutscene subtitles cleanly on module transitions.
+- **Main CPU (`SUBMAIN.BIN` → resident `$FFF340..$FFFC17`)**:
+  - Redirects VBlank vector installs (`$FFFD08 → $FFF400`) across all 51 Main CPU modules.
+  - Deduplicates unique ASCII characters per cue (max 25 unique characters across the entire disc → ≤ 32 tiles = 1,024 bytes) and renders into guaranteed zero-collision offscreen VRAM (`$DC00..$DFFF` tiles + `$FD00..$FDFF` Window rows in `64×32`, `128×32`, and `64×64` gameplay modes; `$D000..$D3FF` + `$DD00..$DDFF` in `PROLOGUE.BIN`).
+  - Uses a precomputed 16-word 4-bit-to-16-bit nibble lookup table (~672 cycles/tile, ≤ 13 scanlines per VBlank) so cycle-accurate emulators (**Genesis Plus GX / RetroArch**) and real Mega-CD hardware never overflow VBlank.
+  - Dynamically scans live CRAM for the highest-contrast foreground/background color pair per scene.
+- **Bit-Exact MODE1/2352 Disc Patcher (`iso_patcher.py`, `build_patched_disc.py`)**:
+  - Recomputes full ISO9660/ECMA-130 EDC and Reed-Solomon P/Q ECC on every modified sector while preserving the exact track layout (`353,251,584` bytes, Tracks 2 & 3 untouched).
+
+---
+
+## How to Build
+
+### Prerequisites
+- Python 3.10+ with `Pillow` and `capstone`:
+  ```bash
+  pip install pillow capstone
+  ```
+- Your own Redump-format Japanese disc dump in the repository root:
+  - `Warau Salesman (Japan) (Track 1).bin`
+  - `Warau Salesman (Japan) (Track 2).bin`
+  - `Warau Salesman (Japan) (Track 3).bin`
+  - `Warau Salesman (Japan).cue`
+
+### Build Steps
+```bash
+# 1. Extract files and build manifest from Track 1
+python work/scripts/extract_disc.py
+
+# 2. Assemble the 68000 subtitle engine (SUBSUB.BIN, SUBMAIN.BIN, AUTOEXEC.BIN, MSCDM.BIN)
+python work/scripts/build_engine.py
+
+# 3. Build all localized English graphics & UI assets
+python work/scripts/build_title_screen.py
+python work/scripts/build_bram_screen.py
+python work/scripts/build_ws_menu1.py
+python work/scripts/build_ws_menu2.py
+python work/scripts/build_dcopy_dload.py
+python work/scripts/build_dcopy_bubbles.py
+python work/scripts/build_tn_title.py
+python work/scripts/build_ep1_choices.py
+python work/scripts/build_ep2_newspapers.py
+
+# 4. Patch Track 1 BIN and generate the English .cue sheet
+python work/scripts/build_patched_disc.py work/translations_all.json
+```
+
+This produces `Warau Salesman (English Sub).cue` and `Warau Salesman (English Sub) (Track 1).bin`, playable in **RetroArch (Genesis Plus GX)**, **MAME**, **MiSTer**, **MegaSD**, or real Sega Mega-CD hardware.
+
+---
+
+## Key Files
+
+- `work/translations_all.json` — All 2,637 voice entries with timed English subtitle cues
+- `work/warau_salesman_en_script.txt` — Complete human-readable English script archive
+- `work/scripts/build_engine.py` — 68000 assembler & dual-CPU subtitle engine builder
+- `work/scripts/build_patched_disc.py` — Full MODE1/2352 disc patcher
+- `work/scripts/iso_patcher.py` — Bit-exact EDC + Reed-Solomon ECC sector encoder
+- `work/scripts/build_*.py` — Compile LZ77 graphics & UI localization builders

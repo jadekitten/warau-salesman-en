@@ -1,0 +1,44 @@
+# Copyrighted disc images, ROMs, BIOS, and extracted game files
+*.bin
+*.BIN
+*.cue
+*.CUE
+*.iso
+*.ISO
+*.TSK
+*.CNS
+*.DAT
+*.PCM
+*.SEQ
+*.wav
+*.mp3
+
+# Emulator state and temporary build/verification artifacts
+cfg/
+nvram/
+snap/
+work/extracted/
+work/engine/
+work/mame_roms/
+work/mame_state/
+work/audio_wav/
+work/batches/
+work/transcripts*/
+work/bug_hunt*/
+work/ui_audit/
+work/snaps*/
+work/final_verify/
+work/bram_inspect/
+work/title_verify/
+work/title_inspect/
+work/trans_batches/
+work/transcript_shards/
+work/translations_prol_open.json
+work/manifest.json
+*.log
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

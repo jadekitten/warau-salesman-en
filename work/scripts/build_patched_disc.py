@@ -236,7 +236,7 @@ def patch_sub_5f78(data: bytes, name: str) -> tuple[bytes, int]:
 
 
 def main():
-    trans_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"H:\salesman\work\translations_prol_open.json")
+    trans_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"H:\salesman\work\translations_all.json")
     translations = json.loads(trans_path.read_text(encoding="utf-8"))
     print(f"Loaded {len(translations)} translated entries from {trans_path}")
 

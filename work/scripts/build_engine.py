@@ -637,23 +637,26 @@ def build_submain() -> bytes:
     r.bcs("lut_outer")
 
     # Select collision-free VRAM slot:
-    #   All gameplay modules (SAT=$BC00, HS=$B800, 64x32/128x32/64x64):
-    #     tile_base=$06E0 ($DC00..$DFFF, 32 tiles), Window=$F000 ($FD00..$FDFF)
-    #   PROLOGUE.BIN / SUB_SYS (SAT=$F800, HS=$FC00):
-    #     tile_base=$0680 ($D000..$D3FF, 32 tiles), Window=$D000 ($DD00..$DDFF)
+    #   1) All 50 gameplay modules (SAT=$BC00, HS=$B800, 64x32/128x32/64x64):
+    #        tile_base=$06E0 ($DC00..$DFFF), Window=$F000 (Rows 26-27=$FD00..$FDFF)
+    #   2) PROLOGUE.BIN / SUB_SYS (SAT=$F800, HS=$FC00, Reg $0B=$00 full-screen HScroll = 4B @ $FC00..$FC03!):
+    #        Pattern tiles can reach $BFFF (3-char bar scene) and Plane A/B dynamically swap
+    #        between A=$C000/B=$E000 (64x64) and A=$A000/B=$C000 (128x32/64x64).
+    #        In ALL modes:
+    #          - $F400..$F7FF (tile_base=$07A0, 32 tiles) is 100% FREE (above p080's 12-tile sprite at $F000..$F17F,
+    #            offscreen Plane B rows 40-47 when B=$E000, unused gap when B=$C000, strictly below SAT=$F800!)
+    #          - $FD00..$FDFF (Window=$F000, Rows 26-27) is 100% FREE inside unused HScroll tail $FC04..$FFFF!
     r.dw(0x31FC, 0x06E0, 0xF41A)
     r.dw(0x31FC, 0x833C, 0xF41C)
-    r.dw(0x31FC, 0x7D00, 0xF41E)
+    r.dw(0x31FC, 0xFD00, 0xF41E)            # win_r26_addr = full 16-bit VRAM addr ($FD00)!
     r.dw(0x0CB9); r.dl(0x6000006E); r.dl(0x00FF0000)
-    r.beq("use_slot_d")
+    r.beq("use_prologue_slot")
     r.dw(0x0CB8); r.dl(0x0020047A); r.dw(0xF400)
-    r.beq("use_slot_d")
+    r.beq("use_prologue_slot")
     r.dw(0x0CB8); r.dl(0x00FF047A); r.dw(0xF400)
     r.bne("slot_done")
-    r.label("use_slot_d")
-    r.dw(0x31FC, 0x0680, 0xF41A)
-    r.dw(0x31FC, 0x8334, 0xF41C)
-    r.dw(0x31FC, 0x5D00, 0xF41E)
+    r.label("use_prologue_slot")
+    r.dw(0x31FC, 0x07A0, 0xF41A)            # tile_base=$07A0 ($F400..$F7FF), Window stays $F000 ($FD00..$FDFF)!
     r.label("slot_done")
 
     # Hide old bar during 2-3 frame upload & arm upload_state = 1 (uploads start NEXT VBlank!)
@@ -702,7 +705,7 @@ def build_submain() -> bytes:
     r.dw(0x3004); r.dw(0x5340)              # d0 = d4 - 1
     r.dw(0x7200); r.dw(0x1232, 0x0000)      # d1 = uniq_chars[d4-1]
     r.dw(0x0401, 0x0020); r.dw(0xE749)      # (ch - 0x20) * 8
-    r.dw(0x41F8, 0xF920); r.dw(0xD0C1)      # a0 = font glyph ptr
+    r.dw(0x41F8, 0xF950); r.dw(0xD0C1)      # a0 = font glyph ptr
 
     r.dw(0x7407)                            # 8 rows
     r.label("row_loop")
@@ -764,12 +767,22 @@ def build_submain() -> bytes:
     r.dw(0x2F38, 0xF400)
     r.dw(0x4E75)
 
-    # ===== Helper: set_vram_tile (d1 = tile_id in $0600..$07FF) & set_vram_cmd (d0 = hi word) =====
+    # ===== Helper: set_vram_tile (d1 = any tile_id) & set_vram_cmd (d0 = any 16-bit VRAM addr!) =====
     r.label("set_vram_tile")
-    r.dw(0x3001); r.dw(0xEB48)              # d0 = tile_id << 5
-    r.dw(0x0240, 0x3FFF); r.dw(0x0040, 0x4000)
+    r.dw(0x3001); r.dw(0xEB48)              # d0 = tile_id << 5 (16-bit VRAM addr!)
     r.label("set_vram_cmd")
-    r.dw(0x4840); r.dw(0x303C, 0x0003); r.dw(0x2A80)
+    # Convert any 16-bit VRAM addr in d0 -> VDP VRAM WRITE longword and write to (a5)!
+    # Preserves d1..d7 and a0..a6 (uses d0 + stack temp only? Wait: d1 is safe to clobber after set_vram_tile,
+    # and in up_finish_map d1 is unused! Let's verify: in bg_tile_loop d1 is reloaded, in up_tile_loop d1 is reloaded,
+    # in up_finish_map d1 is completely unused!)
+    r.dw(0x3200)                            # move.w d0, d1
+    r.dw(0x0240, 0x3FFF)                    # andi.w #$3FFF, d0
+    r.dw(0x0040, 0x4000)                    # ori.w  #$4000, d0  (CD1..0 = 01 VRAM WRITE)
+    r.dw(0x4840)                            # swap d0
+    r.dw(0xE559)                            # rol.w #2, d1       (A15..A14 -> bits 1..0)
+    r.dw(0x0241, 0x0003)                    # andi.w #3, d1
+    r.dw(0x3001)                            # move.w d1, d0      (low word = A15..A14!)
+    r.dw(0x2A80)                            # move.l d0, (a5)
     r.dw(0x4E75)
 
     # ===== Helper: write_win_row (a0=text, d0=len, d2=blank_attr, d3=pal_attr_base, a6=$C00000) =====
@@ -847,8 +860,8 @@ def build_submain() -> bytes:
     res_code = r.finalize()
     while len(res_code) % 4 != 0:
         res_code += b"\x00"
-    print(f"Main CPU resident code size: {len(res_code)} bytes (max 1272 bytes, $FFF428..$FFF{0x428+len(res_code):03X})")
-    assert len(res_code) <= 0x4F8, f"Resident code too big: {len(res_code)}"
+    print(f"Main CPU resident code size: {len(res_code)} bytes (max 1320 bytes, $FFF428..$FFF{0x428+len(res_code):03X})")
+    assert len(res_code) <= 0x528, f"Resident code too big: {len(res_code)}"
 
     # Verify clean disassembly with Capstone!
     md = Cs(CS_ARCH_M68K, CS_MODE_M68K_000)
@@ -871,8 +884,8 @@ def build_submain() -> bytes:
     inst.dw(0x43F8, 0xF428)
     inst.dw(0x303C, (len(res_code) // 4) - 1)
     inst.label("copy_res"); inst.dw(0x22D8); inst.dbra(0, "copy_res")
-    # Copy font (760B = 190 longs) -> $FFF920
-    inst.dw(0x43F8, 0xF920)
+    # Copy font (760B = 190 longs) -> $FFF950
+    inst.dw(0x43F8, 0xF950)
     inst.dw(0x303C, (len(font_bytes) // 4) - 1)
     inst.label("copy_font"); inst.dw(0x22D8); inst.dbra(0, "copy_font")
     # Hook VBlank ($FD08 -> $FFF428, save original -> $FFF400 & last_vbl $FFF422)

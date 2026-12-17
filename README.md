@@ -41,9 +41,9 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
   - Bootstrapped once from `AUTOEXEC.BIN`; hooks `SP.bin` CD file reads (`$60E4`, `$619A`) to intercept `SUB!WS93` packets and zero the 256-byte header to pure RF5C164 silence before playback.
   - Hooks `MSCDM.BIN` / `B_MSCDM.` / `TN_MSCDM.BIN` at 60 Hz (`$01D010`) to stream active subtitle cues over unused Sub→Main comm registers `$8026..$802B` (4 bytes/frame).
   - Hooks `SP.bin` usercall `d0=5` (`$6258`, Main CPU module launch) to cancel skipped-cutscene subtitles cleanly on module transitions.
-- **Main CPU (`SUBMAIN.BIN` → resident `$FFF340..$FFFC17`)**:
+- **Main CPU (`SUBMAIN.BIN` → resident `$FFF340..$FFFC47`)**:
   - Redirects VBlank vector installs (`$FFFD08 → $FFF400`) across all 51 Main CPU modules.
-  - Deduplicates unique ASCII characters per cue (max 25 unique characters across the entire disc → ≤ 32 tiles = 1,024 bytes) and renders into guaranteed zero-collision offscreen VRAM (`$DC00..$DFFF` tiles + `$FD00..$FDFF` Window rows in `64×32`, `128×32`, and `64×64` gameplay modes; `$D000..$D3FF` + `$DD00..$DDFF` in `PROLOGUE.BIN`).
+  - Deduplicates unique ASCII characters per cue (max 25 unique characters across the entire disc → ≤ 32 tiles = 1,024 bytes) and renders into guaranteed zero-collision offscreen VRAM (`$DC00..$DFFF` tiles + `$FD00..$FDFF` Window rows in `64×32`, `128×32`, and `64×64` gameplay modes; `$F400..$F7FF` tiles + `$FD00..$FDFF` Window rows in `PROLOGUE.BIN`).
   - Uses a precomputed 16-word 4-bit-to-16-bit nibble lookup table (~672 cycles/tile, ≤ 13 scanlines per VBlank) so cycle-accurate emulators (**Genesis Plus GX / RetroArch**) and real Mega-CD hardware never overflow VBlank.
   - Dynamically scans live CRAM for the highest-contrast foreground/background color pair per scene.
 - **Bit-Exact MODE1/2352 Disc Patcher (`iso_patcher.py`, `build_patched_disc.py`)**:
@@ -74,8 +74,8 @@ A pre-built **xdelta3** binary patch (~961 KB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `8C8FFF19860CBEC4D3C507F09DA399107741E143A7417445CDB4020FFF53B13C` | `075A65461098F94F253E51F89F40D95E` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 984,520 B | `43C4F2254ECCDE86800612ACA6EDB699B45781C250A60A262C721A9E1192DB8D` | — |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `6A743367188E85341883FB3C133A35ED1F87BA95C6A7EDB47C3B99DD17D5BE9E` | `B0EDC77FEC9E0AAFA579AEDB5C75A3B2` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 984,518 B | `15A8B786AF346BFC3ADD2AF323AF06D6F8A4ECEC2071629FD2A3E761597CFFB2` | `16E93CEED42B145551AAA15056BE937F` |
 
 ---
 

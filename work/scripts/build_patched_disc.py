@@ -259,7 +259,7 @@ def main():
         '    INDEX 00 00:00:00\r\n'
         '    INDEX 01 00:01:74\r\n'
     )
-    OUT_CUE.write_text(cue_text, encoding="ascii")
+    OUT_CUE.write_bytes(cue_text.encode("ascii"))
 
     sub_mod_names = {
         "SUB_SYS.BIN", "TANOMOSI.TSK", "BAKETA.TSK", "BAKETA17.TSK",
@@ -317,11 +317,14 @@ def main():
             ("WS_MENU2.CNS", "localized English Scenario Select Map & Plates"),
             ("DCOPY0.TSK",   "localized English Copy / Swap Data UI & Commercial"),
             ("DLOAD0.TSK",   "localized English Load Data UI & Commercial"),
-            ("TN_OPEN0.TSK", "localized English Episode 1 Title Card (RELIABLE FACE)"),
+            ("TN_OPEN0.TSK", "localized English Episode 1 Title Card & Character Bio (RELIABLE FACE)"),
+            ("YS_OP_02.CNS", "localized English Episode 2 Title Card & Character Bio (COSTLY COURAGE)"),
+            ("B_GR000.",     "localized English Episode 3 Title Card & Character Bio (MAN IN DISGUISE)"),
             ("YS_FONT0.DAT", "localized English Episode 2 Choices (Part 1)"),
             ("YS_FONT1.DAT", "localized English Episode 2 Choices (Part 2)"),
             ("FONT.DAT",     "localized English Episode 2 Opening Choices"),
             ("KIJI_1.CNS",   "localized English Episode 2 Newspaper (Knight)"),
+            ("YS_KIJI4.CNS", "localized English Episode 2 Newspaper Collage (Hero Clippings)"),
             ("YS_KIJI7.CNS", "localized English Episode 2 Newspaper (Robbers)"),
             ("YS_KIJI8.CNS", "localized English Episode 2 Newspaper (Crossfire)"),
             ("HAIKEI12.CNS", "localized English Prologue Business Card (Held)"),

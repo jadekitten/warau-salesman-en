@@ -24,14 +24,14 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 
 ## What Is Translated
 
-- **All 2,592 Spoken Voice Clips** — Full timed English subtitles embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane.
+- **All 2,757 Spoken Voice Clips** — Full timed English subtitles (including every spoken dialogue line, vocal reaction, Episode 3 opening monologue `B_OPV06.`, `OPEN0023.`, and Episode 3 karaoke singing lines) embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane.
 - **Title Screen** (`WSTTL1.TSK` + `WSTITLE.TSK` HScroll patch) — Redrawn `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo aligned cleanly with the original animated dropping grinning mouth.
 - **Backup RAM Screens** (`SKYDIVER.DAT`) — Both unformatted Backup RAM and insufficient-space screens translated with original Moguro portrait & `YES`/`NO` highlight stamps preserved.
 - **Bar Ma no Su Main Menu** (`WS_MENU1.CNS`) — `SCENARIO`, `PROLOGUE`, `BONUS`, `COPY DATA`, `SWAP DATA`.
 - **Scenario Select Map & Plates** (`WS_MENU2.CNS`) — `SELECT A SCENARIO`, station labels (`FURUJUKU`, `SADOBASHI`, `SHINAGAWA`, `HEIWAGAOKA`), and all four silver plates (`RELIABLE FACE`, `COSTLY COURAGE`, `MAN IN DISGUISE`, `LOAD GAME`).
 - **Save / Load / Copy / Swap Data UI & Moguro Commercial** (`DCOPY0.TSK`, `DLOAD0.TSK`, `DCOPY.TSK`, `DLOAD.TSK`) — Metallic headers (`INTERNAL RAM` / `RAM CARTRIDGE`), all 9 save slots, slot stamps, `YES`/`NO` popup, all prompt/confirm/status/error dialogs, and Moguro's 6-page Backup RAM Cartridge commercial speech bubbles.
-- **Episode 1 Title Card** (`TN_OPEN0.TSK`) — Redrawn `RELIABLE FACE` title card.
-- **Episode 2 Story Choices & Newspapers** (`YS_FONT0.DAT`, `YS_FONT1.DAT`, `FONT.DAT`, `KIJI_1.CNS`, `YS_KIJI7.CNS`, `YS_KIJI8.CNS`) — All 16 interactive story choices and key newspaper article headlines.
+- **All 3 Episode Title Cards & Character Intro Cards** (`TN_OPEN0.TSK`, `YS_OP_02.CNS`, `B_GR000.`) — Redrawn glowing English title cards (`RELIABLE FACE`, `COSTLY COURAGE`, `MAN IN DISGUISE`) and character bio overlays (`Yusuke Tanomo (41) / Department Chief`, `Isamu Kumai (24) / Illustrator`, `Kin'ichi Isobe (36) / Salaryman`).
+- **Episode 2 Story Choices & All 4 Newspapers** (`YS_FONT0.DAT`, `YS_FONT1.DAT`, `FONT.DAT`, `KIJI_1.CNS`, `YS_KIJI4.CNS`, `YS_KIJI7.CNS`, `YS_KIJI8.CNS`) — All 16 interactive story choices and every newspaper article & hero-clipping collage headline.
 - **Prologue Business Card & Ending Title Logo** (`HAIKEI12.CNS`, `HAIKEI19.CNS`, `WS_TITLE.CNS`) — Redrawn Moguro business card (`FUKUZO MOGURO — Filling the Emptiness in Your Heart ♡`) both held in Moguro's hand and resting on the bar counter, plus the end-of-Prologue `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo card and copyright line with the animated grinning mouth preserved.
 
 ---
@@ -54,7 +54,7 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 
 ## Quick Patching (Recommended)
 
-A pre-built **xdelta3** binary patch (~978 KB) is included in [`patch/`](patch/):
+A pre-built **xdelta3** binary patch (~1.1 MB) is included in [`patch/`](patch/):
 
 - **`patch/Warau Salesman (English Sub) (Track 1).xdelta`** — binary delta for Track 1
 - **`patch/Warau Salesman (English Sub).cue`** — matching `.cue` sheet (references patched Track 1 + untouched original Tracks 2 & 3)
@@ -75,8 +75,8 @@ A pre-built **xdelta3** binary patch (~978 KB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `CE255BFC9475AF5B3542A84AEC4710D6A72BB650C28E7163AAB9438ABBD1C390` | `2491344ED48D1E9BF641FD8DACF026B2` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 1,001,356 B | `FE42F6E643F3A509FF828A9EAECF89D383E69BEBC5F81DE8FF56E09A544CFFDA` | `01749E0DE4B92ABBBB1364B02C1A1788` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `B3C146C5D5F7372D188C319E6DE7B1AC3161517F6BC73F8D8D7ED3292C9416E6` | `A7D47D17B97E68832364CCF0081B8D6E` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 1,125,752 B | `C00E60E92478DC32DDCDBD3CCCAAB0E6D0C3E36D559F64585473FD8C78FCADD5` | `AC92D28B053897C1E49C01F4890FC44C` |
 
 ---
 
@@ -108,7 +108,7 @@ python work/scripts/build_ws_menu1.py
 python work/scripts/build_ws_menu2.py
 python work/scripts/build_dcopy_dload.py
 python work/scripts/build_dcopy_bubbles.py
-python work/scripts/build_tn_title.py
+python work/scripts/build_episode_intros.py
 python work/scripts/build_ep1_choices.py
 python work/scripts/build_ep2_newspapers.py
 python work/scripts/build_prologue_cards.py
@@ -124,7 +124,7 @@ This produces `Warau Salesman (English Sub).cue` and `Warau Salesman (English Su
 
 ## Key Files
 
-- `work/translations_all.json` — All 2,637 voice entries with timed English subtitle cues
+- `work/translations_all.json` — All 2,788 voice entries (2,757 subtitled spoken clips) with timed English subtitle cues
 - `work/warau_salesman_en_script.txt` — Complete human-readable English script archive
 - `work/scripts/build_engine.py` — 68000 assembler & dual-CPU subtitle engine builder
 - `work/scripts/build_patched_disc.py` — Full MODE1/2352 disc patcher

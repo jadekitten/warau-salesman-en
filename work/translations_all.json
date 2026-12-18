@@ -791,7 +791,14 @@
   },
   "BAKE0076.": {
     "duration": 2.09,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        1.9,
+        "Yikes!"
+      ]
+    ],
+    "jp": "ひぇーっ！"
   },
   "BAKE0077.": {
     "duration": 5.49,
@@ -915,7 +922,14 @@
   },
   "BAKE0086.": {
     "duration": 5.21,
-    "cues": []
+    "cues": [
+      [
+        0.0,
+        4.7,
+        "Oh-ho-ho-ho-ho!"
+      ]
+    ],
+    "jp": "うっほっほっほっほ！"
   },
   "BAKE0087.": {
     "duration": 3.41,
@@ -1604,7 +1618,14 @@
   },
   "BAKE0145.": {
     "duration": 3.75,
-    "cues": []
+    "cues": [
+      [
+        0.8,
+        2.8,
+        "Welcome!"
+      ]
+    ],
+    "jp": "いらっしゃーい！"
   },
   "BAKE0146.": {
     "duration": 2.61,
@@ -3198,7 +3219,14 @@
   },
   "BAKE0299.": {
     "duration": 4.79,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        4.1,
+        "No way!\nI'm still gonna drink!"
+      ]
+    ],
+    "jp": "冗談じゃねえ、まだまだ飲むぜ！"
   },
   "BAKE0300.": {
     "duration": 7.14,
@@ -3707,7 +3735,14 @@
   },
   "BAKE0342.": {
     "duration": 3.71,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        3.1,
+        "Ooo-ho-ho-ho-ho!"
+      ]
+    ],
+    "jp": "うっほっほっほっほ！"
   },
   "BAKE0343.": {
     "duration": 5.99,
@@ -3721,7 +3756,14 @@
   },
   "BAKE0344.": {
     "duration": 3.28,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        2.7,
+        "O-Oh, excuse me!"
+      ]
+    ],
+    "jp": "こ、こりゃどうも失礼！"
   },
   "BAKE0345.": {
     "duration": 5.49,
@@ -6425,11 +6467,25 @@
   },
   "BAKE0599.": {
     "duration": 1.69,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        1.3,
+        "*Gulp!*"
+      ]
+    ],
+    "jp": "グビッ！"
   },
   "BAKE0600.": {
     "duration": 2.51,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        2.0,
+        "That hits the spot!"
+      ]
+    ],
+    "jp": "効くーっ！"
   },
   "BAKE0601.": {
     "duration": 2.98,
@@ -6788,7 +6844,14 @@
   },
   "BAKE0633.": {
     "duration": 3.39,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        2.9,
+        "What a stylish business card!"
+      ]
+    ],
+    "jp": "かっこいい名刺ですこと！"
   },
   "BAKE0634.": {
     "duration": 6.31,
@@ -9102,7 +9165,14 @@
   },
   "BAKE0859.": {
     "duration": 4.83,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        4.6,
+        "Mr. Shibume!\nGive me your autograph!"
+      ]
+    ],
+    "jp": "しぶめさーん！サインしてー！"
   },
   "BAKE0860.": {
     "duration": 3.16,
@@ -9431,15 +9501,36 @@
   },
   "BAKE0889.": {
     "duration": 2.21,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        2.0,
+        "*Crunch, crunch*"
+      ]
+    ],
+    "jp": "ポリ、ポリ"
   },
   "BAKE0890.": {
     "duration": 1.85,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        1.65,
+        "*Crunch, crunch*"
+      ]
+    ],
+    "jp": "パリ、パリ"
   },
   "BAKE0891.": {
     "duration": 2.64,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        2.4,
+        "*Crunch, crunch, chomp!*"
+      ]
+    ],
+    "jp": "カリ、カリ、ガリ"
   },
   "BAKE0892.": {
     "duration": 5.14,
@@ -9458,7 +9549,19 @@
   },
   "BAKE0893.": {
     "duration": 6.42,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        2.8,
+        "Mmm..."
+      ],
+      [
+        2.8,
+        6.2,
+        "Ahh! Delicious!"
+      ]
+    ],
+    "jp": "んっ、んー…ぷはー！うまい！"
   },
   "BAKE0894.": {
     "duration": 4.99,
@@ -9507,7 +9610,14 @@
   },
   "BAKE0897.": {
     "duration": 6.7,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        6.4,
+        "You are my sweetheart..."
+      ]
+    ],
+    "jp": "あんた　あたしの　いい人"
   },
   "BAKE0898.": {
     "duration": 5.87,
@@ -9526,11 +9636,25 @@
   },
   "BAKE0899.": {
     "duration": 9.47,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        9.2,
+        "Once we part,\nit's goodbye..."
+      ]
+    ],
+    "jp": "別れたら　さようならね"
   },
   "BAKE0900.": {
     "duration": 9.58,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        9.3,
+        "Even if we part,\nit's bye-bye..."
+      ]
+    ],
+    "jp": "別れても　バイバイね"
   },
   "BAKE0901.": {
     "duration": 5.85,
@@ -9574,7 +9698,19 @@
   },
   "BAKE0905.": {
     "duration": 11.05,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        5.2,
+        "Just a moment, don't move!"
+      ],
+      [
+        5.2,
+        10.7,
+        "Regrets are, woman of my life..."
+      ]
+    ],
+    "jp": "Just a moment 動かないでよ 後悔は woman of my life"
   },
   "BAKE0908.": {
     "duration": 5.46,
@@ -9593,7 +9729,14 @@
   },
   "BAKE0909.": {
     "duration": 6.89,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        6.6,
+        "Crazy on your mind,\nfeeling it every day..."
+      ]
+    ],
+    "jp": "Crazy on your mind 毎日感じてる"
   },
   "BAKE0911.": {
     "duration": 8.45,
@@ -10347,7 +10490,14 @@
   },
   "BAKE0973.": {
     "duration": 2.98,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        2.8,
+        "*Gulp, gulp*"
+      ]
+    ],
+    "jp": "ゴクッ、ゴクッ"
   },
   "BAKE0974.": {
     "duration": 2.55,
@@ -10961,7 +11111,14 @@
   },
   "BAKE1034.": {
     "duration": 4.16,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        3.9,
+        "Eeeek!"
+      ]
+    ],
+    "jp": "ひゃあああ！"
   },
   "BAKE1035.": {
     "duration": 5.85,
@@ -11410,7 +11567,14 @@
   },
   "BAKE1074.": {
     "duration": 1.91,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        1.7,
+        "I'm so happy!"
+      ]
+    ],
+    "jp": "嬉しい！"
   },
   "BAKE1075.": {
     "duration": 4.29,
@@ -12269,7 +12433,14 @@
   },
   "BAKE1171.": {
     "duration": 2.15,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        1.9,
+        "T-Thief!"
+      ]
+    ],
+    "jp": "ど、泥棒！"
   },
   "BAKE1172.": {
     "duration": 6.36,
@@ -13613,7 +13784,19 @@
   },
   "BAKE1296.": {
     "duration": 4.93,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        1.65,
+        "N-No!"
+      ],
+      [
+        1.75,
+        4.65,
+        "*hic* I got caught!"
+      ]
+    ],
+    "jp": "だ、だめ！ひっく…捕まっちゃったわ！"
   },
   "BAKE1297.": {
     "duration": 3.39,
@@ -14697,7 +14880,14 @@
   },
   "BAKE1395.": {
     "duration": 2.51,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        2.15,
+        "I'm so happy!"
+      ]
+    ],
+    "jp": "うれしい！"
   },
   "BAKE1396.": {
     "duration": 3.56,
@@ -15761,7 +15951,19 @@
   },
   "BAKE1497.": {
     "duration": 10.28,
-    "cues": []
+    "cues": [
+      [
+        0.25,
+        5.45,
+        "Stay by my side from now on..."
+      ],
+      [
+        5.55,
+        9.75,
+        "I need you."
+      ]
+    ],
+    "jp": "これからも 隣にいて I need you"
   },
   "BAKE1498.": {
     "duration": 2.69,
@@ -17715,7 +17917,14 @@
   },
   "BAKE1678.": {
     "duration": 2.34,
-    "cues": []
+    "cues": [
+      [
+        0.15,
+        2.05,
+        "Hmm..."
+      ]
+    ],
+    "jp": "うぅーん…"
   },
   "BAKE1679.": {
     "duration": 5.21,
@@ -18178,19 +18387,20 @@
     ]
   },
   "B_OPV06.": {
-    "duration": 10.43,
+    "duration": 10.49,
     "cues": [
       [
-        0.14,
-        4.54,
-        "Allow me to fill that emptiness\nin your heart."
+        0.1,
+        4.9,
+        "I will fill the emptiness in\nthe hearts of people like you."
       ],
       [
-        4.54,
-        9.44,
-        "No, I won't charge you a single\npenny."
+        5.5,
+        10.2,
+        "No, I won't take a single\nyen from you."
       ]
-    ]
+    ],
+    "jp": "そんな皆さんの心のスキマをお埋めいたします。いいえ、お金は一銭もいただきません。"
   },
   "B_V0016.": {
     "duration": 8.71,
@@ -18682,14 +18892,15 @@
     ]
   },
   "OPEN0023.": {
-    "duration": 5.2,
+    "duration": 5.24,
     "cues": [
       [
         0.4,
-        2.5,
-        "DOON!!"
+        4.2,
+        "DOOOON!!"
       ]
-    ]
+    ],
+    "jp": "ドーーーン！！"
   },
   "OPEN0023.PCM": {
     "duration": 5.2,
@@ -29949,5 +30160,1595 @@
         "Ow!"
       ]
     ]
+  },
+  "BAKE0010.": {
+    "duration": 5.75,
+    "cues": []
+  },
+  "BAKE0041.": {
+    "duration": 2.63,
+    "cues": [
+      [
+        0.6,
+        2.0,
+        "Yikes!"
+      ]
+    ],
+    "jp": "ひゃあ！"
+  },
+  "BAKE0046.": {
+    "duration": 1.75,
+    "cues": [
+      [
+        0.1,
+        1.0,
+        "Ah!"
+      ]
+    ],
+    "jp": "あっ！"
+  },
+  "BAKE0055.": {
+    "duration": 1.58,
+    "cues": [
+      [
+        0.1,
+        0.9,
+        "Eek!"
+      ]
+    ],
+    "jp": "ひっ！"
+  },
+  "BAKE0065.": {
+    "duration": 2.8,
+    "cues": [
+      [
+        0.0,
+        2.2,
+        "H-H-Hold on!"
+      ]
+    ],
+    "jp": "ちょ、ちょ、ちょっと！"
+  },
+  "BAKE0131.": {
+    "duration": 2.89,
+    "cues": [
+      [
+        0.2,
+        2.4,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "ああああーっ！"
+  },
+  "BAKE0135.": {
+    "duration": 3.42,
+    "cues": [
+      [
+        0.2,
+        2.9,
+        "Eeeeek!"
+      ]
+    ],
+    "jp": "ひゃああああっ！"
+  },
+  "BAKE0140.": {
+    "duration": 4.03,
+    "cues": [
+      [
+        0.2,
+        3.3,
+        "Aaaaah!"
+      ]
+    ],
+    "jp": "きゃああああっ！"
+  },
+  "BAKE0166.": {
+    "duration": 3.75,
+    "cues": [
+      [
+        0.2,
+        3.0,
+        "Ha-ha! Ha..."
+      ]
+    ],
+    "jp": "はっはぁ！はっ…"
+  },
+  "BAKE0170.": {
+    "duration": 2.25,
+    "cues": [
+      [
+        0.3,
+        1.8,
+        "I'm Anna."
+      ]
+    ],
+    "jp": "アンナよ！"
+  },
+  "BAKE0186.": {
+    "duration": 2.46,
+    "cues": [
+      [
+        0.2,
+        2.0,
+        "Ahhh!"
+      ]
+    ],
+    "jp": "あ〜ん！"
+  },
+  "BAKE0191.": {
+    "duration": 2.25,
+    "cues": [
+      [
+        0.2,
+        1.8,
+        "Here goes!"
+      ]
+    ],
+    "jp": "それじゃ！"
+  },
+  "BAKE0194.": {
+    "duration": 4.39,
+    "cues": [
+      [
+        0.4,
+        3.7,
+        "Mmm! Delicious!"
+      ]
+    ],
+    "jp": "はぁ〜、おいしいわ！"
+  },
+  "BAKE0197.": {
+    "duration": 3.1,
+    "cues": [
+      [
+        0.2,
+        2.5,
+        "I feel great!"
+      ]
+    ],
+    "jp": "いい気分だわ！"
+  },
+  "BAKE0215.": {
+    "duration": 2.25,
+    "cues": [
+      [
+        0.2,
+        1.8,
+        "Eek!"
+      ]
+    ],
+    "jp": "ひぃーっ！"
+  },
+  "BAKE0216.": {
+    "duration": 2.25,
+    "cues": [
+      [
+        0.1,
+        1.8,
+        "Aaah!"
+      ]
+    ],
+    "jp": "きゃーっ！"
+  },
+  "BAKE0219.": {
+    "duration": 1.93,
+    "cues": [
+      [
+        0.2,
+        1.6,
+        "Welcome back!"
+      ]
+    ],
+    "jp": "おかえり！"
+  },
+  "BAKE0236.": {
+    "duration": 3.03,
+    "cues": [
+      [
+        0.2,
+        2.4,
+        "Eeek!"
+      ]
+    ],
+    "jp": "きゃああっ！"
+  },
+  "BAKE0241.": {
+    "duration": 2.4,
+    "cues": [
+      [
+        0.2,
+        1.9,
+        "Eeeek!"
+      ]
+    ],
+    "jp": "ひぃーっ！"
+  },
+  "BAKE0246.": {
+    "duration": 2.08,
+    "cues": [
+      [
+        0.1,
+        1.8,
+        "Awesome!"
+      ]
+    ],
+    "jp": "サイコーっ！"
+  },
+  "BAKE0267.": {
+    "duration": 3.16,
+    "cues": [
+      [
+        0.4,
+        2.6,
+        "Gaaah!"
+      ]
+    ],
+    "jp": "うわああっ！"
+  },
+  "BAKE0275.": {
+    "duration": 3.87,
+    "cues": [
+      [
+        0.3,
+        3.2,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "ぎゃあああーっ！"
+  },
+  "BAKE0328.": {
+    "duration": 4.56,
+    "cues": [
+      [
+        0.3,
+        3.7,
+        "Good work today, Papa!"
+      ]
+    ],
+    "jp": "パパ、ご苦労ちゃん！"
+  },
+  "BAKE0331.": {
+    "duration": 1.7,
+    "cues": [
+      [
+        0.1,
+        1.4,
+        "Meow!"
+      ]
+    ],
+    "jp": "ニャーオ！"
+  },
+  "BAKE0367.": {
+    "duration": 1.88,
+    "cues": [
+      [
+        0.2,
+        1.3,
+        "Found it!"
+      ]
+    ],
+    "jp": "あった！"
+  },
+  "BAKE0376.": {
+    "duration": 3.23,
+    "cues": [
+      [
+        0.2,
+        2.6,
+        "Good night!"
+      ]
+    ],
+    "jp": "おやすみなさい！"
+  },
+  "BAKE0418.": {
+    "duration": 1.29,
+    "cues": [
+      [
+        0.2,
+        0.9,
+        "Oh!"
+      ]
+    ],
+    "jp": "あっ！"
+  },
+  "BAKE0423.": {
+    "duration": 2.8,
+    "cues": [
+      [
+        0.2,
+        2.2,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "きゃーっ！"
+  },
+  "BAKE0513.": {
+    "duration": 2.11,
+    "cues": [
+      [
+        0.1,
+        1.7,
+        "Eek!"
+      ]
+    ],
+    "jp": "ひぃっ！"
+  },
+  "BAKE0527.": {
+    "duration": 4.05,
+    "cues": [
+      [
+        0.2,
+        3.6,
+        "S-Someone help me!!"
+      ]
+    ],
+    "jp": "だ、誰か助けてくれーっ！"
+  },
+  "BAKE0534.": {
+    "duration": 2.41,
+    "cues": [
+      [
+        0.2,
+        1.9,
+        "Cheers!"
+      ]
+    ],
+    "jp": "カンパーイ！"
+  },
+  "BAKE0642.": {
+    "duration": 1.7,
+    "cues": [
+      [
+        0.1,
+        1.4,
+        "Ahhh..."
+      ]
+    ],
+    "jp": "はぁ〜…"
+  },
+  "BAKE0645.": {
+    "duration": 1.76,
+    "cues": [
+      [
+        0.1,
+        1.4,
+        "Ahhh..."
+      ]
+    ],
+    "jp": "あぁ〜…"
+  },
+  "BAKE0651.": {
+    "duration": 1.7,
+    "cues": [
+      [
+        0.2,
+        1.2,
+        "Yes!"
+      ]
+    ],
+    "jp": "はい！"
+  },
+  "BAKE0661.": {
+    "duration": 0.94,
+    "cues": [
+      [
+        0.2,
+        0.8,
+        "Oh..."
+      ]
+    ],
+    "jp": "あ…"
+  },
+  "BAKE0674.": {
+    "duration": 1.59,
+    "cues": [
+      [
+        0.2,
+        1.2,
+        "Hehe!"
+      ]
+    ],
+    "jp": "あはっ"
+  },
+  "BAKE0690.": {
+    "duration": 2.31,
+    "cues": [
+      [
+        0.2,
+        2.1,
+        "Hee-hee-hee!"
+      ]
+    ],
+    "jp": "えへへへへ"
+  },
+  "BAKE0728.": {
+    "duration": 2.36,
+    "cues": [
+      [
+        0.2,
+        2.1,
+        "Hyaaah!"
+      ]
+    ],
+    "jp": "どりゃあ！"
+  },
+  "BAKE0730.": {
+    "duration": 1.54,
+    "cues": [
+      [
+        0.15,
+        1.35,
+        "Whoa!"
+      ]
+    ],
+    "jp": "どわっ！"
+  },
+  "BAKE0752.": {
+    "duration": 3.4,
+    "cues": [
+      [
+        0.15,
+        3.15,
+        "Oh, it really is!"
+      ]
+    ],
+    "jp": "あ、本当だー！"
+  },
+  "BAKE0754.": {
+    "duration": 2.48,
+    "cues": [
+      [
+        0.15,
+        2.25,
+        "Shake my hand!"
+      ]
+    ],
+    "jp": "握手してー！"
+  },
+  "BAKE0760.": {
+    "duration": 2.12,
+    "cues": [
+      [
+        0.15,
+        1.9,
+        "Thank you!"
+      ]
+    ],
+    "jp": "ありがとう！"
+  },
+  "BAKE0762.": {
+    "duration": 2.76,
+    "cues": [
+      [
+        0.15,
+        2.55,
+        "Thank you so much!"
+      ]
+    ],
+    "jp": "ありがとうございます！"
+  },
+  "BAKE0767.": {
+    "duration": 2.35,
+    "cues": [
+      [
+        0.15,
+        2.15,
+        "I'm so happy!"
+      ]
+    ],
+    "jp": "嬉しいー！"
+  },
+  "BAKE0775.": {
+    "duration": 3.05,
+    "cues": [
+      [
+        0.15,
+        2.85,
+        "Oh! Look over there!"
+      ]
+    ],
+    "jp": "はっ！あんなとこにいるわ！"
+  },
+  "BAKE0777.": {
+    "duration": 4.52,
+    "cues": [
+      [
+        0.15,
+        4.3,
+        "Mr. Shibume!\nWait for me!"
+      ]
+    ],
+    "jp": "しぶめさーん！待ってよー！"
+  },
+  "BAKE0779.": {
+    "duration": 3.7,
+    "cues": [
+      [
+        0.15,
+        3.45,
+        "Kyaaaah!"
+      ]
+    ],
+    "jp": "きゃあああ！あああ！"
+  },
+  "BAKE0822.": {
+    "duration": 3.08,
+    "cues": [
+      [
+        0.15,
+        2.85,
+        "What's going on?\nBye-bye!"
+      ]
+    ],
+    "jp": "どういうことなの！バイバイ！"
+  },
+  "BAKE0846.": {
+    "duration": 6.73,
+    "cues": [
+      [
+        0.2,
+        6.45,
+        "Encore! Encore!\nEncore! Encore!"
+      ]
+    ],
+    "jp": "アンコール！アンコール！アンコール！アンコール！"
+  },
+  "BAKE0854.": {
+    "duration": 4.28,
+    "cues": [
+      [
+        0.2,
+        4.0,
+        "Whaaat?!\nNo way!"
+      ]
+    ],
+    "jp": "ええー！？そんなー！"
+  },
+  "BAKE0858.": {
+    "duration": 3.03,
+    "cues": [
+      [
+        0.15,
+        2.8,
+        "Aha! Found you!"
+      ]
+    ],
+    "jp": "はっ！見つけた！"
+  },
+  "BAKE0863.": {
+    "duration": 2.12,
+    "cues": [
+      [
+        0.15,
+        1.9,
+        "Eeeek!"
+      ]
+    ],
+    "jp": "ひいいい！"
+  },
+  "BAKE0907.": {
+    "duration": 10.2,
+    "cues": [
+      [
+        0.2,
+        3.8,
+        "Aah! Amazing!"
+      ],
+      [
+        3.8,
+        9.9,
+        "Encore! Encore!\nEncore! Encore!"
+      ]
+    ],
+    "jp": "ああー！素敵ー！アンコール！アンコール！アンコール！アンコール！"
+  },
+  "BAKE1006.": {
+    "duration": 3.03,
+    "cues": [
+      [
+        0.2,
+        2.7,
+        "Ngh..."
+      ]
+    ],
+    "jp": "んっ…"
+  },
+  "BAKE1014.": {
+    "duration": 2.08,
+    "cues": [
+      [
+        0.2,
+        1.85,
+        "Whew..."
+      ]
+    ],
+    "jp": "はぁ…"
+  },
+  "BAKE1033.": {
+    "duration": 1.93,
+    "cues": [
+      [
+        0.15,
+        1.7,
+        "Eek!"
+      ]
+    ],
+    "jp": "ひぃっ！"
+  },
+  "BAKE1080.": {
+    "duration": 1.8,
+    "cues": [
+      [
+        0.15,
+        1.6,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "あああ！"
+  },
+  "BAKE1085.": {
+    "duration": 3.43,
+    "cues": [
+      [
+        0.15,
+        3.2,
+        "Kyaaah!\nHelp me!"
+      ]
+    ],
+    "jp": "きゃああ！助けてー！"
+  },
+  "BAKE1094.": {
+    "duration": 0.53,
+    "cues": [
+      [
+        0.05,
+        0.48,
+        "Huh?!"
+      ]
+    ],
+    "jp": "えっ！"
+  },
+  "BAKE1116.": {
+    "duration": 1.3,
+    "cues": [
+      [
+        0.15,
+        1.15,
+        "Yes!"
+      ]
+    ],
+    "jp": "はーい！"
+  },
+  "BAKE1117.": {
+    "duration": 1.01,
+    "cues": [
+      [
+        0.1,
+        0.9,
+        "Oh!"
+      ]
+    ],
+    "jp": "あっ！"
+  },
+  "BAKE1124.": {
+    "duration": 2.6,
+    "cues": [
+      [
+        0.15,
+        2.4,
+        "Oh, it really is!"
+      ]
+    ],
+    "jp": "ああっ！本当だ！"
+  },
+  "BAKE1128.": {
+    "duration": 1.2,
+    "cues": [
+      [
+        0.1,
+        1.05,
+        "Oh!"
+      ]
+    ],
+    "jp": "おっ！"
+  },
+  "BAKE1129.": {
+    "duration": 2.21,
+    "cues": [
+      [
+        0.15,
+        2.0,
+        "Give me your autograph!"
+      ]
+    ],
+    "jp": "サインして！"
+  },
+  "BAKE1130.": {
+    "duration": 1.92,
+    "cues": [
+      [
+        0.15,
+        1.7,
+        "Me too!"
+      ]
+    ],
+    "jp": "あたしもー！"
+  },
+  "BAKE1136.": {
+    "duration": 2.69,
+    "cues": [
+      [
+        0.15,
+        2.45,
+        "Oh, thank you!"
+      ]
+    ],
+    "jp": "あっ！ありがとう！"
+  },
+  "BAKE1139.": {
+    "duration": 3.9,
+    "cues": [
+      [
+        0.15,
+        3.65,
+        "Ahaha!\nYay, I got a handshake!"
+      ]
+    ],
+    "jp": "あはは！あー、握手してもらっちゃった！"
+  },
+  "BAKE1140.": {
+    "duration": 2.55,
+    "cues": [
+      [
+        0.15,
+        2.35,
+        "Shake my hand too!"
+      ]
+    ],
+    "jp": "あたしも握手ー！"
+  },
+  "BAKE1142.": {
+    "duration": 3.08,
+    "cues": [
+      [
+        0.15,
+        2.75,
+        "I did it! I'm so happy!"
+      ]
+    ],
+    "jp": "やったー！嬉しい！"
+  },
+  "BAKE1145.": {
+    "duration": 2.12,
+    "cues": [
+      [
+        0.1,
+        1.85,
+        "Thank you very much."
+      ]
+    ],
+    "jp": "ありがとうございました。"
+  },
+  "BAKE1161.": {
+    "duration": 1.01,
+    "cues": [
+      [
+        0.05,
+        0.75,
+        "Eek!"
+      ]
+    ],
+    "jp": "きゃっ！"
+  },
+  "BAKE1208.": {
+    "duration": 1.73,
+    "cues": [
+      [
+        0.15,
+        1.45,
+        "Phew..."
+      ]
+    ],
+    "jp": "ふぅ…"
+  },
+  "BAKE1233.": {
+    "duration": 0.82,
+    "cues": [
+      [
+        0.05,
+        0.65,
+        "Eek!"
+      ]
+    ],
+    "jp": "きゃっ！"
+  },
+  "BAKE1266.": {
+    "duration": 5.0,
+    "cues": [
+      [
+        0.15,
+        2.1,
+        "Waaah!"
+      ],
+      [
+        2.25,
+        4.7,
+        "Y-You scared me!"
+      ]
+    ],
+    "jp": "うわあああっ！た、たまがった！"
+  },
+  "BAKE1292.": {
+    "duration": 1.65,
+    "cues": [
+      [
+        0.1,
+        1.4,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "ああああっ！"
+  },
+  "BAKE1293.": {
+    "duration": 2.76,
+    "cues": [
+      [
+        0.15,
+        2.45,
+        "Y-You bastard!"
+      ]
+    ],
+    "jp": "こ、この野郎！"
+  },
+  "BAKE1323.": {
+    "duration": 1.15,
+    "cues": [
+      [
+        0.15,
+        0.9,
+        "Hyah!"
+      ]
+    ],
+    "jp": "えいっ！"
+  },
+  "BAKE1364.": {
+    "duration": 2.31,
+    "cues": [
+      [
+        0.15,
+        2.05,
+        "*Yawn*..."
+      ]
+    ],
+    "jp": "はあああ…"
+  },
+  "BAKE1368.": {
+    "duration": 1.15,
+    "cues": [
+      [
+        0.1,
+        0.85,
+        "Huh?!"
+      ]
+    ],
+    "jp": "えっ！？"
+  },
+  "BAKE1481.": {
+    "duration": 2.35,
+    "cues": [
+      [
+        0.15,
+        2.05,
+        "Ahhh..."
+      ]
+    ],
+    "jp": "あーん…"
+  },
+  "BAKE1548.": {
+    "duration": 2.02,
+    "cues": [
+      [
+        0.1,
+        1.65,
+        "Y-Yes!"
+      ]
+    ],
+    "jp": "はっ、はい！"
+  },
+  "BAKE1629.": {
+    "duration": 3.23,
+    "cues": [
+      [
+        0.1,
+        2.95,
+        "Aaaaaah!"
+      ]
+    ],
+    "jp": "ああああああっ！"
+  },
+  "BAKE1668.": {
+    "duration": 4.57,
+    "cues": [
+      [
+        0.15,
+        2.15,
+        "Whoa, I'm so happy!"
+      ],
+      [
+        2.15,
+        4.25,
+        "Thank you so much!"
+      ]
+    ],
+    "jp": "うわー嬉しい！ありがとうございます！"
+  },
+  "B_V03591.": {
+    "duration": 0.96,
+    "cues": []
+  },
+  "B_V09061.": {
+    "duration": 0.14,
+    "cues": []
+  },
+  "B_V14961.": {
+    "duration": 0.19,
+    "cues": []
+  },
+  "TANO0005.PCM": {
+    "duration": 2.76,
+    "cues": [
+      [
+        0.2,
+        2.35,
+        "It's electrifying!"
+      ]
+    ],
+    "jp": "しびれちゃう〜！"
+  },
+  "TANO0041.PCM": {
+    "duration": 2.78,
+    "cues": [
+      [
+        0.15,
+        2.4,
+        "Ugh... *sigh*"
+      ]
+    ],
+    "jp": "あっ…うぅーん…"
+  },
+  "TANO0188.PCM": {
+    "duration": 1.67,
+    "cues": [
+      [
+        0.15,
+        1.25,
+        "Hmph!"
+      ]
+    ],
+    "jp": "ふんっ！"
+  },
+  "TANO0231.PCM": {
+    "duration": 1.93,
+    "cues": []
+  },
+  "TANO0235.PCM": {
+    "duration": 1.5,
+    "cues": [
+      [
+        0.15,
+        0.9,
+        "Yeah!"
+      ]
+    ],
+    "jp": "うんっ！"
+  },
+  "TANO0237.PCM": {
+    "duration": 2.14,
+    "cues": [
+      [
+        0.15,
+        1.75,
+        "Yes!"
+      ]
+    ],
+    "jp": "はーい！"
+  },
+  "TANO0243.PCM": {
+    "duration": 2.25,
+    "cues": [
+      [
+        0.15,
+        1.85,
+        "Yes!"
+      ]
+    ],
+    "jp": "はーい！"
+  },
+  "TANO0507.PCM": {
+    "duration": 1.84,
+    "cues": [
+      [
+        0.15,
+        1.45,
+        "No way!"
+      ]
+    ],
+    "jp": "そんな！"
+  },
+  "TANO0513.PCM": {
+    "duration": 1.75,
+    "cues": [
+      [
+        0.1,
+        1.5,
+        "Eeeek!"
+      ]
+    ],
+    "jp": "きゃあああっ！"
+  },
+  "TANO2068.PCM": {
+    "duration": 0.49,
+    "cues": []
+  },
+  "TANO2071.PCM": {
+    "duration": 1.87,
+    "cues": []
+  },
+  "TANO2089.PCM": {
+    "duration": 2.74,
+    "cues": []
+  },
+  "TANO2091.PCM": {
+    "duration": 1.05,
+    "cues": []
+  },
+  "TANO2093.PCM": {
+    "duration": 0.27,
+    "cues": []
+  },
+  "TANO2097.PCM": {
+    "duration": 2.35,
+    "cues": [
+      [
+        0.15,
+        2.05,
+        "...it feels like."
+      ]
+    ],
+    "jp": "…みたいだ"
+  },
+  "TANO2099.PCM": {
+    "duration": 0.42,
+    "cues": []
+  },
+  "TANO2101.PCM": {
+    "duration": 0.07,
+    "cues": []
+  },
+  "TANO2103.PCM": {
+    "duration": 0.07,
+    "cues": []
+  },
+  "YUKI0013.PCM": {
+    "duration": 1.49,
+    "cues": [
+      [
+        0.1,
+        1.3,
+        "Eeeek!"
+      ]
+    ],
+    "jp": "ひぃぃっ！"
+  },
+  "YUKI0015.PCM": {
+    "duration": 2.19,
+    "cues": [
+      [
+        0.1,
+        1.85,
+        "Waaah!"
+      ]
+    ],
+    "jp": "うわあああっ！"
+  },
+  "YUKI0018.PCM": {
+    "duration": 2.19,
+    "cues": [
+      [
+        0.1,
+        1.95,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "きゃああああっ！"
+  },
+  "YUKI0021.PCM": {
+    "duration": 0.88,
+    "cues": [
+      [
+        0.05,
+        0.65,
+        "Ah!"
+      ]
+    ],
+    "jp": "あっ！"
+  },
+  "YUKI0022.PCM": {
+    "duration": 1.08,
+    "cues": [
+      [
+        0.0,
+        1.08,
+        "Eek!"
+      ]
+    ],
+    "jp": "キャッ！"
+  },
+  "YUKI0023.PCM": {
+    "duration": 1.05,
+    "cues": [
+      [
+        0.0,
+        1.05,
+        "Eek!"
+      ]
+    ],
+    "jp": "キャー！"
+  },
+  "YUKI0026.PCM": {
+    "duration": 2.63,
+    "cues": [
+      [
+        0.0,
+        2.63,
+        "Somebody help!"
+      ]
+    ],
+    "jp": "誰かー！"
+  },
+  "YUKI0056.PCM": {
+    "duration": 1.31,
+    "cues": [
+      [
+        0.0,
+        1.31,
+        "Huh?!"
+      ]
+    ],
+    "jp": "えっ！？"
+  },
+  "YUKI0061.PCM": {
+    "duration": 3.07,
+    "cues": [
+      [
+        0.0,
+        3.07,
+        "Wow, how lovely!"
+      ]
+    ],
+    "jp": "わあ、素敵！"
+  },
+  "YUKI0064.PCM": {
+    "duration": 2.72,
+    "cues": [
+      [
+        0.0,
+        2.72,
+        "Whoa!"
+      ]
+    ],
+    "jp": "あれー！"
+  },
+  "YUKI0068.PCM": {
+    "duration": 2.28,
+    "cues": [
+      [
+        0.0,
+        2.28,
+        "Whoa!"
+      ]
+    ],
+    "jp": "あれー！"
+  },
+  "YUKI0080.PCM": {
+    "duration": 2.28,
+    "cues": [
+      [
+        0.0,
+        2.28,
+        "Whoa!"
+      ]
+    ],
+    "jp": "あれー！"
+  },
+  "YUKI0081.PCM": {
+    "duration": 3.07,
+    "cues": [
+      [
+        0.0,
+        3.07,
+        "What?!"
+      ]
+    ],
+    "jp": "なにーっ！？"
+  },
+  "YUKI0095.PCM": {
+    "duration": 2.28,
+    "cues": [
+      [
+        0.0,
+        2.28,
+        "Wait!"
+      ]
+    ],
+    "jp": "待てー！"
+  },
+  "YUKI0098.PCM": {
+    "duration": 1.23,
+    "cues": [
+      [
+        0.0,
+        1.23,
+        "Ah!"
+      ]
+    ],
+    "jp": "はっ！"
+  },
+  "YUKI0102.PCM": {
+    "duration": 2.45,
+    "cues": [
+      [
+        0.0,
+        2.45,
+        "Agh! Ow!"
+      ]
+    ],
+    "jp": "ああっ、痛っ！"
+  },
+  "YUKI0114.PCM": {
+    "duration": 3.16,
+    "cues": [
+      [
+        0.0,
+        3.16,
+        "Uh... W-wait!"
+      ]
+    ],
+    "jp": "うっ…ちょっ、ちょっと！"
+  },
+  "YUKI0126.PCM": {
+    "duration": 2.1,
+    "cues": [
+      [
+        0.0,
+        2.1,
+        "You're under arrest!"
+      ]
+    ],
+    "jp": "逮捕する！"
+  },
+  "YUKI0142.PCM": {
+    "duration": 1.93,
+    "cues": [
+      [
+        0.0,
+        1.93,
+        "Eeek!"
+      ]
+    ],
+    "jp": "ひーっ！"
+  },
+  "YUKI0245.PCM": {
+    "duration": 2.29,
+    "cues": [
+      [
+        0.0,
+        2.29,
+        "Eeek!"
+      ]
+    ],
+    "jp": "ひーっ！"
+  },
+  "YUKI0249.PCM": {
+    "duration": 1.84,
+    "cues": [
+      [
+        0.0,
+        1.84,
+        "Hee-hee..."
+      ]
+    ],
+    "jp": "うふふ…"
+  },
+  "YUKI0254.PCM": {
+    "duration": 1.75,
+    "cues": [
+      [
+        0.0,
+        1.75,
+        "Mr. Moguro!"
+      ]
+    ],
+    "jp": "もぐろさーん！"
+  },
+  "YUKI0268.PCM": {
+    "duration": 3.66,
+    "cues": [
+      [
+        0.0,
+        3.66,
+        "Hee-hee... How weird!"
+      ]
+    ],
+    "jp": "うふふ…変なの！"
+  },
+  "YUKI0275.PCM": {
+    "duration": 7.84,
+    "cues": [
+      [
+        0.0,
+        3.4,
+        "Whoa! It's a weird old man!"
+      ],
+      [
+        3.4,
+        7.84,
+        "Weird old man! Weird old man!"
+      ]
+    ],
+    "jp": "うわー！変なおじさんだ！変なおじさん！変なおじさん！"
+  },
+  "YUKI0288.PCM": {
+    "duration": 2.19,
+    "cues": [
+      [
+        0.0,
+        2.19,
+        "Gyaaah!"
+      ]
+    ],
+    "jp": "ぎゃあー！"
+  },
+  "YUKI0293.PCM": {
+    "duration": 1.67,
+    "cues": [
+      [
+        0.0,
+        1.67,
+        "Oh, pudding!"
+      ]
+    ],
+    "jp": "あ、プリンだ！"
+  },
+  "YUKI0297.PCM": {
+    "duration": 2.02,
+    "cues": [
+      [
+        0.0,
+        2.02,
+        "A-a daikon radish!"
+      ]
+    ],
+    "jp": "だ、だいこん！"
+  },
+  "YUKI0306.PCM": {
+    "duration": 1.28,
+    "cues": [
+      [
+        0.0,
+        1.28,
+        "Whoa!"
+      ]
+    ],
+    "jp": "ぬおっ！"
+  },
+  "YUKI0308.PCM": {
+    "duration": 2.14,
+    "cues": [
+      [
+        0.0,
+        2.14,
+        "Gwaaah!"
+      ]
+    ],
+    "jp": "ぐわーっ！"
+  },
+  "YUKI0315.PCM": {
+    "duration": 2.78,
+    "cues": [
+      [
+        0.0,
+        2.78,
+        "You bastard!"
+      ]
+    ],
+    "jp": "おんどりゃあー！"
+  },
+  "YUKI0316.PCM": {
+    "duration": 2.25,
+    "cues": [
+      [
+        0.0,
+        2.25,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "ぎゃあーっ！"
+  },
+  "YUKI0325.PCM": {
+    "duration": 2.78,
+    "cues": [
+      [
+        0.0,
+        2.78,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "ぎゃあーっ！"
+  },
+  "YUKI0334.PCM": {
+    "duration": 2.14,
+    "cues": [
+      [
+        0.0,
+        2.14,
+        "Eeek!"
+      ]
+    ],
+    "jp": "ひぃーっ！"
+  },
+  "YUKI0356.PCM": {
+    "duration": 1.07,
+    "cues": [
+      [
+        0.0,
+        1.07,
+        "Whoa!"
+      ]
+    ],
+    "jp": "うわっ！"
+  },
+  "YUKI0376.PCM": {
+    "duration": 2.48,
+    "cues": [
+      [
+        0.0,
+        2.48,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "わあーっ！"
+  },
+  "YUKI0386.PCM": {
+    "duration": 3.14,
+    "cues": [
+      [
+        0.0,
+        3.14,
+        "R-really?!"
+      ]
+    ],
+    "jp": "ほ…本当ですか！？"
+  },
+  "YUKI0404.PCM": {
+    "duration": 1.39,
+    "cues": [
+      [
+        0.0,
+        1.39,
+        "Whoa!"
+      ]
+    ],
+    "jp": "うわっ！"
+  },
+  "YUKI0413.PCM": {
+    "duration": 1.18,
+    "cues": [
+      [
+        0.0,
+        1.18,
+        "Whoa!"
+      ]
+    ],
+    "jp": "うわっ！"
+  },
+  "YUKI0424.PCM": {
+    "duration": 4.71,
+    "cues": [
+      [
+        0.0,
+        4.71,
+        "S-somebody! Help me!"
+      ]
+    ],
+    "jp": "だ、誰か！助けてくれー！"
+  },
+  "YUKI0436.PCM": {
+    "duration": 1.83,
+    "cues": [
+      [
+        0.0,
+        1.83,
+        "Why, you—!"
+      ]
+    ],
+    "jp": "このっ！"
+  },
+  "YUKI0442.PCM": {
+    "duration": 3.68,
+    "cues": [
+      [
+        0.0,
+        3.68,
+        "Aah! Thief!"
+      ]
+    ],
+    "jp": "ああーっ！泥棒ー！"
+  },
+  "YUKI0443.PCM": {
+    "duration": 1.05,
+    "cues": [
+      [
+        0.0,
+        1.05,
+        "Gasp!"
+      ]
+    ],
+    "jp": "はっ！"
+  },
+  "YUKI0444.PCM": {
+    "duration": 2.19,
+    "cues": [
+      [
+        0.0,
+        2.19,
+        "Somebody help!"
+      ]
+    ],
+    "jp": "誰かー！"
+  },
+  "YUKI0453.PCM": {
+    "duration": 1.4,
+    "cues": [
+      [
+        0.0,
+        1.4,
+        "Whoa!"
+      ]
+    ],
+    "jp": "うわっ！"
+  },
+  "YUKI0456.PCM": {
+    "duration": 2.1,
+    "cues": [
+      [
+        0.0,
+        2.1,
+        "Aaaah!"
+      ]
+    ],
+    "jp": "ぎゃあーっ！"
+  },
+  "YUKI0496.PCM": {
+    "duration": 1.82,
+    "cues": [
+      [
+        0.0,
+        1.82,
+        "Take this!"
+      ]
+    ],
+    "jp": "くらえー！"
+  },
+  "YUKI0498.PCM": {
+    "duration": 1.93,
+    "cues": [
+      [
+        0.0,
+        1.93,
+        "Gwaaah!"
+      ]
+    ],
+    "jp": "ぬわーっ！"
   }
 }

@@ -196,4 +196,114 @@ pad_k8 = comp_k8 + b"\x00" * (len(orig_k8) - len(comp_k8))
 assert lz77_decomp(pad_k8, False) == bytes(dec_k8)
 (ENG / "YS_KIJI8.CNS").write_bytes(pad_k8)
 save_preview(grid_k8, OUT / "preview_en_YS_KIJI8.png")
-print("ALL 3 NEWSPAPERS BUILT & VERIFIED!")
+
+# === 4. YS_KIJI4.CNS (80x28 = 640x224 two-screen scrolling newspaper collage!) ===
+orig_k4 = (EXT / "YS_KIJI4.CNS").read_bytes()
+dec_k4 = bytearray(lz77_decomp(orig_k4, False))
+ws_k4 = struct.unpack(">2240H", dec_k4[:0x1180])
+grid_k4 = [[0]*640 for _ in range(224)]
+for r in range(28):
+    for c in range(80):
+        w = ws_k4[r*80 + c]
+        tid = w & 0x7FF
+        hf, vf = (w >> 11) & 1, (w >> 12) & 1
+        toff = 0x1180 + tid * 32
+        for y in range(8):
+            sy = 7 - y if vf else y
+            for x in range(4):
+                b = dec_k4[toff + sy*4 + x]
+                x0 = (7 - x*2) if hf else x*2
+                x1 = (7 - (x*2 + 1)) if hf else x*2 + 1
+                grid_k4[r*8 + y][c*8 + x0] = b >> 4
+                grid_k4[r*8 + y][c*8 + x1] = b & 0xF
+
+# Sample exact palette nibbles from YS_KIJI4!
+k4_paper = grid_k4[28][240]    # newsprint gray paper bg (nib 7)
+k4_bar   = grid_k4[36][240]    # medium gray headline bar
+k4_dark  = grid_k4[16][140]    # black bar bg
+k4_ink   = min(grid_k4[48][x] for x in range(240, 420))  # black ink
+k4_light = max(grid_k4[30][x] for x in range(138, 206))  # light text on black bar
+print(f"YS_KIJI4 nibs: paper={k4_paper}, bar={k4_bar}, dark={k4_dark}, ink={k4_ink}, light={k4_light}")
+
+F_K4_BIG = ImageFont.truetype(r"C:\Windows\Fonts\impact.ttf", 21)
+F_K4_MED = ImageFont.truetype(r"C:\Windows\Fonts\impact.ttf", 18)
+F_K4_SM  = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", 14)
+F_K4_XS  = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", 11)
+
+# 1) Top-left clipping: 強盗に / 体あたり!! (black vertical bars at x=136..208, y=12..140)
+draw_box_text(grid_k4, 136, 12, 208, 44, "TACKLES", F_K4_MED, k4_light, k4_dark)
+draw_box_text(grid_k4, 136, 44, 208, 76, "ROBBER", F_K4_MED, k4_light, k4_dark)
+draw_box_text(grid_k4, 136, 76, 208, 108, "HEAD-ON", F_K4_MED, k4_light, k4_dark)
+draw_box_text(grid_k4, 136, 108, 208, 140, "!!", F_K4_BIG, k4_light, k4_dark)
+
+# 2) Top-center clipping: 勇敢な青年！坊やを救う / 激流にとびこんで!!
+draw_box_text(grid_k4, 234, 34, 440, 62, "BRAVE YOUTH SAVES BOY!", F_K4_MED, k4_ink, k4_bar)
+draw_box_text(grid_k4, 232, 74, 342, 94, "Dives Into Rapids!", F_K4_XS, k4_ink, k4_paper)
+
+# 3) Top-right clipping: お手柄！少年探偵の / 推理ピッタリ 空巣狙いつかまる
+draw_box_text(grid_k4, 474, 2, 638, 24, "BOY DETECTIVE'S", F_K4_MED, k4_ink, k4_paper)
+draw_box_text(grid_k4, 594, 34, 638, 56, "BIG", F_K4_SM, k4_ink, k4_paper)
+draw_box_text(grid_k4, 594, 56, 638, 78, "BUST!", F_K4_SM, k4_ink, k4_paper)
+draw_box_text(grid_k4, 594, 78, 638, 98, "Burglar", F_K4_XS, k4_ink, k4_paper)
+draw_box_text(grid_k4, 594, 98, 638, 118, "Caught!", F_K4_XS, k4_ink, k4_paper)
+draw_box_text(grid_k4, 594, 118, 638, 138, "", F_K4_XS, k4_ink, k4_paper)
+
+# 4) Bottom-left clipping: 危機一髪!! お年寄りを救う (x=34..310, y=190..222)
+draw_box_text(grid_k4, 34, 190, 310, 224, "CLOSE CALL!! SAVES ELDER", F_K4_BIG, k4_ink, k4_bar)
+
+# 5) Bottom-right clipping: 強盗と大格闘 (x=372..580, y=191..224)
+draw_box_text(grid_k4, 372, 191, 580, 224, "BATTLES ROBBER!", F_K4_BIG, k4_ink, k4_bar)
+
+# Re-tileize ONLY the modified headline boxes in YS_KIJI4.CNS (80x28, 999 tile slots)!
+def k4_changed(r, c):
+    if 1 <= r <= 17 and 17 <= c <= 25: return True   # top-left black bars
+    if 4 <= r <= 7  and 29 <= c <= 54: return True   # top-center main bar
+    if 9 <= r <= 11 and 29 <= c <= 42: return True   # top-center subhead
+    if 0 <= r <= 2  and 59 <= c <= 79: return True   # top-right main bar
+    if 4 <= r <= 16 and 74 <= c <= 79: return True   # top-right side text
+    if r >= 23 and (4 <= c <= 38 or 46 <= c <= 72): return True  # bottom 2 banners
+    return False
+
+pinned4 = {0}
+for r in range(28):
+    for c in range(80):
+        if not k4_changed(r, c):
+            pinned4.add(ws_k4[r*80 + c] & 0x7FF)
+max_t4 = (len(dec_k4) - 0x1180) // 32  # 999
+free4 = [t for t in range(1, max_t4) if t not in pinned4]
+cache4 = {bytes(dec_k4[0x1180 + t*32 : 0x1180 + (t+1)*32]): t for t in pinned4}
+new_ws4 = list(ws_k4)
+for r in range(28):
+    for c in range(80):
+        if not k4_changed(r, c): continue
+        tb = bytearray(32)
+        for y in range(8):
+            for x in range(4):
+                tb[y*4 + x] = (grid_k4[r*8 + y][c*8 + x*2] << 4) | grid_k4[r*8 + y][c*8 + x*2 + 1]
+        tb = bytes(tb)
+        if tb in cache4:
+            tid = cache4[tb]
+        else:
+            assert free4, f"YS_KIJI4 out of free tiles at ({r},{c})!"
+            tid = free4.pop(0)
+            dec_k4[0x1180 + tid*32 : 0x1180 + (tid+1)*32] = tb
+            cache4[tb] = tid
+        new_ws4[r*80 + c] = (ws_k4[r*80 + c] & 0xE000) | tid
+for tid in free4:
+    dec_k4[0x1180 + tid*32 : 0x1180 + (tid+1)*32] = b"\x00" * 32
+for i, w in enumerate(new_ws4):
+    struct.pack_into(">H", dec_k4, i*2, w)
+comp_k4 = comp_lz(bytes(dec_k4))
+print(f"YS_KIJI4.CNS: rem_tiles={len(free4)}, comp={len(comp_k4)}B vs orig={len(orig_k4)}B (margin {len(orig_k4)-len(comp_k4):+d}B)")
+assert len(comp_k4) <= len(orig_k4)
+pad_k4 = comp_k4 + b"\x00" * (len(orig_k4) - len(comp_k4))
+assert lz77_decomp(pad_k4, False) == bytes(dec_k4)
+(ENG / "YS_KIJI4.CNS").write_bytes(pad_k4)
+im4 = Image.new("RGB", (640, 224))
+px4 = im4.load()
+for y in range(224):
+    for x in range(640):
+        v = grid_k4[y][x] * 17
+        px4[x, y] = (v, v, v)
+im4.save(OUT / "preview_en_YS_KIJI4.png")
+print("ALL 4 NEWSPAPERS BUILT & VERIFIED!")

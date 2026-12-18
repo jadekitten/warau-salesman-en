@@ -19043,7 +19043,13 @@
   },
   "PROL0027.PCM": {
     "duration": 2.3,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        2.0,
+        "Here, take this..."
+      ]
+    ]
   },
   "PROL0028.PCM": {
     "duration": 8.5,
@@ -19112,7 +19118,13 @@
   },
   "PROL0034.PCM": {
     "duration": 4.1,
-    "cues": []
+    "cues": [
+      [
+        0.1,
+        3.8,
+        "Oh-ho-ho-ho-ho-ho!"
+      ]
+    ]
   },
   "PROL0035.PCM": {
     "duration": 8.2,
@@ -19161,7 +19173,13 @@
   },
   "PROL0039.PCM": {
     "duration": 2.1,
-    "cues": []
+    "cues": [
+      [
+        0.1,
+        1.8,
+        "Please, take it..."
+      ]
+    ]
   },
   "PROL0040.PCM": {
     "duration": 6.0,
@@ -19287,7 +19305,13 @@
   },
   "PROL0052.PCM": {
     "duration": 5.0,
-    "cues": []
+    "cues": [
+      [
+        0.1,
+        4.6,
+        "Oh-ho-ho-ho-ho-ho!"
+      ]
+    ]
   },
   "PROL0053.PCM": {
     "duration": 8.3,
@@ -20146,7 +20170,13 @@
   },
   "TANO0229.PCM": {
     "duration": 3.94,
-    "cues": []
+    "cues": [
+      [
+        0.1,
+        3.6,
+        "Now then, I'll go wash my face!"
+      ]
+    ]
   },
   "TANO0230.PCM": {
     "duration": 2.55,
@@ -20160,7 +20190,13 @@
   },
   "TANO0232.PCM": {
     "duration": 2.13,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        1.9,
+        "Looking sharp!"
+      ]
+    ]
   },
   "TANO0233.PCM": {
     "duration": 5.43,
@@ -21314,7 +21350,13 @@
   },
   "TANO0345.PCM": {
     "duration": 2.47,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        2.1,
+        "Please take care of it!"
+      ]
+    ]
   },
   "TANO0346.PCM": {
     "duration": 4.03,

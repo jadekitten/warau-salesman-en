@@ -24,7 +24,7 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 
 ## What Is Translated
 
-- **All 2,585 Spoken Voice Clips** — Full timed English subtitles embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane.
+- **All 2,592 Spoken Voice Clips** — Full timed English subtitles embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane.
 - **Title Screen** (`WSTTL1.TSK` + `WSTITLE.TSK` HScroll patch) — Redrawn `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo aligned cleanly with the original animated dropping grinning mouth.
 - **Backup RAM Screens** (`SKYDIVER.DAT`) — Both unformatted Backup RAM and insufficient-space screens translated with original Moguro portrait & `YES`/`NO` highlight stamps preserved.
 - **Bar Ma no Su Main Menu** (`WS_MENU1.CNS`) — `SCENARIO`, `PROLOGUE`, `BONUS`, `COPY DATA`, `SWAP DATA`.
@@ -54,7 +54,7 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 
 ## Quick Patching (Recommended)
 
-A pre-built **xdelta3** binary patch (~976 KB) is included in [`patch/`](patch/):
+A pre-built **xdelta3** binary patch (~978 KB) is included in [`patch/`](patch/):
 
 - **`patch/Warau Salesman (English Sub) (Track 1).xdelta`** — binary delta for Track 1
 - **`patch/Warau Salesman (English Sub).cue`** — matching `.cue` sheet (references patched Track 1 + untouched original Tracks 2 & 3)
@@ -75,8 +75,8 @@ A pre-built **xdelta3** binary patch (~976 KB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `72188ACF026479935EB75F77C72832E473E5D34EC3CCF0ED223ADAAC2D25D6C1` | `D2C87851EFE8588E7566034F776B9262` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 999,168 B | `7E5573638481429B70AE078286504B75E046622D3738F760FB8C5EC327892A97` | `5C7EF5EB68B8A0E7404718A05A6BDDF2` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `CE255BFC9475AF5B3542A84AEC4710D6A72BB650C28E7163AAB9438ABBD1C390` | `2491344ED48D1E9BF641FD8DACF026B2` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 1,001,356 B | `FE42F6E643F3A509FF828A9EAECF89D383E69BEBC5F81DE8FF56E09A544CFFDA` | `01749E0DE4B92ABBBB1364B02C1A1788` |
 
 ---
 

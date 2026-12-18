@@ -420,8 +420,9 @@ def build_submain() -> bytes:
       $FFF41E (w): win_r26_hi ($7D00 [$FD00] / $5D00 [$DD00])
       $FFF420 (w): uniq_cnt (0..31)
       $FFF422 (l): last_vbl (detects module switches)
-      $FFF428..$FFF91F (1272B): Resident VBlank engine code
-      $FFF920..$FFFC17 (760B): 8x8 1bpp ASCII font (95*8 bytes)
+      $FFF426 (b): pal_wait (retry counter waiting for Palette 0 fade-in to settle)
+      $FFF428..$FFF94F (1320B): Resident VBlank engine code
+      $FFF950..$FFFC47 (760B): 8x8 1bpp ASCII font (95*8 bytes)
     """
     r = Asm68k(0xFFF428)
 
@@ -485,6 +486,7 @@ def build_submain() -> bytes:
     r.beq("store_chunk")
     # New generation!
     r.dw(0x11C1, 0xF404)                    # cur_gen = gen_id
+    r.dw(0x4238, 0xF426)                    # clr.b pal_wait
     r.dw(0x42B8, 0xF408)                    # clr.l chunk_mask
     r.dw(0x41F8, 0xF380)                    # lea $f380.w, a0 (text_buf)
     r.dw(0x7400)                            # moveq #0, d2
@@ -546,9 +548,22 @@ def build_submain() -> bytes:
     r.bne("vbl_keepalive")
 
     # Scan live CRAM for best (pal, fg, bg)
+    # Wait up to 3 commit retries (~0.3s) if Palette 0 hasn't finished fading in yet
+    # (prevents locking onto cycling P1 during Opening intro frames F02021..F02026!)
     r.bsr("scan_cram")
     r.dw(0x0C40, 0x0004)                    # contrast >= 4?
     r.bcs("vbl_keepalive")
+    r.dw(0x0C38, 0x0003, 0xF426)            # cmpi.b #3, pal_wait
+    r.bcc("pal_settle_ok")
+    r.dw(0x0C78, 0x8000, 0xF40E)            # cmpi.w #$8000, pal_attr_base (Palette 0?)
+    r.bne("pal_settle_wait")
+    r.dw(0x0C40, 0x000E)                    # cmpi.w #14, d0 (fade-in complete?)
+    r.bcc("pal_settle_ok")
+    r.label("pal_settle_wait")
+    r.dw(0x5238, 0xF426)                    # addq.b #1, pal_wait
+    r.bra("vbl_keepalive")
+    r.label("pal_settle_ok")
+    r.dw(0x4238, 0xF426)                    # clr.b pal_wait
 
     # Parse Line 1 & Line 2 lengths
     r.dw(0x41F8, 0xF380)

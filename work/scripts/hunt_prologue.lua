@@ -68,7 +68,7 @@ end
 
 local last_gen = -1
 local snap_idx = 0
-local max_frames = 30000 -- Covers through p080 (briefcase scene) to confirm $07A0 ($F400..$F7FF) is 100% clean!
+local max_frames = 35500 -- Full Prologue through p096 (WS_TITLE.CNS logo card) and return to menu!
 
 emu.register_frame_done(function()
     frame = frame + 1

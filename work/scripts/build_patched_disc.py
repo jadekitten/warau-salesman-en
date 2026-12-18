@@ -324,6 +324,9 @@ def main():
             ("KIJI_1.CNS",   "localized English Episode 2 Newspaper (Knight)"),
             ("YS_KIJI7.CNS", "localized English Episode 2 Newspaper (Robbers)"),
             ("YS_KIJI8.CNS", "localized English Episode 2 Newspaper (Crossfire)"),
+            ("HAIKEI12.CNS", "localized English Prologue Business Card (Held)"),
+            ("HAIKEI19.CNS", "localized English Prologue Business Card (Bar Counter)"),
+            ("WS_TITLE.CNS", "localized English Prologue Ending Title Logo Card"),
         ):
             asset_path = ENG_DIR / asset_name
             if asset_path.exists():

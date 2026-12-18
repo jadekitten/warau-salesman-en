@@ -32,6 +32,7 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 - **Save / Load / Copy / Swap Data UI & Moguro Commercial** (`DCOPY0.TSK`, `DLOAD0.TSK`, `DCOPY.TSK`, `DLOAD.TSK`) — Metallic headers (`INTERNAL RAM` / `RAM CARTRIDGE`), all 9 save slots, slot stamps, `YES`/`NO` popup, all prompt/confirm/status/error dialogs, and Moguro's 6-page Backup RAM Cartridge commercial speech bubbles.
 - **Episode 1 Title Card** (`TN_OPEN0.TSK`) — Redrawn `RELIABLE FACE` title card.
 - **Episode 2 Story Choices & Newspapers** (`YS_FONT0.DAT`, `YS_FONT1.DAT`, `FONT.DAT`, `KIJI_1.CNS`, `YS_KIJI7.CNS`, `YS_KIJI8.CNS`) — All 16 interactive story choices and key newspaper article headlines.
+- **Prologue Business Card & Ending Title Logo** (`HAIKEI12.CNS`, `HAIKEI19.CNS`, `WS_TITLE.CNS`) — Redrawn Moguro business card (`FUKUZO MOGURO — Filling the Emptiness in Your Heart ♡`) both held in Moguro's hand and resting on the bar counter, plus the end-of-Prologue `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo card and copyright line with the animated grinning mouth preserved.
 
 ---
 
@@ -53,7 +54,7 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 
 ## Quick Patching (Recommended)
 
-A pre-built **xdelta3** binary patch (~961 KB) is included in [`patch/`](patch/):
+A pre-built **xdelta3** binary patch (~976 KB) is included in [`patch/`](patch/):
 
 - **`patch/Warau Salesman (English Sub) (Track 1).xdelta`** — binary delta for Track 1
 - **`patch/Warau Salesman (English Sub).cue`** — matching `.cue` sheet (references patched Track 1 + untouched original Tracks 2 & 3)
@@ -74,8 +75,8 @@ A pre-built **xdelta3** binary patch (~961 KB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `86B9E8CCA78EE9C8AA99BB12E4A626998D95184DB811312E2851AFCEEB0F49D3` | `2B7D75A7F4B4BAA46CB38236F6ABDDDB` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 984,587 B | `2486EE71512F69102A996449ED9B29F6F9EFDE6B13F68EDAF5FF884731DEEDD9` | `BC30220ECD37A088A3213B5E8DA5C5DC` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `72188ACF026479935EB75F77C72832E473E5D34EC3CCF0ED223ADAAC2D25D6C1` | `D2C87851EFE8588E7566034F776B9262` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 999,168 B | `7E5573638481429B70AE078286504B75E046622D3738F760FB8C5EC327892A97` | `5C7EF5EB68B8A0E7404718A05A6BDDF2` |
 
 ---
 
@@ -110,6 +111,8 @@ python work/scripts/build_dcopy_bubbles.py
 python work/scripts/build_tn_title.py
 python work/scripts/build_ep1_choices.py
 python work/scripts/build_ep2_newspapers.py
+python work/scripts/build_prologue_cards.py
+python work/scripts/build_prologue_logo.py
 
 # 4. Patch Track 1 BIN and generate the English .cue sheet
 python work/scripts/build_patched_disc.py work/translations_all.json

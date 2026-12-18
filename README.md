@@ -24,7 +24,7 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 
 ## What Is Translated
 
-- **All 2,757 Spoken Voice Clips** — Full timed English subtitles (including every spoken dialogue line, vocal reaction, Episode 3 opening monologue `B_OPV06.`, `OPEN0023.`, and Episode 3 karaoke singing lines) embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane.
+- **All 2,760 Spoken Voice Clips** — Full timed English subtitles (including every spoken dialogue line, vocal reaction, Episode 3 opening monologue `B_OPV06.`, `OPEN0023.`, and Episode 3 karaoke singing lines) embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane.
 - **Title Screen** (`WSTTL1.TSK` + `WSTITLE.TSK` HScroll patch) — Redrawn `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo aligned cleanly with the original animated dropping grinning mouth.
 - **Backup RAM Screens** (`SKYDIVER.DAT`) — Both unformatted Backup RAM and insufficient-space screens translated with original Moguro portrait & `YES`/`NO` highlight stamps preserved.
 - **Bar Ma no Su Main Menu** (`WS_MENU1.CNS`) — `SCENARIO`, `PROLOGUE`, `BONUS`, `COPY DATA`, `SWAP DATA`.
@@ -75,8 +75,8 @@ A pre-built **xdelta3** binary patch (~1.1 MB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `B3C146C5D5F7372D188C319E6DE7B1AC3161517F6BC73F8D8D7ED3292C9416E6` | `A7D47D17B97E68832364CCF0081B8D6E` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 1,125,752 B | `C00E60E92478DC32DDCDBD3CCCAAB0E6D0C3E36D559F64585473FD8C78FCADD5` | `AC92D28B053897C1E49C01F4890FC44C` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `EA59DBBD25498256B81BF60B4FB70FD8CA7AFE779D9E39C3826AAA2F50322630` | `2C5E3668B2021D43D8CA4B1FE730DE1F` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 1,126,863 B | `3C0B265648237EE6B5034F7B9FE9D644A3329E5E15594FA9072E688DE6F0CEDA` | `1554234086E1DE8E6BC9AA87E48EBC39` |
 
 ---
 
@@ -124,7 +124,7 @@ This produces `Warau Salesman (English Sub).cue` and `Warau Salesman (English Su
 
 ## Key Files
 
-- `work/translations_all.json` — All 2,788 voice entries (2,757 subtitled spoken clips) with timed English subtitle cues
+- `work/translations_all.json` — All 2,788 voice entries (2,760 subtitled spoken clips) with timed English subtitle cues
 - `work/warau_salesman_en_script.txt` — Complete human-readable English script archive
 - `work/scripts/build_engine.py` — 68000 assembler & dual-CPU subtitle engine builder
 - `work/scripts/build_patched_disc.py` — Full MODE1/2352 disc patcher

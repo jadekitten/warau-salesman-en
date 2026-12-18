@@ -19404,7 +19404,13 @@
   },
   "PROL0041.PCM": {
     "duration": 2.9,
-    "cues": []
+    "cues": [
+      [
+        0.3,
+        2.5,
+        "*Gulp*... Nngh..."
+      ]
+    ]
   },
   "PROL0042.PCM": {
     "duration": 4.8,
@@ -19420,15 +19426,26 @@
     "duration": 4.1,
     "cues": [
       [
+        0.1,
         1.4,
-        3.2,
-        "No way!"
+        "Ha-ha-ha-ha!"
+      ],
+      [
+        1.4,
+        3.4,
+        "Oh, stop it!"
       ]
     ]
   },
   "PROL0044.PCM": {
     "duration": 3.5,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        3.3,
+        "Hee-hee-hee-hee-hee!"
+      ]
+    ]
   },
   "PROL0045.PCM": {
     "duration": 4.6,
@@ -19447,7 +19464,13 @@
   },
   "PROL0046.PCM": {
     "duration": 1.5,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        1.3,
+        "Nngh..."
+      ]
+    ]
   },
   "PROL0047.PCM": {
     "duration": 3.2,

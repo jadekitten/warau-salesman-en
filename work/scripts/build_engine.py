@@ -401,6 +401,7 @@ def build_submain() -> bytes:
       $FFF340..$FFF35F (32B): nib_lut[0..15] (16 words: 4-bit -> 16-bit 4bpp expansion!)
       $FFF360..$FFF37F (32B): uniq_chars[0..31] (deduplicated ASCII chars)
       $FFF380..$FFF3DF (96B): Incoming ASCII text buffer
+      $FFF3FE (w): saved_bg_rgb (CRAM[pal, bg_col] & $0EEE at commit time; watched in keepalive!)
       $FFF400 (l): saved_vblank
       $FFF404 (b): cur_gen
       $FFF405 (b): shown_gen
@@ -421,8 +422,8 @@ def build_submain() -> bytes:
       $FFF420 (w): uniq_cnt (0..31)
       $FFF422 (l): last_vbl (detects module switches)
       $FFF426 (b): pal_wait (retry counter waiting for Palette 0 fade-in to settle)
-      $FFF428..$FFF94F (1320B): Resident VBlank engine code
-      $FFF950..$FFFC47 (760B): 8x8 1bpp ASCII font (95*8 bytes)
+      $FFF428..$FFF99F (1400B): Resident VBlank engine code
+      $FFF9A0..$FFFC97 (760B): 8x8 1bpp ASCII font (95*8 bytes)
     """
     r = Asm68k(0xFFF428)
 
@@ -548,12 +549,12 @@ def build_submain() -> bytes:
     r.bne("vbl_keepalive")
 
     # Scan live CRAM for best (pal, fg, bg)
-    # Wait up to 3 commit retries (~0.3s) if Palette 0 hasn't finished fading in yet
+    # Wait up to 45 commit checks if Palette 0 hasn't finished fading in yet
     # (prevents locking onto cycling P1 during Opening intro frames F02021..F02026!)
     r.bsr("scan_cram")
     r.dw(0x0C40, 0x0004)                    # contrast >= 4?
     r.bcs("vbl_keepalive")
-    r.dw(0x0C38, 0x0003, 0xF426)            # cmpi.b #3, pal_wait
+    r.dw(0x0C38, 0x002D, 0xF426)            # cmpi.b #45, pal_wait
     r.bcc("pal_settle_ok")
     r.dw(0x0C78, 0x8000, 0xF40E)            # cmpi.w #$8000, pal_attr_base (Palette 0?)
     r.bne("pal_settle_wait")
@@ -564,6 +565,8 @@ def build_submain() -> bytes:
     r.bra("vbl_keepalive")
     r.label("pal_settle_ok")
     r.dw(0x4238, 0xF426)                    # clr.b pal_wait
+    r.bsr("read_bg_cram")                   # d0 = CRAM[pal, bg_col] & $0EEE
+    r.dw(0x31C0, 0xF3FE)                    # save bg RGB for live keepalive watch!
 
     # Parse Line 1 & Line 2 lengths
     r.dw(0x41F8, 0xF380)
@@ -720,7 +723,7 @@ def build_submain() -> bytes:
     r.dw(0x3004); r.dw(0x5340)              # d0 = d4 - 1
     r.dw(0x7200); r.dw(0x1232, 0x0000)      # d1 = uniq_chars[d4-1]
     r.dw(0x0401, 0x0020); r.dw(0xE749)      # (ch - 0x20) * 8
-    r.dw(0x41F8, 0xF950); r.dw(0xD0C1)      # a0 = font glyph ptr
+    r.dw(0x41F8, 0xF9A0); r.dw(0xD0C1)      # a0 = font glyph ptr
 
     r.dw(0x7407)                            # 8 rows
     r.label("row_loop")
@@ -771,6 +774,18 @@ def build_submain() -> bytes:
     r.label("vbl_keepalive")
     r.dw(0x4A38, 0xF406)
     r.beq("vbl_exit")
+    # Self-healing CRAM watch: if CRAM[pal, bg_col] changed (e.g. turned green!),
+    # immediately hide & trigger a clean CRAM re-scan on the next commit!
+    r.bsr("read_bg_cram")
+    r.dw(0xB078, 0xF3FE)                    # cmp.w saved_bg_rgb, d0
+    r.beq("vbl_ka_show")
+    r.dw(0x4238, 0xF405)                    # clr.b shown_gen -> force re-commit!
+    r.dw(0x4238, 0xF426)                    # clr.b pal_wait
+    r.dw(0x4238, 0xF406)                    # clr.b sub_visible
+    r.dw(0x4A55)
+    r.dw(0x3ABC, 0x9200)                    # Window OFF
+    r.bra("vbl_exit")
+    r.label("vbl_ka_show")
     r.dw(0x4A55)
     r.dw(0x3ABC, 0x8F02)
     r.dw(0x3ABC, 0x9100)                    # Window H = 0
@@ -872,11 +887,30 @@ def build_submain() -> bytes:
 
     r.dw(0x3006); r.dw(0x4CDF, 0x00FC); r.dw(0x4E75)
 
+    # ===== Helper: read_bg_cram -> d0 = CRAM[(pal*16 + bg_col)*2] & $0EEE =====
+    r.label("read_bg_cram")
+    r.dw(0x7000)                            # moveq #0, d0
+    r.dw(0x3038, 0xF40E)                    # move.w pal_attr_base, d0 ($8000 | pal<<13)
+    r.dw(0xE048)                            # lsr.w #8, d0
+    r.dw(0xE248)                            # lsr.w #1, d0
+    r.dw(0x0240, 0x0030)                    # andi.w #$0030, d0 (pal * 16)
+    r.dw(0x7200)                            # moveq #0, d1
+    r.dw(0x1238, 0xF411)                    # move.b bg_col, d1
+    r.dw(0x8041)                            # or.w d1, d0
+    r.dw(0xD040)                            # add.w d0, d0 (byte offset 2..126)
+    r.dw(0x4840)                            # swap d0
+    r.dw(0x0040, 0x0020)                    # ori.w #$0020, d0 (VDP CRAM READ)
+    r.dw(0x4A55)                            # tst.w (a5)
+    r.dw(0x2A80)                            # move.l d0, (a5)
+    r.dw(0x3016)                            # move.w (a6), d0
+    r.dw(0x0240, 0x0EEE)                    # andi.w #$0EEE, d0
+    r.dw(0x4E75)                            # rts
+
     res_code = r.finalize()
     while len(res_code) % 4 != 0:
         res_code += b"\x00"
-    print(f"Main CPU resident code size: {len(res_code)} bytes (max 1320 bytes, $FFF428..$FFF{0x428+len(res_code):03X})")
-    assert len(res_code) <= 0x528, f"Resident code too big: {len(res_code)}"
+    print(f"Main CPU resident code size: {len(res_code)} bytes (max 1400 bytes, $FFF428..$FFF{0x428+len(res_code):03X})")
+    assert len(res_code) <= 0x578, f"Resident code too big: {len(res_code)}"
 
     # Verify clean disassembly with Capstone!
     md = Cs(CS_ARCH_M68K, CS_MODE_M68K_000)
@@ -899,8 +933,8 @@ def build_submain() -> bytes:
     inst.dw(0x43F8, 0xF428)
     inst.dw(0x303C, (len(res_code) // 4) - 1)
     inst.label("copy_res"); inst.dw(0x22D8); inst.dbra(0, "copy_res")
-    # Copy font (760B = 190 longs) -> $FFF950
-    inst.dw(0x43F8, 0xF950)
+    # Copy font (760B = 190 longs) -> $FFF9A0
+    inst.dw(0x43F8, 0xF9A0)
     inst.dw(0x303C, (len(font_bytes) // 4) - 1)
     inst.label("copy_font"); inst.dw(0x22D8); inst.dbra(0, "copy_font")
     # Hook VBlank ($FD08 -> $FFF428, save original -> $FFF400 & last_vbl $FFF422)

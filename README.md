@@ -41,7 +41,7 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
   - Bootstrapped once from `AUTOEXEC.BIN`; hooks `SP.bin` CD file reads (`$60E4`, `$619A`) to intercept `SUB!WS93` packets and zero the 256-byte header to pure RF5C164 silence before playback.
   - Hooks `MSCDM.BIN` / `B_MSCDM.` / `TN_MSCDM.BIN` at 60 Hz (`$01D010`) to stream active subtitle cues over unused Sub→Main comm registers `$8026..$802B` (4 bytes/frame).
   - Hooks `SP.bin` usercall `d0=5` (`$6258`, Main CPU module launch) to cancel skipped-cutscene subtitles cleanly on module transitions.
-- **Main CPU (`SUBMAIN.BIN` → resident `$FFF340..$FFFC47`)**:
+- **Main CPU (`SUBMAIN.BIN` → resident `$FFF340..$FFFC97`)**:
   - Redirects VBlank vector installs (`$FFFD08 → $FFF400`) across all 51 Main CPU modules.
   - Deduplicates unique ASCII characters per cue (max 25 unique characters across the entire disc → ≤ 32 tiles = 1,024 bytes) and renders into guaranteed zero-collision offscreen VRAM (`$DC00..$DFFF` tiles + `$FD00..$FDFF` Window rows in `64×32`, `128×32`, and `64×64` gameplay modes; `$F400..$F7FF` tiles + `$FD00..$FDFF` Window rows in `PROLOGUE.BIN`).
   - Uses a precomputed 16-word 4-bit-to-16-bit nibble lookup table (~672 cycles/tile, ≤ 13 scanlines per VBlank) so cycle-accurate emulators (**Genesis Plus GX / RetroArch**) and real Mega-CD hardware never overflow VBlank.
@@ -74,8 +74,8 @@ A pre-built **xdelta3** binary patch (~961 KB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `85D0CC111FD9DE8178972CBDA6607EDFABC87DCEAC95B18E782506DE43399536` | `9A156763200426CF4EF20132EED4313F` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 984,579 B | `A8602FA02A6DDCE8D228D93FE17FA2812D05AF2C56CF7C094CC0BD4D8B5E9C40` | `1F711A6778F65FA52D865680FF8F3408` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `FAA22C6C919A73BE280B29BB037757BEC785E62D9714DD1B73C72082EB612748` | `6E2EFE4894FAC14D59A2AA56265B0D37` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 984,667 B | `38D3B6681F8C818F4C7565246DA87498E001CDFC9B71BC24D8B92A449AB68660` | `05FD83B51C03F13BC54CA37525BFF996` |
 
 ---
 

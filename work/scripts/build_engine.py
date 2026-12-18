@@ -70,7 +70,7 @@ class Asm68k:
 
     def _bcc_w(self, op: int, target: str):
         self.dw(op)
-        self.fixups.append((len(self.buf), 2, "rel16", target, self.pc))
+        self.fixups.append([len(self.buf), 2, "bcc", target, self.pc])
         self.dw(0)
 
     def bra(self, target: str): self._bcc_w(0x6000, target)
@@ -90,12 +90,12 @@ class Asm68k:
 
     def dbra(self, dn: int, target: str):
         self.dw(0x51C8 | dn)
-        self.fixups.append((len(self.buf), 2, "rel16", target, self.pc))
+        self.fixups.append([len(self.buf), 2, "rel16", target, self.pc])
         self.dw(0)
 
     def lea_pc(self, target: str, an: int):
         self.dw(0x41FA | (an << 9))
-        self.fixups.append((len(self.buf), 2, "rel16", target, self.pc))
+        self.fixups.append([len(self.buf), 2, "rel16", target, self.pc])
         self.dw(0)
 
     def lea_l(self, addr: int, an: int):
@@ -104,18 +104,51 @@ class Asm68k:
 
     def move_imm_l_abs_w(self, target_lbl: str, dest_w: int):
         self.dw(0x21FC)
-        self.fixups.append((len(self.buf), 4, "abs32", target_lbl, 0))
+        self.fixups.append([len(self.buf), 4, "abs32", target_lbl, 0])
         self.dl(0)
         self.dw(dest_w)
 
-    def finalize(self) -> bytes:
+    def finalize(self, relax_short: bool = False) -> bytes:
+        if relax_short:
+            changed = True
+            while changed:
+                changed = False
+                for fx in self.fixups:
+                    off, size, kind, lbl, pc_base = fx
+                    if kind != "bcc":
+                        continue
+                    tgt = self.labels[lbl]
+                    disp = tgt - pc_base
+                    eff = disp - 2 if disp > 0 else disp
+                    if -128 <= eff <= 126 and eff != 0 and (eff % 2 == 0):
+                        # Shrink 4-byte 6x00 dddd -> 2-byte 6xdd by deleting buf[off:off+2]!
+                        del self.buf[off:off + 2]
+                        fx[2] = "bcc8"
+                        fx[0] = off - 1  # byte offset of displacement byte inside 2-byte opcode
+                        fx[1] = 1
+                        for k, v in list(self.labels.items()):
+                            if v > pc_base:
+                                self.labels[k] = v - 2
+                        for other in self.fixups:
+                            if other is fx:
+                                continue
+                            if other[0] > off:
+                                other[0] -= 2
+                            if other[4] > pc_base:
+                                other[4] -= 2
+                        changed = True
+                        break
         for off, size, kind, lbl, pc_base in self.fixups:
             assert lbl in self.labels, f"Undefined label: {lbl}"
             tgt = self.labels[lbl]
-            if kind == "rel16":
+            if kind in ("rel16", "bcc"):
                 disp = tgt - pc_base
                 assert -32768 <= disp <= 32767, f"Branch out of range to {lbl}: {disp}"
                 struct.pack_into(">h", self.buf, off, disp)
+            elif kind == "bcc8":
+                disp = tgt - pc_base
+                assert -128 <= disp <= 126 and disp != 0 and (disp % 2 == 0), f"Short branch invalid to {lbl}: {disp}"
+                self.buf[off] = disp & 0xFF
             elif kind == "abs32":
                 struct.pack_into(">I", self.buf, off, tgt)
         return bytes(self.buf)
@@ -422,8 +455,8 @@ def build_submain() -> bytes:
       $FFF420 (w): uniq_cnt (0..31)
       $FFF422 (l): last_vbl (detects module switches)
       $FFF426 (b): pal_wait (retry counter waiting for Palette 0 fade-in to settle)
-      $FFF428..$FFF99F (1400B): Resident VBlank engine code
-      $FFF9A0..$FFFC97 (760B): 8x8 1bpp ASCII font (95*8 bytes)
+      $FFF428..$FFF927 (1280B): Resident VBlank engine code
+      $FFF928..$FFFC1F (760B): 8x8 1bpp ASCII font (95*8 bytes; 224B stack headroom below $FFFD00!)
     """
     r = Asm68k(0xFFF428)
 
@@ -723,7 +756,7 @@ def build_submain() -> bytes:
     r.dw(0x3004); r.dw(0x5340)              # d0 = d4 - 1
     r.dw(0x7200); r.dw(0x1232, 0x0000)      # d1 = uniq_chars[d4-1]
     r.dw(0x0401, 0x0020); r.dw(0xE749)      # (ch - 0x20) * 8
-    r.dw(0x41F8, 0xF9A0); r.dw(0xD0C1)      # a0 = font glyph ptr
+    r.dw(0x41F8, 0xF928); r.dw(0xD0C1)      # a0 = font glyph ptr
 
     r.dw(0x7407)                            # 8 rows
     r.label("row_loop")
@@ -906,11 +939,11 @@ def build_submain() -> bytes:
     r.dw(0x0240, 0x0EEE)                    # andi.w #$0EEE, d0
     r.dw(0x4E75)                            # rts
 
-    res_code = r.finalize()
+    res_code = r.finalize(relax_short=True)
     while len(res_code) % 4 != 0:
         res_code += b"\x00"
-    print(f"Main CPU resident code size: {len(res_code)} bytes (max 1400 bytes, $FFF428..$FFF{0x428+len(res_code):03X})")
-    assert len(res_code) <= 0x578, f"Resident code too big: {len(res_code)}"
+    print(f"Main CPU resident code size: {len(res_code)} bytes (max 1280 bytes, $FFF428..$FFF{0x428+len(res_code):03X})")
+    assert len(res_code) <= 0x500, f"Resident code too big: {len(res_code)}"
 
     # Verify clean disassembly with Capstone!
     md = Cs(CS_ARCH_M68K, CS_MODE_M68K_000)
@@ -933,8 +966,8 @@ def build_submain() -> bytes:
     inst.dw(0x43F8, 0xF428)
     inst.dw(0x303C, (len(res_code) // 4) - 1)
     inst.label("copy_res"); inst.dw(0x22D8); inst.dbra(0, "copy_res")
-    # Copy font (760B = 190 longs) -> $FFF9A0
-    inst.dw(0x43F8, 0xF9A0)
+    # Copy font (760B = 190 longs) -> $FFF928
+    inst.dw(0x43F8, 0xF928)
     inst.dw(0x303C, (len(font_bytes) // 4) - 1)
     inst.label("copy_font"); inst.dw(0x22D8); inst.dbra(0, "copy_font")
     # Hook VBlank ($FD08 -> $FFF428, save original -> $FFF400 & last_vbl $FFF422)

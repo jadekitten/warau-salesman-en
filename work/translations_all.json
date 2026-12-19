@@ -18559,7 +18559,13 @@
   },
   "B_V09101.": {
     "duration": 2.48,
-    "cues": []
+    "cues": [
+      [
+        0.03,
+        2.45,
+        "*Groans*..."
+      ]
+    ]
   },
   "B_V14960.": {
     "duration": 11.43,
@@ -23294,7 +23300,13 @@
   },
   "TANO0499.PCM": {
     "duration": 7.14,
-    "cues": []
+    "cues": [
+      [
+        0.18,
+        6.55,
+        "Ooooh...!"
+      ]
+    ]
   },
   "TANO0500.PCM": {
     "duration": 11.43,
@@ -23313,7 +23325,13 @@
   },
   "TANO0501.PCM": {
     "duration": 5.43,
-    "cues": []
+    "cues": [
+      [
+        0.35,
+        4.95,
+        "Nnnngh...!"
+      ]
+    ]
   },
   "TANO0504.PCM": {
     "duration": 10.8,
@@ -25957,13 +25975,7 @@
   },
   "YUKI0100.PCM": {
     "duration": 4.18,
-    "cues": [
-      [
-        0.3,
-        3.75,
-        "Uuuugh... ooooh..."
-      ]
-    ]
+    "cues": []
   },
   "YUKI0101.PCM": {
     "duration": 8.97,
@@ -28832,7 +28844,13 @@
   },
   "YUKI0381.PCM": {
     "duration": 4.81,
-    "cues": []
+    "cues": [
+      [
+        0.5,
+        3.9,
+        "Heh-heh-heh..."
+      ]
+    ]
   },
   "YUKI0382.PCM": {
     "duration": 5.2,
@@ -30186,7 +30204,13 @@
   },
   "BAKE0010.": {
     "duration": 5.75,
-    "cues": []
+    "cues": [
+      [
+        0.65,
+        4.9,
+        "*Snoring*..."
+      ]
+    ]
   },
   "BAKE0041.": {
     "duration": 2.63,
@@ -31152,7 +31176,13 @@
   },
   "TANO0231.PCM": {
     "duration": 1.93,
-    "cues": []
+    "cues": [
+      [
+        0.8,
+        1.75,
+        "*Sigh*..."
+      ]
+    ]
   },
   "TANO0235.PCM": {
     "duration": 1.5,
@@ -31211,19 +31241,43 @@
   },
   "TANO2068.PCM": {
     "duration": 0.49,
-    "cues": []
+    "cues": [
+      [
+        0.03,
+        0.45,
+        "*Sobbing*..."
+      ]
+    ]
   },
   "TANO2071.PCM": {
     "duration": 1.87,
-    "cues": []
+    "cues": [
+      [
+        0.02,
+        0.95,
+        "*Sobbing*..."
+      ]
+    ]
   },
   "TANO2089.PCM": {
     "duration": 2.74,
-    "cues": []
+    "cues": [
+      [
+        0.02,
+        2.2,
+        "*Wailing*..."
+      ]
+    ]
   },
   "TANO2091.PCM": {
     "duration": 1.05,
-    "cues": []
+    "cues": [
+      [
+        0.02,
+        0.7,
+        "*Sobbing*..."
+      ]
+    ]
   },
   "TANO2093.PCM": {
     "duration": 0.27,
@@ -31692,7 +31746,7 @@
       [
         0.0,
         1.83,
-        "Why, you—!"
+        "Why, you--!"
       ]
     ],
     "jp": "このっ！"
@@ -31773,5 +31827,29 @@
       ]
     ],
     "jp": "ぬわーっ！"
+  },
+  "KARA0023.": {
+    "duration": 2.49,
+    "cues": []
+  },
+  "KARA0031.": {
+    "duration": 5.71,
+    "cues": []
+  },
+  "KARA0033.": {
+    "duration": 4.95,
+    "cues": []
+  },
+  "KARA0042.": {
+    "duration": 5.71,
+    "cues": []
+  },
+  "KARA0051.": {
+    "duration": 0.14,
+    "cues": []
+  },
+  "TANO2085.PCM": {
+    "duration": 0.34,
+    "cues": []
   }
 }

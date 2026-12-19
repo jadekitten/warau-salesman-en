@@ -229,6 +229,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE0075.] (1.74s)
    0.11s -  1.73s : You...
 
+[BAKE0076.] (2.09s)
+   0.20s -  1.90s : Yikes!
+
 [BAKE0077.] (5.49s)
    0.17s -  5.47s : At a glance, you do seem to live / a full and happy life.
 
@@ -261,6 +264,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE0085.] (9.36s)
    0.17s -  4.53s : So, Mr. Isobe, you ought to have / a little adventure now...
    4.53s -  8.41s : ...and blow off that pent-up / frustration while you can.
+
+[BAKE0086.] (5.21s)
+   0.00s -  4.70s : Oh-ho-ho-ho-ho!
 
 [BAKE0087.] (3.41s)
    0.20s -  2.90s : Yes, you're completely right.
@@ -453,6 +459,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [BAKE0144.] (4.53s)
    1.48s -  3.76s : Welcome! Right this way.
+
+[BAKE0145.] (3.75s)
+   0.80s -  2.80s : Welcome!
 
 [BAKE0146.] (2.61s)
    0.36s -  1.74s : What'll you have to drink?
@@ -911,6 +920,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE0298.] (3.66s)
    0.52s -  2.81s : Please come again, sir!
 
+[BAKE0299.] (4.79s)
+   0.30s -  4.10s : No way! / I'm still gonna drink!
+
 [BAKE0300.] (7.14s)
    0.65s -  3.75s : Ahhh, this feels great!
    3.75s -  6.19s : So this is what a nice / buzz feels like.
@@ -1052,8 +1064,14 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.49s -  1.51s : Hey, punk!
    1.51s -  3.82s : You bump into someone / and don't even apologize?
 
+[BAKE0342.] (3.71s)
+   0.30s -  3.10s : Ooo-ho-ho-ho-ho!
+
 [BAKE0343.] (5.99s)
    0.81s -  5.13s : Mr. Isobe, you're really / getting the hang of it.
+
+[BAKE0344.] (3.28s)
+   0.30s -  2.70s : O-Oh, excuse me!
 
 [BAKE0345.] (5.49s)
    0.46s -  4.24s : Mr. Isobe, you still don't / seem quite used to it.
@@ -1839,6 +1857,12 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE0598.] (4.38s)
    0.36s -  3.62s : I couldn't ask for / anything more!
 
+[BAKE0599.] (1.69s)
+   0.20s -  1.30s : *Gulp!*
+
+[BAKE0600.] (2.51s)
+   0.20s -  2.00s : That hits the spot!
+
 [BAKE0601.] (2.98s)
    0.27s -  2.98s : Oh-ho-ho-ho-ho!
 
@@ -1941,6 +1965,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [BAKE0632.] (6.13s)
    0.36s -  5.35s : Mr. Arigane, if you have a card, / may we see it?
+
+[BAKE0633.] (3.39s)
+   0.20s -  2.90s : What a stylish business card!
 
 [BAKE0634.] (6.31s)
    0.30s -  5.24s : Loan Co., Ltd.? So your company / is in the loan business?
@@ -2609,6 +2636,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE0857.] (3.25s)
    0.11s -  2.39s : Hey, can I dance with you?
 
+[BAKE0859.] (4.83s)
+   0.15s -  4.60s : Mr. Shibume! / Give me your autograph!
+
 [BAKE0860.] (3.16s)
    0.33s -  2.93s : Y-You're still here?!
 
@@ -2702,9 +2732,22 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE0888.] (3.28s)
    0.33s -  2.33s : I don't smoke, / so I've got no use for it.
 
+[BAKE0889.] (2.21s)
+   0.15s -  2.00s : *Crunch, crunch*
+
+[BAKE0890.] (1.85s)
+   0.15s -  1.65s : *Crunch, crunch*
+
+[BAKE0891.] (2.64s)
+   0.15s -  2.40s : *Crunch, crunch, chomp!*
+
 [BAKE0892.] (5.14s)
    0.55s -  2.45s : Oww!
    2.45s -  4.29s : Why is there a pebble in this?!
+
+[BAKE0893.] (6.42s)
+   0.20s -  2.80s : Mmm...
+   2.80s -  6.20s : Ahh! Delicious!
 
 [BAKE0894.] (4.99s)
    0.52s -  4.65s : Mmm...
@@ -2718,9 +2761,18 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    1.90s -  5.34s : No, it's still too / embarrassing...
    5.34s -  8.20s : Guess I'll have a drink / for liquid courage.
 
+[BAKE0897.] (6.70s)
+   0.30s -  6.40s : You are my sweetheart...
+
 [BAKE0898.] (5.87s)
    0.23s -  3.55s : What the heck is that voice?!
    3.55s -  5.85s : It's gonna wreck my ears!
+
+[BAKE0899.] (9.47s)
+   0.30s -  9.20s : Once we part, / it's goodbye...
+
+[BAKE0900.] (9.58s)
+   0.30s -  9.30s : Even if we part, / it's bye-bye...
 
 [BAKE0901.] (5.85s)
    0.39s -  2.67s : Hey, hey, hey!
@@ -2733,9 +2785,16 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE0904.] (2.08s)
    0.30s -  1.80s : I'm singing next!
 
+[BAKE0905.] (11.05s)
+   0.30s -  5.20s : Just a moment, don't move!
+   5.20s - 10.70s : Regrets are, woman of my life...
+
 [BAKE0908.] (5.46s)
    0.59s -  3.24s : Jeez, fine already...
    3.24s -  4.90s : Just one more song!
+
+[BAKE0909.] (6.89s)
+   0.30s -  6.60s : Crazy on your mind, / feeling it every day...
 
 [BAKE0911.] (8.45s)
    0.30s -  3.08s : Ah, my voice is finally / back to normal.
@@ -2949,6 +3008,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE0972.] (4.68s)
    1.00s -  3.73s : No, I mean it!
 
+[BAKE0973.] (2.98s)
+   0.15s -  2.80s : *Gulp, gulp*
+
 [BAKE0974.] (2.55s)
    0.71s -  1.49s : Aah!
 
@@ -3128,6 +3190,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    3.09s -  5.97s : What happens when you break / a promise...
    5.97s -  8.81s : You'll find out soon enough.
 
+[BAKE1034.] (4.16s)
+   0.15s -  3.90s : Eeeek!
+
 [BAKE1035.] (5.85s)
    0.17s -  3.21s : Huh? That guy is gone!
    3.21s -  5.51s : Damn it! Did he get away?!
@@ -3255,6 +3320,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [BAKE1073.] (2.35s)
    0.07s -  1.65s : I'm not letting you go home yet.
+
+[BAKE1074.] (1.91s)
+   0.15s -  1.70s : I'm so happy!
 
 [BAKE1075.] (4.29s)
    0.36s -  3.12s : You're being so noisy. / I can't sleep!
@@ -3507,6 +3575,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [BAKE1170.] (1.43s)
    0.11s -  1.41s : This must be it.
+
+[BAKE1171.] (2.15s)
+   0.15s -  1.90s : T-Thief!
 
 [BAKE1172.] (6.36s)
    0.01s -  2.01s : What nonsense are you talking about?
@@ -3895,6 +3966,10 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE1295.] (4.27s)
    0.46s -  3.83s : You little... How dare you / pull a stunt like that!
 
+[BAKE1296.] (4.93s)
+   0.15s -  1.65s : N-No!
+   1.75s -  4.65s : *hic* I got caught!
+
 [BAKE1297.] (3.39s)
    0.14s -  2.74s : Think you can run away? / Not gonna happen!
 
@@ -4206,6 +4281,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.49s -  4.11s : Oh! That's the spirit!
    4.11s -  8.55s : If there's anything you want, / don't hesitate to ask.
 
+[BAKE1395.] (2.51s)
+   0.15s -  2.15s : I'm so happy!
+
 [BAKE1396.] (3.56s)
    0.43s -  2.75s : You're not my type, so you / don't need to bother coming.
 
@@ -4516,6 +4594,10 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [BAKE1495.] (2.45s)
    0.55s -  1.81s : Okay!
+
+[BAKE1497.] (10.28s)
+   0.25s -  5.45s : Stay by my side from now on...
+   5.55s -  9.75s : I need you.
 
 [BAKE1498.] (2.69s)
    0.49s -  2.25s : What should we sing this time?
@@ -5083,6 +5165,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE1677.] (3.35s)
    0.46s -  2.58s : Hmm...
 
+[BAKE1678.] (2.34s)
+   0.15s -  2.05s : Hmm...
+
 [BAKE1679.] (5.21s)
    0.59s -  4.66s : If I play my cards right, I might / even get some spending money!
 
@@ -5215,9 +5300,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [BAKE3002.] (2.33s)
    0.17s -  1.63s : It's a secret.
 
-[B_OPV06.] (10.43s)
-   0.14s -  4.54s : Allow me to fill that emptiness / in your heart.
-   4.54s -  9.44s : No, I won't charge you a single / penny.
+[B_OPV06.] (10.49s)
+   0.10s -  4.90s : I will fill the emptiness in / the hearts of people like you.
+   5.50s - 10.20s : No, I won't take a single / yen from you.
 
 [B_V0016.] (8.71s)
    0.87s -  3.69s : Acting like a groper...
@@ -5260,6 +5345,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [B_V09100.] (11.43s)
    0.33s -  4.08s : *pant, pant*...
    4.08s - 11.09s : I loved singing it so much / my voice gave out... *pant*
+
+[B_V09101.] (2.48s)
+   0.03s -  2.45s : *Groans*...
 
 [B_V14960.] (11.43s)
    0.39s -  5.47s : Sorry for being apart so long / until today...
@@ -5346,8 +5434,8 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [OPEN0022.PCM] (5.10s)
    0.00s -  4.00s : Oh-ho-ho-ho-ho!
 
-[OPEN0023.] (5.20s)
-   0.40s -  2.50s : DOON!!
+[OPEN0023.] (5.24s)
+   0.40s -  4.20s : DOOOON!!
 
 [OPEN0023.PCM] (5.20s)
    0.40s -  2.50s : DOON!!
@@ -5449,6 +5537,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.40s -  5.00s : My, my, is that so...
    5.00s -  7.60s : Then right this way.
 
+[PROL0027.PCM] (2.30s)
+   0.20s -  2.00s : Here, take this...
+
 [PROL0028.PCM] (8.50s)
    0.30s -  4.40s : Just to be sure, let me warn you:
    4.40s -  8.20s : Once you open that door, / you can never come back.
@@ -5468,6 +5559,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [PROL0033.PCM] (3.60s)
    0.20s -  3.30s : What's on the other side / of that door?
 
+[PROL0034.PCM] (4.10s)
+   0.10s -  3.80s : Oh-ho-ho-ho-ho-ho!
+
 [PROL0035.PCM] (8.20s)
    0.30s -  7.60s : A completely different world from / the one on this side of the door.
 
@@ -5481,18 +5575,31 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [PROL0038.PCM] (3.10s)
    0.20s -  2.80s : The key to another world...
 
+[PROL0039.PCM] (2.10s)
+   0.10s -  1.80s : Please, take it...
+
 [PROL0040.PCM] (6.00s)
    0.00s -  5.50s : Remember, once you go through, / you can never return.
+
+[PROL0041.PCM] (2.90s)
+   0.30s -  2.50s : *Gulp*... Nngh...
 
 [PROL0042.PCM] (4.80s)
    0.30s -  4.40s : Ha-ha-ha-ha-ha!
 
 [PROL0043.PCM] (4.10s)
-   1.40s -  3.20s : No way!
+   0.10s -  1.40s : Ha-ha-ha-ha!
+   1.40s -  3.40s : Oh, stop it!
+
+[PROL0044.PCM] (3.50s)
+   0.20s -  3.30s : Hee-hee-hee-hee-hee!
 
 [PROL0045.PCM] (4.60s)
    0.20s -  2.20s : What's wrong?
    2.20s -  4.20s : Go right ahead.
+
+[PROL0046.PCM] (1.50s)
+   0.20s -  1.30s : Nngh...
 
 [PROL0047.PCM] (3.20s)
    0.20s -  2.80s : On second thought, I'll pass.
@@ -5511,6 +5618,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [PROL0051.PCM] (6.80s)
    0.50s -  3.00s : ...will surely come back,
    3.00s -  6.20s : to take this key from me.
+
+[PROL0052.PCM] (5.00s)
+   0.10s -  4.60s : Oh-ho-ho-ho-ho-ho!
 
 [PROL0053.PCM] (8.30s)
    0.10s -  7.80s : I will fill the emptiness / inside your heart.
@@ -5755,8 +5865,14 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.14s -  3.80s : Please, don't pick this command.
    3.80s -  7.49s : It kills the whole mood / of the story.
 
+[TANO0229.PCM] (3.94s)
+   0.10s -  3.60s : Now then, I'll go wash my face!
+
 [TANO0230.PCM] (2.55s)
    0.43s -  2.03s : Time to head out, I guess.
+
+[TANO0232.PCM] (2.13s)
+   0.20s -  1.90s : Looking sharp!
 
 [TANO0233.PCM] (5.43s)
    0.20s -  4.82s : Whoa, that was hot!
@@ -6093,6 +6209,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO0344.PCM] (4.03s)
    0.81s -  3.37s : Either way, I'll have to do it / myself.
+
+[TANO0345.PCM] (2.47s)
+   0.20s -  2.10s : Please take care of it!
 
 [TANO0346.PCM] (4.03s)
    0.68s -  3.22s : Have Tamura from Sales handle it!
@@ -6583,9 +6702,15 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.10s -  2.30s : Well, it's a good thing.
    2.30s -  5.90s : Now then, let's tackle / that laundry!
 
+[TANO0499.PCM] (7.14s)
+   0.18s -  6.55s : Ooooh...!
+
 [TANO0500.PCM] (11.43s)
    0.60s -  5.50s : Come, do as you please, / Mr. Tanomoshi.
    5.50s - 10.70s : You can let me spoil you / as much as you like.
+
+[TANO0501.PCM] (5.43s)
+   0.35s -  4.95s : Nnnngh...!
 
 [TANO0504.PCM] (10.80s)
    0.00s -  4.70s : I am a secret friend / of Mr. Tanomoshi's.
@@ -7308,9 +7433,6 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [YUKI0099.PCM] (3.66s)
    0.30s -  2.93s : If you don't catch him soon, / he'll get away!
-
-[YUKI0100.PCM] (4.18s)
-   0.30s -  3.75s : Uuuugh... ooooh...
 
 [YUKI0101.PCM] (8.97s)
    0.17s -  2.60s : Never mind, let's leave him be.
@@ -8145,6 +8267,9 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [YUKI0380.PCM] (2.08s)
    0.27s -  0.97s : Whew...
 
+[YUKI0381.PCM] (4.81s)
+   0.50s -  3.90s : Heh-heh-heh...
+
 [YUKI0382.PCM] (5.20s)
    0.75s -  1.43s : Chief Editor...
    1.43s -  4.35s : I feel like I've been / reborn somehow!
@@ -8527,3 +8652,439 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [YUKI_BTL.PCM] (7.32s)
    1.96s -  3.87s : Why, you bastard!
    3.87s -  4.47s : Ow!
+
+[BAKE0010.] (5.75s)
+   0.65s -  4.90s : *Snoring*...
+
+[BAKE0041.] (2.63s)
+   0.60s -  2.00s : Yikes!
+
+[BAKE0046.] (1.75s)
+   0.10s -  1.00s : Ah!
+
+[BAKE0055.] (1.58s)
+   0.10s -  0.90s : Eek!
+
+[BAKE0065.] (2.80s)
+   0.00s -  2.20s : H-H-Hold on!
+
+[BAKE0131.] (2.89s)
+   0.20s -  2.40s : Aaaah!
+
+[BAKE0135.] (3.42s)
+   0.20s -  2.90s : Eeeeek!
+
+[BAKE0140.] (4.03s)
+   0.20s -  3.30s : Aaaaah!
+
+[BAKE0166.] (3.75s)
+   0.20s -  3.00s : Ha-ha! Ha...
+
+[BAKE0170.] (2.25s)
+   0.30s -  1.80s : I'm Anna.
+
+[BAKE0186.] (2.46s)
+   0.20s -  2.00s : Ahhh!
+
+[BAKE0191.] (2.25s)
+   0.20s -  1.80s : Here goes!
+
+[BAKE0194.] (4.39s)
+   0.40s -  3.70s : Mmm! Delicious!
+
+[BAKE0197.] (3.10s)
+   0.20s -  2.50s : I feel great!
+
+[BAKE0215.] (2.25s)
+   0.20s -  1.80s : Eek!
+
+[BAKE0216.] (2.25s)
+   0.10s -  1.80s : Aaah!
+
+[BAKE0219.] (1.93s)
+   0.20s -  1.60s : Welcome back!
+
+[BAKE0236.] (3.03s)
+   0.20s -  2.40s : Eeek!
+
+[BAKE0241.] (2.40s)
+   0.20s -  1.90s : Eeeek!
+
+[BAKE0246.] (2.08s)
+   0.10s -  1.80s : Awesome!
+
+[BAKE0267.] (3.16s)
+   0.40s -  2.60s : Gaaah!
+
+[BAKE0275.] (3.87s)
+   0.30s -  3.20s : Aaaah!
+
+[BAKE0328.] (4.56s)
+   0.30s -  3.70s : Good work today, Papa!
+
+[BAKE0331.] (1.70s)
+   0.10s -  1.40s : Meow!
+
+[BAKE0367.] (1.88s)
+   0.20s -  1.30s : Found it!
+
+[BAKE0376.] (3.23s)
+   0.20s -  2.60s : Good night!
+
+[BAKE0418.] (1.29s)
+   0.20s -  0.90s : Oh!
+
+[BAKE0423.] (2.80s)
+   0.20s -  2.20s : Aaaah!
+
+[BAKE0513.] (2.11s)
+   0.10s -  1.70s : Eek!
+
+[BAKE0527.] (4.05s)
+   0.20s -  3.60s : S-Someone help me!!
+
+[BAKE0534.] (2.41s)
+   0.20s -  1.90s : Cheers!
+
+[BAKE0642.] (1.70s)
+   0.10s -  1.40s : Ahhh...
+
+[BAKE0645.] (1.76s)
+   0.10s -  1.40s : Ahhh...
+
+[BAKE0651.] (1.70s)
+   0.20s -  1.20s : Yes!
+
+[BAKE0661.] (0.94s)
+   0.20s -  0.80s : Oh...
+
+[BAKE0674.] (1.59s)
+   0.20s -  1.20s : Hehe!
+
+[BAKE0690.] (2.31s)
+   0.20s -  2.10s : Hee-hee-hee!
+
+[BAKE0728.] (2.36s)
+   0.20s -  2.10s : Hyaaah!
+
+[BAKE0730.] (1.54s)
+   0.15s -  1.35s : Whoa!
+
+[BAKE0752.] (3.40s)
+   0.15s -  3.15s : Oh, it really is!
+
+[BAKE0754.] (2.48s)
+   0.15s -  2.25s : Shake my hand!
+
+[BAKE0760.] (2.12s)
+   0.15s -  1.90s : Thank you!
+
+[BAKE0762.] (2.76s)
+   0.15s -  2.55s : Thank you so much!
+
+[BAKE0767.] (2.35s)
+   0.15s -  2.15s : I'm so happy!
+
+[BAKE0775.] (3.05s)
+   0.15s -  2.85s : Oh! Look over there!
+
+[BAKE0777.] (4.52s)
+   0.15s -  4.30s : Mr. Shibume! / Wait for me!
+
+[BAKE0779.] (3.70s)
+   0.15s -  3.45s : Kyaaaah!
+
+[BAKE0822.] (3.08s)
+   0.15s -  2.85s : What's going on? / Bye-bye!
+
+[BAKE0846.] (6.73s)
+   0.20s -  6.45s : Encore! Encore! / Encore! Encore!
+
+[BAKE0854.] (4.28s)
+   0.20s -  4.00s : Whaaat?! / No way!
+
+[BAKE0858.] (3.03s)
+   0.15s -  2.80s : Aha! Found you!
+
+[BAKE0863.] (2.12s)
+   0.15s -  1.90s : Eeeek!
+
+[BAKE0907.] (10.20s)
+   0.20s -  3.80s : Aah! Amazing!
+   3.80s -  9.90s : Encore! Encore! / Encore! Encore!
+
+[BAKE1006.] (3.03s)
+   0.20s -  2.70s : Ngh...
+
+[BAKE1014.] (2.08s)
+   0.20s -  1.85s : Whew...
+
+[BAKE1033.] (1.93s)
+   0.15s -  1.70s : Eek!
+
+[BAKE1080.] (1.80s)
+   0.15s -  1.60s : Aaaah!
+
+[BAKE1085.] (3.43s)
+   0.15s -  3.20s : Kyaaah! / Help me!
+
+[BAKE1094.] (0.53s)
+   0.05s -  0.48s : Huh?!
+
+[BAKE1116.] (1.30s)
+   0.15s -  1.15s : Yes!
+
+[BAKE1117.] (1.01s)
+   0.10s -  0.90s : Oh!
+
+[BAKE1124.] (2.60s)
+   0.15s -  2.40s : Oh, it really is!
+
+[BAKE1128.] (1.20s)
+   0.10s -  1.05s : Oh!
+
+[BAKE1129.] (2.21s)
+   0.15s -  2.00s : Give me your autograph!
+
+[BAKE1130.] (1.92s)
+   0.15s -  1.70s : Me too!
+
+[BAKE1136.] (2.69s)
+   0.15s -  2.45s : Oh, thank you!
+
+[BAKE1139.] (3.90s)
+   0.15s -  3.65s : Ahaha! / Yay, I got a handshake!
+
+[BAKE1140.] (2.55s)
+   0.15s -  2.35s : Shake my hand too!
+
+[BAKE1142.] (3.08s)
+   0.15s -  2.75s : I did it! I'm so happy!
+
+[BAKE1145.] (2.12s)
+   0.10s -  1.85s : Thank you very much.
+
+[BAKE1161.] (1.01s)
+   0.05s -  0.75s : Eek!
+
+[BAKE1208.] (1.73s)
+   0.15s -  1.45s : Phew...
+
+[BAKE1233.] (0.82s)
+   0.05s -  0.65s : Eek!
+
+[BAKE1266.] (5.00s)
+   0.15s -  2.10s : Waaah!
+   2.25s -  4.70s : Y-You scared me!
+
+[BAKE1292.] (1.65s)
+   0.10s -  1.40s : Aaaah!
+
+[BAKE1293.] (2.76s)
+   0.15s -  2.45s : Y-You bastard!
+
+[BAKE1323.] (1.15s)
+   0.15s -  0.90s : Hyah!
+
+[BAKE1364.] (2.31s)
+   0.15s -  2.05s : *Yawn*...
+
+[BAKE1368.] (1.15s)
+   0.10s -  0.85s : Huh?!
+
+[BAKE1481.] (2.35s)
+   0.15s -  2.05s : Ahhh...
+
+[BAKE1548.] (2.02s)
+   0.10s -  1.65s : Y-Yes!
+
+[BAKE1629.] (3.23s)
+   0.10s -  2.95s : Aaaaaah!
+
+[BAKE1668.] (4.57s)
+   0.15s -  2.15s : Whoa, I'm so happy!
+   2.15s -  4.25s : Thank you so much!
+
+[TANO0005.PCM] (2.76s)
+   0.20s -  2.35s : It's electrifying!
+
+[TANO0041.PCM] (2.78s)
+   0.15s -  2.40s : Ugh... *sigh*
+
+[TANO0188.PCM] (1.67s)
+   0.15s -  1.25s : Hmph!
+
+[TANO0231.PCM] (1.93s)
+   0.80s -  1.75s : *Sigh*...
+
+[TANO0235.PCM] (1.50s)
+   0.15s -  0.90s : Yeah!
+
+[TANO0237.PCM] (2.14s)
+   0.15s -  1.75s : Yes!
+
+[TANO0243.PCM] (2.25s)
+   0.15s -  1.85s : Yes!
+
+[TANO0507.PCM] (1.84s)
+   0.15s -  1.45s : No way!
+
+[TANO0513.PCM] (1.75s)
+   0.10s -  1.50s : Eeeek!
+
+[TANO2068.PCM] (0.49s)
+   0.03s -  0.45s : *Sobbing*...
+
+[TANO2071.PCM] (1.87s)
+   0.02s -  0.95s : *Sobbing*...
+
+[TANO2089.PCM] (2.74s)
+   0.02s -  2.20s : *Wailing*...
+
+[TANO2091.PCM] (1.05s)
+   0.02s -  0.70s : *Sobbing*...
+
+[TANO2097.PCM] (2.35s)
+   0.15s -  2.05s : ...it feels like.
+
+[YUKI0013.PCM] (1.49s)
+   0.10s -  1.30s : Eeeek!
+
+[YUKI0015.PCM] (2.19s)
+   0.10s -  1.85s : Waaah!
+
+[YUKI0018.PCM] (2.19s)
+   0.10s -  1.95s : Aaaah!
+
+[YUKI0021.PCM] (0.88s)
+   0.05s -  0.65s : Ah!
+
+[YUKI0022.PCM] (1.08s)
+   0.00s -  1.08s : Eek!
+
+[YUKI0023.PCM] (1.05s)
+   0.00s -  1.05s : Eek!
+
+[YUKI0026.PCM] (2.63s)
+   0.00s -  2.63s : Somebody help!
+
+[YUKI0056.PCM] (1.31s)
+   0.00s -  1.31s : Huh?!
+
+[YUKI0061.PCM] (3.07s)
+   0.00s -  3.07s : Wow, how lovely!
+
+[YUKI0064.PCM] (2.72s)
+   0.00s -  2.72s : Whoa!
+
+[YUKI0068.PCM] (2.28s)
+   0.00s -  2.28s : Whoa!
+
+[YUKI0080.PCM] (2.28s)
+   0.00s -  2.28s : Whoa!
+
+[YUKI0081.PCM] (3.07s)
+   0.00s -  3.07s : What?!
+
+[YUKI0095.PCM] (2.28s)
+   0.00s -  2.28s : Wait!
+
+[YUKI0098.PCM] (1.23s)
+   0.00s -  1.23s : Ah!
+
+[YUKI0102.PCM] (2.45s)
+   0.00s -  2.45s : Agh! Ow!
+
+[YUKI0114.PCM] (3.16s)
+   0.00s -  3.16s : Uh... W-wait!
+
+[YUKI0126.PCM] (2.10s)
+   0.00s -  2.10s : You're under arrest!
+
+[YUKI0142.PCM] (1.93s)
+   0.00s -  1.93s : Eeek!
+
+[YUKI0245.PCM] (2.29s)
+   0.00s -  2.29s : Eeek!
+
+[YUKI0249.PCM] (1.84s)
+   0.00s -  1.84s : Hee-hee...
+
+[YUKI0254.PCM] (1.75s)
+   0.00s -  1.75s : Mr. Moguro!
+
+[YUKI0268.PCM] (3.66s)
+   0.00s -  3.66s : Hee-hee... How weird!
+
+[YUKI0275.PCM] (7.84s)
+   0.00s -  3.40s : Whoa! It's a weird old man!
+   3.40s -  7.84s : Weird old man! Weird old man!
+
+[YUKI0288.PCM] (2.19s)
+   0.00s -  2.19s : Gyaaah!
+
+[YUKI0293.PCM] (1.67s)
+   0.00s -  1.67s : Oh, pudding!
+
+[YUKI0297.PCM] (2.02s)
+   0.00s -  2.02s : A-a daikon radish!
+
+[YUKI0306.PCM] (1.28s)
+   0.00s -  1.28s : Whoa!
+
+[YUKI0308.PCM] (2.14s)
+   0.00s -  2.14s : Gwaaah!
+
+[YUKI0315.PCM] (2.78s)
+   0.00s -  2.78s : You bastard!
+
+[YUKI0316.PCM] (2.25s)
+   0.00s -  2.25s : Aaaah!
+
+[YUKI0325.PCM] (2.78s)
+   0.00s -  2.78s : Aaaah!
+
+[YUKI0334.PCM] (2.14s)
+   0.00s -  2.14s : Eeek!
+
+[YUKI0356.PCM] (1.07s)
+   0.00s -  1.07s : Whoa!
+
+[YUKI0376.PCM] (2.48s)
+   0.00s -  2.48s : Aaaah!
+
+[YUKI0386.PCM] (3.14s)
+   0.00s -  3.14s : R-really?!
+
+[YUKI0404.PCM] (1.39s)
+   0.00s -  1.39s : Whoa!
+
+[YUKI0413.PCM] (1.18s)
+   0.00s -  1.18s : Whoa!
+
+[YUKI0424.PCM] (4.71s)
+   0.00s -  4.71s : S-somebody! Help me!
+
+[YUKI0436.PCM] (1.83s)
+   0.00s -  1.83s : Why, you--!
+
+[YUKI0442.PCM] (3.68s)
+   0.00s -  3.68s : Aah! Thief!
+
+[YUKI0443.PCM] (1.05s)
+   0.00s -  1.05s : Gasp!
+
+[YUKI0444.PCM] (2.19s)
+   0.00s -  2.19s : Somebody help!
+
+[YUKI0453.PCM] (1.40s)
+   0.00s -  1.40s : Whoa!
+
+[YUKI0456.PCM] (2.10s)
+   0.00s -  2.10s : Aaaah!
+
+[YUKI0496.PCM] (1.82s)
+   0.00s -  1.82s : Take this!
+
+[YUKI0498.PCM] (1.93s)
+   0.00s -  1.93s : Gwaaah!

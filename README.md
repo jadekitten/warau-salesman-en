@@ -1,6 +1,6 @@
 # Warau Salesman (The Laughing Salesman) — Mega-CD English Localization
 
-Complete English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega Mega-CD interactive anime adventure **Warau Salesman (Japan)** (Compile / Sega).
+English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega Mega-CD interactive anime adventure **Warau Salesman (Japan)** (Compile / Sega).
 
 > **Note:** This repository contains **only** original localization scripts, 68000 assembly builders, English translation data, and documentation. **No copyrighted Sega Mega-CD disc images, BIOS files, or game assets are included.** You must supply your own legal dump of `Warau Salesman (Japan)`.
 
@@ -24,7 +24,7 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 
 ## What Is Translated
 
-- **All 2,760 Spoken Voice Clips** — Full timed English subtitles (including every spoken dialogue line, vocal reaction, Episode 3 opening monologue `B_OPV06.`, `OPEN0023.`, and Episode 3 karaoke singing lines) embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane.
+- **All 2,770 Dialogue and Vocal-Reaction Clips** — Full timed English subtitles (including every spoken dialogue line, audible vocal reaction, Episode 3 opening monologue `B_OPV06.`, `OPEN0023.`, and Episode 3 karaoke singing lines) embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane. All 2,794 catalogued clips have database entries; the remaining 24 are karaoke/ending-song recordings, silent or inaudible samples, or non-dialogue sound banks.
 - **Title Screen** (`WSTTL1.TSK` + `WSTITLE.TSK` HScroll patch) — Redrawn `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo aligned cleanly with the original animated dropping grinning mouth.
 - **Backup RAM Screens** (`SKYDIVER.DAT`) — Both unformatted Backup RAM and insufficient-space screens translated with original Moguro portrait & `YES`/`NO` highlight stamps preserved.
 - **Bar Ma no Su Main Menu** (`WS_MENU1.CNS`) — `SCENARIO`, `PROLOGUE`, `BONUS`, `COPY DATA`, `SWAP DATA`.
@@ -33,6 +33,11 @@ Complete English localization and custom 68000 dual-CPU subtitle engine for the 
 - **All 3 Episode Title Cards & Character Intro Cards** (`TN_OPEN0.TSK`, `YS_OP_02.CNS`, `B_GR000.`) — Redrawn glowing English title cards (`RELIABLE FACE`, `COSTLY COURAGE`, `MAN IN DISGUISE`) and character bio overlays (`Yusuke Tanomo (41) / Department Chief`, `Isamu Kumai (24) / Illustrator`, `Kin'ichi Isobe (36) / Salaryman`).
 - **Episode 2 Story Choices & All 4 Newspapers** (`YS_FONT0.DAT`, `YS_FONT1.DAT`, `FONT.DAT`, `KIJI_1.CNS`, `YS_KIJI4.CNS`, `YS_KIJI7.CNS`, `YS_KIJI8.CNS`) — All 16 interactive story choices and every newspaper article & hero-clipping collage headline.
 - **Prologue Business Card & Ending Title Logo** (`HAIKEI12.CNS`, `HAIKEI19.CNS`, `WS_TITLE.CNS`) — Redrawn Moguro business card (`FUKUZO MOGURO — Filling the Emptiness in Your Heart ♡`) both held in Moguro's hand and resting on the bar counter, plus the end-of-Prologue `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo card and copyright line with the animated grinning mouth preserved.
+
+### Original Japanese graphics remaining
+
+- **Ending staff rolls** — `YS_MOJI.CNS`, `TN_STAFF.TSK`, and `TN_STAF0.TSK` are tile atlases repositioned by the game's credit scripts, not linear overlay images. They remain in Japanese; replacing them safely requires rebuilding the per-frame tile placement, not just repainting the atlas.
+- **Incidental artwork** — Small background print such as shop signage, graffiti, station signs, magazine/manga props, and similar illustrated text remains as drawn in the original artwork. These are not menu or dialogue interfaces and are not covered by the subtitle/graphics patches above.
 
 ---
 
@@ -75,8 +80,8 @@ A pre-built **xdelta3** binary patch (~1.1 MB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `EA59DBBD25498256B81BF60B4FB70FD8CA7AFE779D9E39C3826AAA2F50322630` | `2C5E3668B2021D43D8CA4B1FE730DE1F` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 1,126,863 B | `3C0B265648237EE6B5034F7B9FE9D644A3329E5E15594FA9072E688DE6F0CEDA` | `1554234086E1DE8E6BC9AA87E48EBC39` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `CD131E3B14024AA2D75D09BFF2D06BA6ECFD259345340DA278ED3D883BC4F03A` | `583157347F062B61AE173EADB662BAA1` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 1,161,063 B | `FB405AF78544A2E23D9567925AA5DBD1CCA0C54205F6DED27B9A1E2B4F8A2D3F` | `D51D465222B84CE30580D97484988B59` |
 
 ---
 
@@ -114,7 +119,10 @@ python work/scripts/build_ep2_newspapers.py
 python work/scripts/build_prologue_cards.py
 python work/scripts/build_prologue_logo.py
 
-# 4. Patch Track 1 BIN and generate the English .cue sheet
+# 4. Validate subtitles and regenerate the human-readable script archive
+python work/scripts/export_english_script.py
+
+# 5. Patch Track 1 BIN and generate the English .cue sheet
 python work/scripts/build_patched_disc.py work/translations_all.json
 ```
 
@@ -124,8 +132,9 @@ This produces `Warau Salesman (English Sub).cue` and `Warau Salesman (English Su
 
 ## Key Files
 
-- `work/translations_all.json` — All 2,788 voice entries (2,760 subtitled spoken clips) with timed English subtitle cues
-- `work/warau_salesman_en_script.txt` — Complete human-readable English script archive
+- `work/translations_all.json` — All 2,794 catalogued voice entries (2,770 subtitled dialogue/vocal clips) with timed English subtitle cues
+- `work/warau_salesman_en_script.txt` — Complete human-readable English script archive, regenerated from the validated database
+- `work/scripts/export_english_script.py` — Subtitle/packet validator and authoritative script-archive exporter
 - `work/scripts/build_engine.py` — 68000 assembler & dual-CPU subtitle engine builder
 - `work/scripts/build_patched_disc.py` — Full MODE1/2352 disc patcher
 - `work/scripts/iso_patcher.py` — Bit-exact EDC + Reed-Solomon ECC sector encoder

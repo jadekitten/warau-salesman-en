@@ -39,6 +39,8 @@ English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega
 - **Ending staff rolls** — `YS_MOJI.CNS`, `TN_STAFF.TSK`, and `TN_STAF0.TSK` are tile atlases repositioned by the game's credit scripts, not linear overlay images. They remain in Japanese; replacing them safely requires rebuilding the per-frame tile placement, not just repainting the atlas.
 - **Incidental artwork** — Small background print such as shop signage, graffiti, station signs, magazine/manga props, and similar illustrated text remains as drawn in the original artwork. These are not menu or dialogue interfaces and are not covered by the subtitle/graphics patches above.
 
+See [`docs/REMAINING_LOCALIZATION.md`](docs/REMAINING_LOCALIZATION.md) for the technical findings, reference timestamps, and what is needed to finish the credit rolls safely.
+
 ---
 
 ## Subtitle Engine Architecture

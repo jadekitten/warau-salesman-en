@@ -124,6 +124,9 @@ python work/scripts/export_english_script.py
 
 # 5. Patch Track 1 BIN and generate the English .cue sheet
 python work/scripts/build_patched_disc.py work/translations_all.json
+
+# 6. Verify hashes, sector EDC/ECC, embedded packets, and script archive
+python work/scripts/verify_final_deliverable.py
 ```
 
 This produces `Warau Salesman (English Sub).cue` and `Warau Salesman (English Sub) (Track 1).bin`, playable in **RetroArch (Genesis Plus GX)**, **MAME**, **MiSTer**, **MegaSD**, or real Sega Mega-CD hardware.
@@ -135,6 +138,7 @@ This produces `Warau Salesman (English Sub).cue` and `Warau Salesman (English Su
 - `work/translations_all.json` — All 2,794 catalogued voice entries (2,770 subtitled dialogue/vocal clips) with timed English subtitle cues
 - `work/warau_salesman_en_script.txt` — Complete human-readable English script archive, regenerated from the validated database
 - `work/scripts/export_english_script.py` — Subtitle/packet validator and authoritative script-archive exporter
+- `work/scripts/verify_final_deliverable.py` — End-to-end verifier for artifact hashes, MODE1/2352 sectors, subtitle packets, and script synchronization
 - `work/scripts/build_engine.py` — 68000 assembler & dual-CPU subtitle engine builder
 - `work/scripts/build_patched_disc.py` — Full MODE1/2352 disc patcher
 - `work/scripts/iso_patcher.py` — Bit-exact EDC + Reed-Solomon ECC sector encoder

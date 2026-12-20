@@ -44,3 +44,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# MAME staff-roll test captures and throwaway test discs
+work/credits/

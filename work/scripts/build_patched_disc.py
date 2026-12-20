@@ -330,11 +330,17 @@ def main():
             ("HAIKEI12.CNS", "localized English Prologue Business Card (Held)"),
             ("HAIKEI19.CNS", "localized English Prologue Business Card (Bar Counter)"),
             ("WS_TITLE.CNS", "localized English Prologue Ending Title Logo Card"),
+            ("YS_MOJI.CNS",  "localized English Episode 2 Staff Roll atlas"),
+            ("SEQ_YSOP.SEQ", "localized English Episode 2 Staff Roll sprite layout"),
+            ("TN_STAFF.TSK", "localized English Episode 1 Staff Roll text ribbon"),
+            ("WARASE2.TSK",  "localized English Episode 1 Staff Roll sequence"),
+            ("B_GRT01",      "localized English Episode 3 Staff Roll tiles + map"),
+            ("B_PRG39",      "localized English Episode 3 Staff Roll tile DMA plan"),
         ):
             asset_path = ENG_DIR / asset_name
             if asset_path.exists():
                 asset_data = asset_path.read_bytes()
-                ae_ent = by_name[asset_name]
+                ae_ent = by_name[asset_name] if asset_name in by_name else by_name[asset_name + "."]
                 assert len(asset_data) == ae_ent["size"], f"Size mismatch for {asset_name}: {len(asset_data)} vs {ae_ent['size']}"
                 write_file_at_lba(f, ae_ent["lba"], asset_data)
                 print(f"Patched {desc} {asset_name} @ LBA {ae_ent['lba']} ({len(asset_data)}B)")
@@ -352,8 +358,9 @@ def main():
             if name.endswith((".PCM", ".CNS", ".SEQ", ".DAT", ".TXT", ".MSG")):
                 continue
             # Use localized Main CPU executable (e.g. DCOPY.TSK / DLOAD.TSK commercial bubbles) if present!
-            if name in ("DCOPY.TSK", "DLOAD.TSK") and (ENG_DIR / name).exists():
-                raw = (ENG_DIR / name).read_bytes()
+            # (the staff-roll programs WARASE2.TSK / B_PRG39 are localized too: patch on top of those)
+            if e["local_name"] in ("DCOPY.TSK", "DLOAD.TSK", "WARASE2.TSK", "B_PRG39") and (ENG_DIR / e["local_name"]).exists():
+                raw = (ENG_DIR / e["local_name"]).read_bytes()
             else:
                 raw = (EXT_DIR / e["local_name"]).read_bytes()
             if b"\x00\xc0\x00\x04" in raw:

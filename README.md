@@ -35,9 +35,11 @@ English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega
 - **All 3 Ending Staff Rolls** (`TN_STAFF.TSK` + `WARASE2.TSK`, `YS_MOJI.CNS` + `SEQ_YSOP.SEQ`, `B_GRT01.` + `B_PRG39.`) — Every role and name re-typeset in English (yellow headers, white names, full voice cast), with the original timing, scrolling and artwork; both Episode 3 roll variants included.
 - **Prologue Business Card & Ending Title Logo** (`HAIKEI12.CNS`, `HAIKEI19.CNS`, `WS_TITLE.CNS`) — Redrawn Moguro business card (`FUKUZO MOGURO — Filling the Emptiness in Your Heart ♡`) both held in Moguro's hand and resting on the bar counter, plus the end-of-Prologue `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo card and copyright line with the animated grinning mouth preserved.
 
+- **Background Signs, Posters & Story Pages** — Redrawn in the original art style: the three Episode 2 scene newspapers (`YS_S0401`, `YS_S0502`, `YS_S1102`) and the Episode 3 magazine (`B_GR021`); the `BAR MA NO SU` signboard in the Prologue and every Episode 3 camera angle; the Episode 3 stock board (`TSE DOW / CLOSE`), station sign (`MARUMARU STATION`, `EXIT` / `ENTRY`) and street signs (`SWEET♥HEART`, `TAROT`, `TELE CLUB`) by day and by night; the Episode 2 `HOSPITAL` sign and `B5 PAPER` box; the Episode 1 night-city neon (`PALACE`, `MICHINOKU`) and office poster (`NO WASTEFUL COPYING`).
+
 ### Original Japanese graphics remaining
 
-- **Incidental artwork** — Small background print such as shop signage, graffiti, station signs, magazine/manga props, and similar illustrated text remains as drawn in the original artwork. These are not menu or dialogue interfaces and are not covered by the subtitle/graphics patches above.
+- **Small incidental artwork** — A few tiny or partly hidden background details remain as drawn: illegible plaques and labels, a cut-off building sign, and two screens whose map layout is not yet decoded. See [`docs/BACKGROUND_ART_INVENTORY.md`](docs/BACKGROUND_ART_INVENTORY.md).
 
 See [`docs/REMAINING_LOCALIZATION.md`](docs/REMAINING_LOCALIZATION.md) for the staff-roll formats and the remaining artwork.
 

@@ -33,18 +33,26 @@ How each roll was made to fit:
 
 To test a roll, use `work/scripts/make_credit_test_disc.py` with `work/scripts/mame_credits_ep2.lua`. VRAM can be dumped through `vdp_shadow.lua`.
 
-## Incidental Japanese artwork
+## Background artwork
 
-Small text drawn directly into illustrated backgrounds also remains Japanese,
-including for example:
+Signs, posters and story pages drawn into the backgrounds have been redrawn in
+English; `docs/BACKGROUND_ART_INVENTORY.md` lists every item with its status.
+The builders edit one screen at a time through `work/scripts/scene_edit.py`:
 
-- city billboards and shop signs in Episode 1;
-- karaoke flyers, posters, and wall graffiti in Episode 2;
-- manga/newspaper pages, station signs, and shop notices in Episode 3.
+- Only the file's first compressed stream is decoded; it is re-encoded to exactly
+  its original length (`cmdlz_exact.py`, greedy first, optimal parse if needed)
+  and the rest of the file is copied unchanged, so later streams keep their offsets.
+- Changed cells may only use tile slots that no unchanged map word references, and
+  only below the tile count the scene script actually DMAs to VRAM
+  (`bgr_scene_info.py` lists those DMA ops for Episode 3 files).
+- Some maps are stored rotated (a scrolled plane): `B_GR082` by 16 columns, the
+  Episode 3 street panorama by 0/1/30 columns, `TN_SC02` wraps at 40 columns, and
+  `BK_SC05` holds two camera positions side by side.
 
-These are artwork edits rather than menu/dialogue interfaces. Localizing them
-needs per-image redraw work and visual review; no general asset-level text
-replacement exists.
+Still Japanese (priority 3): the `BA_S2120`/`BA_S2132` and `YS_S0205` pillar signs
+(map layouts not decoded cleanly), the `B_GR143` door plaque and `B_GR020`
+building sign (not legible), a tiny awning label, and the カラ part of the
+Episode 1 karaoke sign hidden behind its "GO" disc.
 
 ## Reference capture
 

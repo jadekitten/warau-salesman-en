@@ -70,9 +70,12 @@ emu.register_frame_done(function()
     if frame >= 1580 and frame <= 1590 then btns["P1 Left"]:set_value(1) end
     if frame >= 1620 and frame <= 1630 then btns["P1 C"]:set_value(1); btns["%p C"]:set_value(1) end
     if frame >= 2300 and frame <= 2308 then btns["P1 Start"]:set_value(1) end
+    if os.getenv("WS_PROLOGUE") and frame >= 2980 and frame <= 2988 then btns["P1 Down"]:set_value(1) end
     if frame >= 3050 and frame <= 3058 then btns["P1 C"]:set_value(1); btns["%p C"]:set_value(1) end
     if os.getenv("WS_EP") ~= "1" and frame >= 3520 and frame <= 3528 then btns["P1 " .. (os.getenv("WS_KEY1") or "Down")]:set_value(1) end
     if os.getenv("WS_EP") == "3" and frame >= 3560 and frame <= 3568 then btns["P1 " .. (os.getenv("WS_KEY2") or "Down")]:set_value(1) end
+    local pe = tonumber(os.getenv("WS_PRESS_EVERY") or "0")
+    if pe > 0 and frame > 4000 and frame % pe < 6 then btns["P1 C"]:set_value(1) end
     if frame >= tonumber(os.getenv("WS_SELF") or "3620") and frame <= tonumber(os.getenv("WS_SELF") or "3620") + 8 then btns["P1 C"]:set_value(1); btns["%p C"]:set_value(1) end
     if frame % SNAP == 0 and frame > 3600 then
         screen:snapshot(string.format("%s/f%06d.png", out_dir, frame))

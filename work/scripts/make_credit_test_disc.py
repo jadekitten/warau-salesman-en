@@ -2,7 +2,7 @@
 SEQ_YSOP.SEQ's entry redirected to its ending branch so that choosing Episode 2
 on the scenario map plays the Episode 2 ending/staff roll immediately.
 Usage: python make_credit_test_disc.py [base_track1.bin] [extra NAME=path ...]"""
-import json, shutil, sys
+import json, os, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from build_patched_disc import write_file_at_lba, read_sector
@@ -24,7 +24,8 @@ with open(t1, "r+b") as f:
     else:
         data = bytearray(b"".join(read_sector(f, e["lba"] + i) for i in range((e["size"] + 2047) // 2048))[: e["size"]])
     assert data[0x44:0x4A] == bytes.fromhex("000f00ff5c1c"), data[0x44:0x4A].hex()
-    data[0x44:0x4A] = bytes.fromhex("00f000ff7580")
+    if not os.getenv("WS_NO_ENDING_JUMP"):
+        data[0x44:0x4A] = bytes.fromhex("00f000ff7580")
     write_file_at_lba(f, e["lba"], bytes(data))
     for name, p in extras.items():
         d = Path(p).read_bytes()

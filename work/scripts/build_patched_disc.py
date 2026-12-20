@@ -382,6 +382,16 @@ def main():
             ("B_GR300",      "localized English Episode 3 choice menus"),
             ("B_GR320",      "localized English Episode 3 choice menus"),
             ("B_GR321",      "localized English Episode 3 choice menus"),
+            ("TN_SC031.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC05.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC06.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC08.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC081.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC09.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC10.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC11.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC111.TSK", "localized English Episode 1 choice menus"),
+            ("TN_SC12.TSK", "localized English Episode 1 choice menus"),
         ):
             asset_path = ENG_DIR / asset_name
             if asset_path.exists():

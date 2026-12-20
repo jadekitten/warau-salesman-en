@@ -1041,13 +1041,13 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.27s -  1.47s : Whoa, whoa, whoa!
 
 [BAKE0335.] (3.62s)
-   0.27s -  2.89s : I'm not Kiichi Isobe!
+   0.27s -  2.89s : I'm not Kin'ichi Isobe!
 
 [BAKE0336.] (2.39s)
    0.65s -  1.15s : Whoa!
 
 [BAKE0337.] (7.24s)
-   3.31s -  6.61s : Some guy who looks like / Kiichi Isobe is getting away!
+   3.31s -  6.61s : Some guy who looks like / Kin'ichi Isobe is getting away!
 
 [BAKE0338.] (9.05s)
    0.46s -  1.34s : Whoooa!
@@ -1100,7 +1100,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.27s -  0.77s : Huh?!
 
 [BAKE0353.] (10.51s)
-   0.49s -  3.75s : Not as Kiichi Isobe this time.
+   0.49s -  3.75s : Not as Kin'ichi Isobe this time.
    3.75s -  9.33s : Transform and have a proper / home and life of your own.
 
 [BAKE0354.] (2.10s)
@@ -2260,7 +2260,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [BAKE0734.] (7.32s)
    0.49s -  3.45s : Around 10 p.m. today, a detective / fired at theft suspect
-   3.45s -  6.43s : Kinichi Isobe as he tried to flee.
+   3.45s -  6.43s : Kin'ichi Isobe as he tried to flee.
 
 [BAKE0735.] (7.41s)
    0.30s -  3.72s : The bullet struck his head, / killing Isobe instantly.
@@ -2317,7 +2317,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [BAKE0750.] (5.59s)
    0.30s -  2.39s : Wh-Why am I so nervous?
-   2.39s -  4.97s : I'm not Kinichi Isobe anymore!
+   2.39s -  4.97s : I'm not Kin'ichi Isobe anymore!
 
 [BAKE0751.] (3.51s)
    0.23s -  3.49s : Hey, hey, isn't that Shibume?!
@@ -3613,7 +3613,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [BAKE1181.] (5.79s)
    0.14s -  2.45s : Hey, what are you so nervous about?
-   2.45s -  5.53s : I'm not Kiichi Isobe right now.
+   2.45s -  5.53s : I'm not Kin'ichi Isobe right now.
 
 [BAKE1182.] (2.68s)
    0.20s -  2.13s : Now then, where should I go?
@@ -5708,7 +5708,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    1.13s -  5.85s : Oh, come on! Look, your wife / is pretty and all, Chief...
 
 [TANO0102.PCM] (9.90s)
-   0.46s -  2.96s : Oh, honestly, Mr. Tanomoshi.
+   0.46s -  2.96s : Oh, honestly, Mr. Tanomo.
    2.96s -  9.32s : At least while you're here, / forget about your wife.
 
 [TANO0103.PCM] (4.26s)
@@ -5723,7 +5723,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO0113.PCM] (7.87s)
    0.55s -  3.30s : No matter how mad I am,
-   3.30s -  6.19s : I could never blame / Mr. Tanomoshi.
+   3.30s -  6.19s : I could never blame / Mr. Tanomo.
 
 [TANO0124.PCM] (5.58s)
    2.73s -  4.97s : Even the way he bows out / is brilliant.
@@ -5986,7 +5986,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO0273.PCM] (7.13s)
    0.30s -  3.80s : Oh-ho-ho-ho-ho!
-   3.80s -  7.01s : Thank you for last night, / Mr. Tanomoshi!
+   3.80s -  7.01s : Thank you for last night, / Mr. Tanomo!
 
 [TANO0274.PCM] (2.09s)
    0.00s -  0.64s : Yes...
@@ -6015,7 +6015,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.36s -  2.56s : If it's nothing important, / please leave.
 
 [TANO0283.PCM] (3.50s)
-   0.23s -  3.09s : As expected of you, / Mr. Tanomoshi.
+   0.23s -  3.09s : As expected of you, / Mr. Tanomo.
 
 [TANO0284.PCM] (6.56s)
    0.27s -  5.97s : Whatever I said last night was / just drunken rambling!
@@ -6043,7 +6043,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.33s -  2.33s : What a creepy old man.
 
 [TANO0292.PCM] (3.71s)
-   0.23s -  3.19s : Chief Tanomoshi? Your wife is / on the line.
+   0.23s -  3.19s : Chief Tanomo? Your wife is / on the line.
 
 [TANO0293.PCM] (2.43s)
    0.17s -  2.25s : What? From home?
@@ -6381,14 +6381,14 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    5.00s -  6.30s : See ya!
 
 [TANO0394.PCM] (4.68s)
-   0.50s -  4.20s : Chief Tanomoshi, / Mr. Makiuri has already...
+   0.50s -  4.20s : Chief Tanomo, / Mr. Makiuri has already...
 
 [TANO0395.PCM] (2.13s)
    0.40s -  1.70s : Did he already leave?
 
 [TANO0396.PCM] (6.81s)
    0.40s -  3.20s : When I explained what happened,
-   3.20s -  5.80s : he laughed and said, / 'Sounds just like Tanomoshi.'
+   3.20s -  5.80s : he laughed and said, / 'Sounds just like Tanomo.'
 
 [TANO0397.PCM] (3.94s)
    0.30s -  3.60s : I see. Sorry for the trouble.
@@ -6439,7 +6439,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    3.80s -  7.50s : We can't waste resources, / after all.
 
 [TANO0412.PCM] (5.00s)
-   0.90s -  4.50s : Mr. Tanomoshi, you sure drink / well, as always.
+   0.90s -  4.50s : Mr. Tanomo, you sure drink / well, as always.
 
 [TANO0413.PCM] (3.72s)
    0.60s -  2.90s : Think I'll have another glass.
@@ -6454,7 +6454,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.60s -  3.00s : Urgh...
 
 [TANO0417.PCM] (4.04s)
-   0.60s -  3.00s : Huh?! What's wrong, / Mr. Tanomoshi?!
+   0.60s -  3.00s : Huh?! What's wrong, / Mr. Tanomo?!
 
 [TANO0418.PCM] (5.43s)
    0.30s -  5.00s : Whoa, this is the first time / I've seen the Chief get drunk!
@@ -6523,7 +6523,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.20s -  2.60s : Are you still following me around?
 
 [TANO0439.PCM] (8.94s)
-   0.30s -  4.40s : Mr. Tanomoshi, if things go on / like this...
+   0.30s -  4.40s : Mr. Tanomo, if things go on / like this...
    4.40s -  8.60s : ...your mind is bound to break.
 
 [TANO0440.PCM] (7.13s)
@@ -6641,7 +6641,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.80s -  5.70s : As if five or six neat glasses / could get me drunk!
 
 [TANO0476.PCM] (4.29s)
-   0.10s -  3.90s : But I'm worried about your health, / Mr. Tanomoshi.
+   0.10s -  3.90s : But I'm worried about your health, / Mr. Tanomo.
 
 [TANO0477.PCM] (6.37s)
    0.20s -  5.90s : If you ruin your health, / I can't lean on you anymore.
@@ -6675,7 +6675,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO0487.PCM] (7.56s)
    0.80s -  4.50s : Oh, you're here already?
-   4.50s -  6.70s : Mr. Tanomoshi~!
+   4.50s -  6.70s : Mr. Tanomo~!
 
 [TANO0489.PCM] (3.12s)
    0.50s -  2.50s : Uwaaah...!
@@ -6706,14 +6706,14 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.18s -  6.55s : Ooooh...!
 
 [TANO0500.PCM] (11.43s)
-   0.60s -  5.50s : Come, do as you please, / Mr. Tanomoshi.
+   0.60s -  5.50s : Come, do as you please, / Mr. Tanomo.
    5.50s - 10.70s : You can let me spoil you / as much as you like.
 
 [TANO0501.PCM] (5.43s)
    0.35s -  4.95s : Nnnngh...!
 
 [TANO0504.PCM] (10.80s)
-   0.00s -  4.70s : I am a secret friend / of Mr. Tanomoshi's.
+   0.00s -  4.70s : I am a secret friend / of Mr. Tanomo's.
    4.70s -  9.90s : Your husband is currently / recuperating.
 
 [TANO0505.PCM] (6.45s)
@@ -6741,7 +6741,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.30s -  4.10s : Having too much expected of you / is tiring work.
 
 [TANO0518.PCM] (7.67s)
-   0.30s -  7.00s : The Tanomoshi family's happiness / depends on that, doesn't it?
+   0.30s -  7.00s : The Tanomo family's happiness / depends on that, doesn't it?
 
 [TANO2000.PCM] (10.43s)
    0.10s -  4.50s : I fill the emptiness inside / everyone's heart.
@@ -6778,7 +6778,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    5.40s -  7.60s : It's not like I asked for it.
 
 [TANO2009.PCM] (9.04s)
-   0.20s -  4.80s : Chief Tanomoshi! How come you're / so popular with everyone?
+   0.20s -  4.80s : Chief Tanomo! How come you're / so popular with everyone?
    4.80s -  9.00s : How should I know?
 
 [TANO2010.PCM] (10.99s)
@@ -6845,7 +6845,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO2023.PCM] (10.00s)
    0.90s -  3.30s : Hey, that's my glass!
-   3.30s -  6.80s : Yours is right over here, / Mr. Tanomoshi.
+   3.30s -  6.80s : Yours is right over here, / Mr. Tanomo.
    6.80s -  9.20s : Ah, right, my mistake.
 
 [TANO2024.PCM] (10.00s)
@@ -6860,7 +6860,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO2026.PCM] (9.47s)
    0.70s -  3.10s : Wait, are you getting drunk?
-   3.10s -  7.10s : There's no way Mr. Tanomoshi / could get drunk!
+   3.10s -  7.10s : There's no way Mr. Tanomo / could get drunk!
    7.10s -  8.90s : Right?
 
 [TANO2027.PCM] (8.46s)
@@ -6903,7 +6903,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO2035.PCM] (10.75s)
    0.80s -  4.30s : Huh? Even with a wife / that pretty?
-   6.20s - 10.00s : Is Mr. Tanomoshi's wife really / that gorgeous?
+   6.20s - 10.00s : Is Mr. Tanomo's wife really / that gorgeous?
 
 [TANO2036.PCM] (9.36s)
    1.00s -  4.70s : Yeah, she's like a high-class / lady.
@@ -6916,7 +6916,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO2038.PCM] (10.59s)
    1.00s -  5.10s : Hey! I said cut it out!
-   5.70s -  9.50s : I'm so jealous of Mr. Tanomoshi's / wife!
+   5.70s -  9.50s : I'm so jealous of Mr. Tanomo's / wife!
 
 [TANO2039.PCM] (7.93s)
    0.40s -  4.10s : Well then, I'll be taking / my leave now.
@@ -7001,7 +7001,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    8.20s - 10.60s : We just got here!
 
 [TANO2057.PCM] (7.06s)
-   0.30s -  3.80s : Mr. Tanomoshi, stay just / a little longer.
+   0.30s -  3.80s : Mr. Tanomo, stay just / a little longer.
    3.80s -  6.60s : Hmm...
 
 [TANO2058.PCM] (10.37s)
@@ -7081,7 +7081,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [TANO2079.PCM] (10.96s)
    0.50s -  2.40s : Mental balance...?
-   2.40s -  5.50s : Very well, Mr. Tanomoshi.
+   2.40s -  5.50s : Very well, Mr. Tanomo.
    5.50s - 10.30s : Let me introduce you to someone / you can safely lean on.
 
 [TANO2080.PCM] (11.43s)
@@ -7139,7 +7139,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    5.50s - 11.40s : I think I wet myself again...
 
 [TANO2102.PCM] (11.43s)
-   0.10s -  6.90s : Seeing that, can you understand / Mr. Tanomoshi's true heart...
+   0.10s -  6.90s : Seeing that, can you understand / Mr. Tanomo's true heart...
    6.90s - 11.00s : ...or does it fill you / with disgust?
 
 [YS_BTL13.PCM] (8.83s)
@@ -8139,7 +8139,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.55s -  5.63s : In any case, it seems you managed / to make it into the newspaper.
 
 [YUKI0340.PCM] (9.15s)
-   0.23s -  8.34s : Although it was as 'Isao Kumai, / the bizarre pervert illustrator.'
+   0.23s -  8.34s : Although it was as 'Isamu Kumai, / the bizarre pervert illustrator.'
 
 [YUKI0341.PCM] (2.77s)
    0.14s -  2.32s : Oh my! Whatever is the matter?
@@ -8262,7 +8262,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 
 [YUKI0379.PCM] (7.15s)
    0.36s -  3.30s : If you did that, we could run / a huge feature on you--
-   3.30s -  6.65s : 'Isao Kumai, the Eccentric / Illustrator'!
+   3.30s -  6.65s : 'Isamu Kumai, the Eccentric / Illustrator'!
 
 [YUKI0380.PCM] (2.08s)
    0.27s -  0.97s : Whew...
@@ -8604,7 +8604,7 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.52s -  2.34s : I see. Thank you very much.
 
 [YUKI0490.PCM] (5.57s)
-   0.39s -  4.91s : Today we welcomed red-hot / illustrator Isao Kumai as our guest,
+   0.39s -  4.91s : Today we welcomed red-hot / illustrator Isamu Kumai as our guest,
 
 [YUKI0491.PCM] (4.11s)
    0.07s -  3.69s : and heard the robber-catching tale / that made him famous overnight.

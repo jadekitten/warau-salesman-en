@@ -32,6 +32,7 @@ English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega
 - **Save / Load / Copy / Swap Data UI & Moguro Commercial** (`DCOPY0.TSK`, `DLOAD0.TSK`, `DCOPY.TSK`, `DLOAD.TSK`) — Metallic headers (`INTERNAL RAM` / `RAM CARTRIDGE`), all 9 save slots, slot stamps, `YES`/`NO` popup, all prompt/confirm/status/error dialogs, and Moguro's 6-page Backup RAM Cartridge commercial speech bubbles.
 - **All 3 Episode Title Cards & Character Intro Cards** (`TN_OPEN0.TSK`, `YS_OP_02.CNS`, `B_GR000.`) — Redrawn glowing English title cards (`RELIABLE FACE`, `COSTLY COURAGE`, `MAN IN DISGUISE`) and character bio overlays (`Yusuke Tanomo (41) / Department Chief`, `Isamu Kumai (24) / Illustrator`, `Kin'ichi Isobe (36) / Salaryman`).
 - **Episode 2 Story Choices & All 4 Newspapers** (`YS_FONT0.DAT`, `YS_FONT1.DAT`, `FONT.DAT`, `KIJI_1.CNS`, `YS_KIJI4.CNS`, `YS_KIJI7.CNS`, `YS_KIJI8.CNS`) — All 16 interactive story choices and every newspaper article & hero-clipping collage headline.
+- **Episode 3 Story Choices** (choice-menu glyph blocks in 26 `B_GR*` scene files) — All 42 in-scene choice menus (98 options) re-rendered in English inside the original menu sprites.
 - **All 3 Ending Staff Rolls** (`TN_STAFF.TSK` + `WARASE2.TSK`, `YS_MOJI.CNS` + `SEQ_YSOP.SEQ`, `B_GRT01.` + `B_PRG39.`) — Every role and name re-typeset in English (yellow headers, white names, full voice cast), with the original timing, scrolling and artwork; both Episode 3 roll variants included.
 - **Prologue Business Card & Ending Title Logo** (`HAIKEI12.CNS`, `HAIKEI19.CNS`, `WS_TITLE.CNS`) — Redrawn Moguro business card (`FUKUZO MOGURO — Filling the Emptiness in Your Heart ♡`) both held in Moguro's hand and resting on the bar counter, plus the end-of-Prologue `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo card and copyright line with the animated grinning mouth preserved.
 
@@ -63,7 +64,7 @@ See [`docs/REMAINING_LOCALIZATION.md`](docs/REMAINING_LOCALIZATION.md) for the s
 
 ## Quick Patching (Recommended)
 
-A pre-built **xdelta3** binary patch (~1.1 MB) is included in [`patch/`](patch/):
+A pre-built **xdelta3** binary patch (~2.5 MB) is included in [`patch/`](patch/):
 
 - **`patch/Warau Salesman (English Sub) (Track 1).xdelta`** — binary delta for Track 1
 - **`patch/Warau Salesman (English Sub).cue`** — matching `.cue` sheet (references patched Track 1 + untouched original Tracks 2 & 3)
@@ -84,8 +85,8 @@ A pre-built **xdelta3** binary patch (~1.1 MB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `01B852B3F66BC807B9B274524A836DE15B0BAB16F86F9C0F5128455E6F02781D` | `35FDBF4FF0803720B1BF985EC8109001` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 1,168,417 B | `40C8552C9137B053E154E019351F48A292A02AA785ED0B74F47D8051908778A9` | `5C5FF82ADA2765EA6220BB523E1F0FA2` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `E4BE89C4C805D95FC55B2B6055C2CFE5188C23A798BEDB7D1E3D8FCA797D467B` | `635694BB9AED356E5FD887DF407DD8E7` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 2,479,338 B | `FDB021AFCC0DEAC07D4D8813A4AA77E268593EEFA2C3BE26A3384F4D50B71482` | `2B7CB18E6F6B7CDABE8927D0C191793A` |
 
 ---
 
@@ -122,6 +123,8 @@ python work/scripts/build_ep1_choices.py
 python work/scripts/build_ep2_newspapers.py
 python work/scripts/build_prologue_cards.py
 python work/scripts/build_prologue_logo.py
+# Episode 3 choice menus: run after any Episode 3 sign/poster builder (it edits the same B_GR files in work/engine)
+python work/scripts/build_ep3_choices.py
 
 # 4. Validate subtitles and regenerate the human-readable script archive
 python work/scripts/export_english_script.py

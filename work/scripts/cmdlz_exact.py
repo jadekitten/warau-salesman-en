@@ -127,12 +127,22 @@ def compress_exact(raw, target, init_lit1=False):
     p = 1 if init_lit1 else 0
     for t in toks:
         pos_of.append(p); p += t[1] if t[0] == "m" else 1
-    i = len(toks) - 1
-    while len(ser(toks)) < target - 140 and i >= 0:
-        if toks[i][0] == "m":
-            ln = toks[i][1]; start = pos_of[i]
-            toks[i:i + 1] = [("l", raw[start + k]) for k in range(ln)]
+    # size with everything from token i on turned into literals, worked out in one pass:
+    # bytes up to the last literal run before i + that run joined with the literal tail + end byte
+    run_cost = lambda k: k + (k + 126) // 127
+    base = 1 if init_lit1 else 0; run = 0; size = []
+    for t, q in zip(toks, pos_of):
+        size.append(base + run_cost(run + len(raw) - q) + 1)
+        if t[0] == "l":
+            run += 1
+        else:
+            base += run_cost(run) + 2; run = 0
+    size.append(base + run_cost(run) + 1)
+    i = len(toks)
+    while i > 0 and size[i] < target - 140:
         i -= 1
+    tail = pos_of[i] if i < len(toks) else len(raw)
+    toks = toks[:i] + [("l", b) for b in raw[tail:]]
     # 2) fine adjust: each extra literal-run split adds exactly one byte
     cur = len(ser(toks))
     need = target - cur

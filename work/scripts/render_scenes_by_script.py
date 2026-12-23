@@ -11,8 +11,9 @@ B_PRGxx (Episode 3; loaded at $FF0000):
   0B file 2 | 0C vram words src.l | 1E vram words src.l | 0D n = draw map record n;
   record: src.l flags(800C/8004) w.b h.b vram [add]; graphics start at $200200.
 Files come from work/engine when a builder changed them. Output: work/ui_audit/scene_renders/*.png
+Each image has a .json beside it (files, map address, size, tile add) for scene_patch.py.
 """
-import contextlib, glob, io, os, re, struct, sys
+import contextlib, glob, io, json, os, re, struct, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -109,7 +110,11 @@ def rescue(wram, words, w, h):
 class Scene:
     def __init__(self, tag):
         self.tag, self.wram, self.vram, self.pend, self.seen, self.n = tag, bytearray(0x40000), bytearray(0x10000), [], set(), 0
-        self.files = []
+        self.files, self.at = [], {}                # at: file -> word RAM offset it was loaded to
+
+    def save(self, name, im, files, s, w, h, add):
+        Image.fromarray(GRAY[im]).save(OUT / (name + ".png"))
+        (OUT / (name + ".json")).write_text(json.dumps(dict(at={f: self.at[f] for f in files[-6:]}, map=s, w=w, h=h, add=add)))
 
     def tiles(self, src, vram, words):
         s = src - 0x200000; n = min(words * 2, 0x10000 - vram, 0x40000 - s)
@@ -121,12 +126,12 @@ class Scene:
         if not (0 <= s and s + w * h * 2 <= 0x40000) or w * h < 12:
             return
         words = [(v + add) & 0xFFFF for v in struct.unpack_from(">%dH" % (w * h), self.wram, s)]
-        self.pend.append((words, w, h, where, draw(self.vram, words, w, h), list(self.files)))
+        self.pend.append((words, w, h, where, draw(self.vram, words, w, h), list(self.files), s, add))
         self.cur = None
 
     def flush(self):
         """tiles may be sent after the map: keep whichever moment fits together better"""
-        for words, w, h, where, im0, files in self.pend:
+        for words, w, h, where, im0, files, s, add in self.pend:
             im1 = draw(self.vram, words, w, h)
             im = max((im0, im1), key=lambda q: (q.any() and continuity(q), 0))
             if (not im.any() or continuity(im) < .72) and w * h >= 48:
@@ -138,7 +143,7 @@ class Scene:
                 continue
             self.seen.add(key)
             f = "+".join(x.split(".")[0] for x in files[-2:])
-            Image.fromarray(GRAY[im]).save(OUT / f"{self.tag}_{where:05x}_{f}_{w}x{h}_{int(continuity(im) * 100)}.png")
+            self.save(f"{self.tag}_{where:05x}_{f}_{w}x{h}_{int(continuity(im) * 100)}", im, files, s, w, h, add)
             self.n += 1
         self.pend = []
 
@@ -155,7 +160,7 @@ def seq(path):
             if m:
                 sc.flush(); nm = m.group().decode(); g = load(nm); a = L(k + 2) - 0x80000
                 g = g[:0x40000 - a]; sc.wram[a:a + len(g)] = g
-                if nm.endswith("CNS"): sc.files.append(nm)
+                if nm.endswith("CNS"): sc.files.append(nm); sc.at[nm] = a
                 i = k + 4; continue
         if op in (0xB2, 0xA2) and gfx(i + 1):
             sc.tiles(L(i + 1), w[i + 3], w[i + 5]); i += 6; continue
@@ -214,7 +219,7 @@ def prg(path):
         op = w[i]
         if op == 0xB and w[i + 1] < len(nm) and w[i + 2] in (1, 2) and nm[w[i + 1]].startswith(("B_GR", "BK_")):
             sc.flush(); snap(); g = load(nm[w[i + 1]]); sc.wram[:0x200] = bytes(0x200)
-            sc.wram[0x200:0x200 + len(g)] = g[:0x3FE00]; sc.files.append(nm[w[i + 1]]); i += 3; continue
+            sc.wram[0x200:0x200 + len(g)] = g[:0x3FE00]; sc.files.append(nm[w[i + 1]]); sc.at[nm[w[i + 1]]] = 0x200; i += 3; continue
         if op in (0xC, 0x1E) and 0x20 <= w[i + 3] <= 0x23:
             sc.tiles(w[i + 3] << 16 | w[i + 4], w[i + 1], w[i + 2]); i += 5; continue
         if op == 0xD and w[i + 1] < len(tab) and sc.files:
@@ -238,18 +243,18 @@ def prg(path):
                 continue
             im = draw(vr, words, a, b)
             if im.any() and (best is None or continuity(im) > best[0]):
-                best = (continuity(im), im, files)
+                best = (continuity(im), im, files, k)
         if not best:
             lost += 1; continue
         if best[0] < .72 and a * b >= 48:
             r = max((rescue(wr, [(v + add) & 0xFFFF for v in struct.unpack_from(">%dH" % (a * b), wr, k)], a, b)
                      for wr in {q[0] for q in snaps if q[2]}), key=lambda q: q[0])
-            if r[0] > .45: best = (continuity(r[1]), r[1], best[2])
+            if r[0] > .45: best = (continuity(r[1]), r[1], best[2], k)
         key = best[1].tobytes()
         if key not in sc.seen:
             sc.seen.add(key); sc.n += 1
             f = "+".join(x.rstrip(".") for x in best[2][-2:])
-            Image.fromarray(GRAY[best[1]]).save(OUT / f"{sc.tag}_r{o:04x}_{f}_{a}x{b}_{int(best[0] * 100)}.png")
+            sc.save(f"{sc.tag}_r{o:04x}_{f}_{a}x{b}_{int(best[0] * 100)}", best[1], best[2], k, a, b, add)
     return f"{sc.tag}: {sc.n} maps, table {len(tab)}, records {len(rec)} ({len(unused)} by best fit, {lost} unresolved), files " + " ".join(sorted(set(sc.files)))
 
 

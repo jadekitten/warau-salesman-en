@@ -369,22 +369,43 @@ def main():
             ("B_GR051",      "localized English Episode 3 choice menus"),
             ("B_GR052",      "localized English Episode 3 choice menus"),
             ("B_GR053",      "localized English Episode 3 choice menus"),
-            ("B_GR070",      "localized English Episode 3 choice menus"),
+            ("B_GR070",      "localized English Episode 3 yakitori stall, cabaret, stock board + choice menus"),
             ("B_GR072",      "localized English Episode 3 choice menus"),
             ("B_GR074",      "localized English Episode 3 choice menus"),
             ("B_GR075",      "localized English Episode 3 choice menus"),
-            ("B_GR076",      "localized English Episode 3 choice menus"),
+            ("B_GR076",      "localized English Episode 3 yakitori curtain + choice menus"),
             ("B_GR081",      "localized English Episode 3 choice menus"),
             ("B_GR091",      "localized English Episode 3 choice menus"),
             ("B_GR102",      "localized English Episode 3 choice menus"),
             ("B_GR103",      "localized English Episode 3 choice menus"),
             ("B_GR110",      "localized English Episode 3 choice menus"),
-            ("B_GR120",      "localized English Episode 3 choice menus"),
+            ("B_GR120",      "localized English Episode 3 choice menus and alley hotel sign"),
             ("B_GR140",      "localized English Episode 3 choice menus"),
             ("B_GR141",      "localized English Episode 3 choice menus"),
             ("B_GR300",      "localized English Episode 3 choice menus"),
             ("B_GR320",      "localized English Episode 3 choice menus"),
             ("B_GR321",      "localized English Episode 3 choice menus"),
+            ("HAIKEI1.CNS",   "localized English Prologue shop signs"),
+            ("YS_S0205.CNS",  "localized English Episode 2 hospital pillar"),
+            ("YS_S0500.CNS",  "localized English Episode 2 apartment sign"),
+            ("YS_S0701.CNS",  "localized English Episode 2 video shop sign"),
+            ("YS_S0526.CNS",  "localized English Episode 2 Moguro business card"),
+            ("BA_S2120.CNS",  "localized English Episode 3 hotel pillars"),
+            ("BA_S2132.CNS",  "localized English Episode 3 hotel pillars"),
+            ("BK_OPEN.TSK",   "localized English Episode 3 stock board"),
+            ("PRO_C02.CNS",   "localized English Prologue alley sign (Bar Ma no Su)"),
+            ("B_GR020",       "localized English Episode 3 stock board and Hasegawa tower"),
+            ("B_GR041",       "localized English Episode 3 Moguro business card and ticket gates"),
+            ("B_GR050",       "localized English Episode 3 Bar Ma no Su signboard"),
+            ("B_GR080",       "localized English Episode 3 street signs (Tarot, Tele Club)"),
+            ("B_GR290",       "localized English Episode 3 hotel pillars"),
+            ("B_GR340",       "localized English Episode 3 hotel pillars and neon signs"),
+            ("B_GRB00",       "localized English Episode 3 street sign (Tele Club), fight menus and names"),
+            ("B_PRG02",       "localized English Episode 3 fight menu layout"),
+            ("B_PRG36",       "localized English Episode 3 fight menu layout"),
+            ("B_PRG37",       "localized English Episode 3 fight menu layout"),
+            ("B_PRG38",       "localized English Episode 3 fight menu layout"),
+            ("B_GRT02",       "localized English Episode 3 street sign (Tele Club) and Hasegawa tower"),
             ("TN_SC031.TSK", "localized English Episode 1 choice menus"),
             ("TN_SC05.TSK", "localized English Episode 1 choice menus"),
             ("TN_SC06.TSK", "localized English Episode 1 choice menus"),
@@ -417,8 +438,8 @@ def main():
             if name.endswith((".PCM", ".CNS", ".SEQ", ".DAT", ".TXT", ".MSG")):
                 continue
             # Use localized Main CPU executable (e.g. DCOPY.TSK / DLOAD.TSK commercial bubbles) if present!
-            # (the staff-roll programs WARASE2.TSK / B_PRG39 are localized too: patch on top of those)
-            if e["local_name"] in ("DCOPY.TSK", "DLOAD.TSK", "WARASE2.TSK", "B_PRG39") and (ENG_DIR / e["local_name"]).exists():
+            # (the staff-roll programs WARASE2.TSK / B_PRG39 and the fight programs are localized too: patch on top of those)
+            if e["local_name"] in ("DCOPY.TSK", "DLOAD.TSK", "WARASE2.TSK", "B_PRG39", "B_PRG02", "B_PRG36", "B_PRG37", "B_PRG38") and (ENG_DIR / e["local_name"]).exists():
                 raw = (ENG_DIR / e["local_name"]).read_bytes()
             else:
                 raw = (EXT_DIR / e["local_name"]).read_bytes()

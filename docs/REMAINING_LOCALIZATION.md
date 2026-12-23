@@ -5,10 +5,12 @@ localization and the original Japanese graphics that remain in the game.
 
 ## Still Japanese
 
-1. **Full-screen art:** Moguro's business card in Episodes 2 and 3, the `B_GR011` magazine
-   spreads, and the `B_GR081` map card.
-2. **Signs:** about a dozen prominent ones, mostly Episode 3, then the small ones.
-3. **`KARA` song clips:** 15 fragments with no subtitles.
+1. **Full-screen art:** the `B_GR011` magazine spreads and the `B_GR081` map card.
+2. **Small art:** magazine pile and desk nameplate (`B_GR053`), sound effect (`B_GR075`), a few tiny
+   neon and alley signs.
+3. **Karaoke lyrics:** the five Episode 3 songs (15 `KARA` clips) are captioned `*Karaoke singing*`
+   at the start of each song. The lyrics are deliberately left out: at least one song appears to be a
+   real commercial hit, and the singing could not be transcribed reliably.
 
 `docs/BACKGROUND_ART_INVENTORY.md` has the file-by-file list, including art that could not
 be rendered well enough to rule text out.
@@ -16,9 +18,9 @@ be rendered well enough to rule text out.
 ## Completed and verified
 
 - `work/translations_all.json` contains all 2,794 catalogued audio entries.
-- 2,770 entries contain timed English dialogue/vocal-reaction cues and are
+- 2,775 entries contain timed English dialogue/vocal-reaction cues and are
   embedded in the rebuilt Track 1 image.
-- The other 24 entries are the 15 `KARA` song/vocal-music fragments, short
+- The other 19 entries are the 10 continuation parts of the `KARA` songs, short
   silent/non-vocal samples, or the `YUKI0100.PCM` sound-effects bank.
 - `work/warau_salesman_en_script.txt` is generated from the validated database.
 - `work/scripts/verify_final_deliverable.py` checks artifact hashes and sizes,
@@ -62,10 +64,18 @@ with Test: CRT test, input test, scene select. Checked in MAME in all three epis
 The in-scene choice menus of all three episodes are in English. A scan of the Episode 1
 `TN_SC*` files for other blocks of two-colour text tiles found only the 10 known menus.
 
+## Episode 3 fist fights (done)
+
+`work/scripts/build_ep3_fights.py`. The four fight programs (`B_PRG02`, `36`, `37`, `38`) share one tile block in
+`B_GRB00` (decompressed `0x9C00`, tiles 0x00-0x7C) and each holds the same uncompressed table of tile numbers for the
+menus and names. The disc builder must patch its subtitle hook on top of the `work/engine` copies of these programs
+(see the list in `build_patched_disc.py`). Checked in MAME in all four fights. No other fight with menus is known.
+
 ## Background artwork
 
 The signs, posters and story pages found in the first pass have been redrawn in
-English. A second pass found more, still Japanese; `docs/BACKGROUND_ART_INVENTORY.md`
+English, and so have the prominent ones a second pass found
+(`work/scripts/build_second_pass_signs.py`, on `scene_patch.py`); `docs/BACKGROUND_ART_INVENTORY.md`
 lists both.
 The builders edit one screen at a time through `work/scripts/scene_edit.py`:
 

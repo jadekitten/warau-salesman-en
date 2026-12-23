@@ -24,7 +24,7 @@ English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega
 
 ## What Is Translated
 
-- **All 2,770 Dialogue and Vocal-Reaction Clips** — Full timed English subtitles (including every spoken dialogue line, audible vocal reaction, Episode 3 opening monologue `B_OPV06.`, `OPEN0023.`, and Episode 3 karaoke singing lines) embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane. All 2,794 catalogued clips have database entries; the remaining 24 are karaoke/ending-song recordings, silent or inaudible samples, or non-dialogue sound banks.
+- **All 2,775 Dialogue and Vocal-Reaction Clips** — Full timed English subtitles (including every spoken dialogue line, audible vocal reaction, Episode 3 opening monologue `B_OPV06.`, `OPEN0023.`, and Episode 3 karaoke singing lines) embedded directly into sector 0 of each voice PCM file (`SUB!WS93` packet format) and rendered live on the Mega Drive VDP Window Plane. All 2,794 catalogued clips have database entries; the remaining 24 are karaoke/ending-song recordings, silent or inaudible samples, or non-dialogue sound banks.
 - **Title Screen** (`WSTTL1.TSK` + `WSTITLE.TSK` HScroll patch) — Redrawn `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo aligned cleanly with the original animated dropping grinning mouth.
 - **Backup RAM Screens** (`SKYDIVER.DAT`) — Both unformatted Backup RAM and insufficient-space screens translated with original Moguro portrait & `YES`/`NO` highlight stamps preserved.
 - **Bar Ma no Su Main Menu** (`WS_MENU1.CNS`) — `SCENARIO`, `PROLOGUE`, `BONUS`, `COPY DATA`, `SWAP DATA`.
@@ -33,17 +33,20 @@ English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega
 - **All 3 Episode Title Cards & Character Intro Cards** (`TN_OPEN0.TSK`, `YS_OP_02.CNS`, `B_GR000.`) — Redrawn glowing English title cards (`RELIABLE FACE`, `COSTLY COURAGE`, `MAN IN DISGUISE`) and character bio overlays (`Yusuke Tanomo (41) / Department Chief`, `Isamu Kumai (24) / Illustrator`, `Kin'ichi Isobe (36) / Salaryman`).
 - **Episode 2 Story Choices & All 4 Newspapers** (`YS_FONT0.DAT`, `YS_FONT1.DAT`, `FONT.DAT`, `KIJI_1.CNS`, `YS_KIJI4.CNS`, `YS_KIJI7.CNS`, `YS_KIJI8.CNS`) — All 16 interactive story choices and every newspaper article & hero-clipping collage headline.
 - **In-Game Options Screen** (`TN_OPT0.TSK`, `TN_OPT1.TSK`, `TN_OPT2.TSK`) — The load / save / cursor-speed screen opened with Start in all three episodes: every plaque, prompt and error message, plus the *Ma no Su* bar sign behind them.
-- **Hidden Test Menu** — The developers left a button code in the game. On the main menu, press **Left, Left, Left, B, Left, Left, Left, B, B, Up, Down**; until you turn the console off, the Start-button options screen has an extra **Test** entry with a CRT test, an input test and a scene select. Its text is in English too.
+- **Hidden Test Menu** — The developers left a button code in the game. On the main menu, press **Left, Left, Left, B, Left, Left, Left, B, B, Up, Down**; from then on the Start-button options screen has an extra **Test** entry with a CRT test, an input test and a scene select. Its text is in English too.
 - **Episode 1 Story Choices** (choice-menu text blocks in 10 `TN_SC*.TSK` scene files) — All 10 in-scene choice menus (34 options) re-rendered in English inside the original menu sprites.
 - **Episode 3 Story Choices** (choice-menu glyph blocks in 26 `B_GR*` scene files) — All 42 in-scene choice menus (98 options) re-rendered in English inside the original menu sprites.
+- **Episode 3 Fist Fights** (`B_GRB00`, `B_PRG02`/`36`/`37`/`38`) — The menus (`What now?` Punch / Kick / Special, `Aim where?` and `Guard where?` Head / Gut / Legs) and the fighters' names in all four fights.
 - **All 3 Ending Staff Rolls** (`TN_STAFF.TSK` + `WARASE2.TSK`, `YS_MOJI.CNS` + `SEQ_YSOP.SEQ`, `B_GRT01.` + `B_PRG39.`) — Every role and name re-typeset in English (yellow headers, white names, full voice cast), with the original timing, scrolling and artwork; both Episode 3 roll variants included.
-- **Prologue Business Card & Ending Title Logo** (`HAIKEI12.CNS`, `HAIKEI19.CNS`, `WS_TITLE.CNS`) — Redrawn Moguro business card (`FUKUZO MOGURO — Filling the Emptiness in Your Heart ♡`) both held in Moguro's hand and resting on the bar counter, plus the end-of-Prologue `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo card and copyright line with the animated grinning mouth preserved.
+- **Prologue Business Card & Ending Title Logo** (`HAIKEI12.CNS`, `HAIKEI19.CNS`, `WS_TITLE.CNS`) — Redrawn Moguro business card (`FUKUZO MOGURO — Filling the Emptiness in Your Heart ♡`) held in Moguro's hand (Prologue, and again in Episodes 2 and 3: `YS_S0526.CNS`, `B_GR041`) and resting on the bar counter, plus the end-of-Prologue `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo card and copyright line with the animated grinning mouth preserved.
 
-- **Background Signs, Posters & Story Pages** — Redrawn in the original art style: the three Episode 2 scene newspapers (`YS_S0401`, `YS_S0502`, `YS_S1102`) and the Episode 3 magazine (`B_GR021`); the `BAR MA NO SU` signboard in the Prologue and every Episode 3 camera angle; the Episode 3 stock board (`TSE DOW / CLOSE`), station sign (`MARUMARU STATION`, `EXIT` / `ENTRY`) and street signs (`SWEET♥HEART`, `TAROT`, `TELE CLUB`) by day and by night; the Episode 2 `HOSPITAL` sign and `B5 PAPER` box; the Episode 1 night-city neon (`PALACE`, `MICHINOKU`) and office poster (`NO WASTEFUL COPYING`).
+- **Background Signs, Posters & Story Pages** — Redrawn in the original art style: the three Episode 2 scene newspapers (`YS_S0401`, `YS_S0502`, `YS_S1102`) and the Episode 3 magazine (`B_GR021`); the `BAR MA NO SU` signboard in the Prologue and every Episode 3 camera angle; the Episode 3 stock board (`TSE DOW / CLOSE`), station sign (`MARUMARU STATION`, `EXIT` / `ENTRY`) and street signs (`SWEET♥HEART`, `TAROT`, `TELE CLUB`) by day and by night; the Episode 2 `HOSPITAL` sign and `B5 PAPER` box; the Episode 1 night-city neon (`PALACE`, `MICHINOKU`) and office poster (`NO WASTEFUL COPYING`); the Episode 3 yakitori stall and `CABARET JINGLE BELLS` front, `HOTEL` pillars and neon, `HASEGAWA KK` tower and ticket gates; the Episode 2 `HIGURESO` apartment and `VIDEO TAPES` shop signs; and the Prologue's shop signs (`COLORFUL`, `WASHINGTONTON`, `ROSE`).
 
 ### Original Japanese graphics remaining
 
-- **Small incidental artwork** — A few tiny or partly hidden background details remain as drawn: illegible plaques and labels, a cut-off building sign, and two screens whose map layout is not yet decoded. See [`docs/BACKGROUND_ART_INVENTORY.md`](docs/BACKGROUND_ART_INVENTORY.md).
+- **Episode 3 magazine spreads and map card** (`B_GR011`, `B_GR081`) — still Japanese.
+- **Karaoke lyrics** — the five Episode 3 songs are captioned `*Karaoke singing*`; the lyrics are not translated.
+- **Small incidental artwork** — Tiny or partly hidden background details remain as drawn, and some layouts could not be rendered well enough to rule text out. See [`docs/BACKGROUND_ART_INVENTORY.md`](docs/BACKGROUND_ART_INVENTORY.md).
 
 See [`docs/REMAINING_LOCALIZATION.md`](docs/REMAINING_LOCALIZATION.md) for the staff-roll formats and the remaining artwork.
 
@@ -67,7 +70,7 @@ See [`docs/REMAINING_LOCALIZATION.md`](docs/REMAINING_LOCALIZATION.md) for the s
 
 ## Quick Patching (Recommended)
 
-A pre-built **xdelta3** binary patch (~2.7 MB) is included in [`patch/`](patch/):
+A pre-built **xdelta3** binary patch (~3 MB) is included in [`patch/`](patch/):
 
 - **`patch/Warau Salesman (English Sub) (Track 1).xdelta`** — binary delta for Track 1
 - **`patch/Warau Salesman (English Sub).cue`** — matching `.cue` sheet (references patched Track 1 + untouched original Tracks 2 & 3)
@@ -88,8 +91,8 @@ A pre-built **xdelta3** binary patch (~2.7 MB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `54841EAB0DB9A98AF83FA33FFBC7534F302003E26C7E4F1CDF31CB037CCC42AD` | `4DA4A7DF6D5E64A837F24FFFC9A075D6` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 2,746,657 B | `6061ECCC0E6C7D2FF511103E15D8F31BAE1CF43A4ADC8E602274562916C25891` | `4BF455D704ADFA32DE42F58EBDA6CCE1` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `90C6E6C9E1B9ED75B31C8F1BC06BABA3F054803AB5969D6D07E3B8724B2A9EA6` | `B50A4C17EC13C6DC4247A193BB23D81E` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 3,122,246 B | `D1182CA57B0403786CD1828543BBD30D4AA1C79A0833658B05C0C8B9EEB77806` | `97CFD5FD158A9C62104A9CE63216F57C` |
 
 ---
 
@@ -126,6 +129,10 @@ python work/scripts/build_ep1_choices.py
 python work/scripts/build_ep2_newspapers.py
 python work/scripts/build_prologue_cards.py
 python work/scripts/build_prologue_logo.py
+# Card, shop, street and station signs (rebuilds the choice menus of the three files it shares)
+python work/scripts/build_second_pass_signs.py --save
+# Episode 3 fist-fight menus and names (after the signs: both edit B_GRB00)
+python work/scripts/build_ep3_fights.py --save
 # Episode 3 choice menus: run after any Episode 3 sign/poster builder (it edits the same B_GR files in work/engine)
 python work/scripts/build_ep3_choices.py
 python work/scripts/build_tn_choices.py
@@ -146,7 +153,7 @@ This produces `Warau Salesman (English Sub).cue` and `Warau Salesman (English Su
 
 ## Key Files
 
-- `work/translations_all.json` — All 2,794 catalogued voice entries (2,770 subtitled dialogue/vocal clips) with timed English subtitle cues
+- `work/translations_all.json` — All 2,794 catalogued voice entries (2,775 subtitled dialogue/vocal clips) with timed English subtitle cues
 - `work/warau_salesman_en_script.txt` — Complete human-readable English script archive, regenerated from the validated database
 - `work/scripts/export_english_script.py` — Subtitle/packet validator and authoritative script-archive exporter
 - `work/scripts/verify_final_deliverable.py` — End-to-end verifier for artifact hashes, MODE1/2352 sectors, subtitle packets, and script synchronization

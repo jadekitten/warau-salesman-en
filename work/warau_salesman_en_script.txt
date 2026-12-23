@@ -5367,6 +5367,21 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
 [B_V17181.] (4.78s)
    0.00s -  3.50s : Perhaps he really was meant to / be one.
 
+[KARA0010.] (9.88s)
+   0.20s -  4.20s : *Karaoke singing*
+
+[KARA0020.] (11.43s)
+   0.20s -  4.20s : *Karaoke singing*
+
+[KARA0030.] (11.43s)
+   0.20s -  4.20s : *Karaoke singing*
+
+[KARA0040.] (11.43s)
+   0.20s -  4.20s : *Karaoke singing*
+
+[KARA0050.] (11.43s)
+   0.20s -  4.20s : *Karaoke singing*
+
 [OPEN0001.PCM] (3.10s)
    0.00s -  3.00s : Allow me to introduce myself.
 

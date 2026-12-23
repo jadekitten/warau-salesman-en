@@ -4,7 +4,7 @@ The first pass rendered every scene-graphics file on its own
 (`work/scripts/render_all_backgrounds.py`) and missed many layouts. A second pass
 (2026-12-22) rebuilds scenes from the scripts that draw them
 (`work/scripts/render_scenes_by_script.py`: `SEQ_*` and `B_PRG*`, about 40 s) and turned
-up the items under "Found in the second pass". Most of those are still Japanese.
+up the items under "Found in the second pass".
 
 Priority: 1 = full-screen story text the player reads; 2 = large, prominent signs;
 3 = small or partly hidden text.
@@ -32,29 +32,31 @@ Builders: `build_ep2_papers2.py`, `build_ep3_magazine.py`, `build_bar_signs.py`,
 
 ## Found in the second pass
 
-All still Japanese (the options screens, also found in this pass, are done; see above). Text was read from the renders; "…" marks parts not read with confidence.
+Redrawn by `build_second_pass_signs.py` where marked done. Text was read from the renders; "…" marks parts not read with confidence.
 
-| Pri | Episode | File(s) | Text |
-| :-: | :-- | :-- | :-- |
-| 1 | 3 | `B_GR041` | Moguro's business card, full screen: 喪黒福造 もぐろふくぞう, ココロのスキマ♡お埋めします |
-| 1 | 2 | `YS_S0526` | The same card, stored as two 40x14 halves |
-| 1 | 3 | `B_GR011` | Two magazine spreads: 宴会 / ドンチャン騒ぎ ココ!! / 絶好の穴場30選 / 幹事さん必見の見せどころ, and 夜のプレイスポット / お好みしだい / 金髪ギャルも. Also the cover 世紀のトレード |
-| 1 | 3 | `B_GR081` | Hand-drawn map card: スーパー, 公園, ココ, … |
-| 2 | 3 | `B_GR050` | Bar sign: BAR 魔の巣 |
-| 2 | 3 | `B_GR020`, `BK_OPEN` | Stock board: 東証ダウ 終値 (as already done in `B_GR100`/`B_GR130`). `B_GR020` also has a tower sign |
-| 2 | 3 | `B_GR041` | Ticket gates: 出口 / 入口 |
-| 2 | 3 | `B_GR070`, `B_GR076` | Yakitori stall: 焼とり, とり, menu slips モツ / レバ / ハツ / タン, shop curtain |
-| 2 | 3 | `BA_S2120`, `BA_S2132`, `B_GR290`, `B_GR340` | Hotel pillars: ほてる H |
-| 2 | 3 | `B_GR080`, `B_GRB00`, `B_GRT02` | Street signs: 占い館, テレクラ |
-| 2 | 3 | `B_GR120` | Hotel sign: ホテル …, small posters |
-| 2 | 2 | `YS_S0205` | Hospital pillar: 町中外科医院 |
-| 2 | 2 | `YS_S0501`, `YS_S0502` | Apartment sign: 日暮荘 |
-| 3 | 3 | `B_GR053` | Magazine pile (花よ蝶よ, 女性, クールガイ, 少年, …) and the 係長 desk nameplate |
-| 3 | 3 | `B_GR075` | Sound effect: ぎゅうっ |
-| 3 | 3 | `B_GR150`, `B_GR320`, `B_GR321`, `B_GR340` | Small alley, wall and neon signs |
-| 3 | 1 | `TN_SC02`, `TN_SC04` | More neon: サウナ, 桜, わい…, …人度 |
-| 3 | Prologue | `HAIKEI1` | Street signs: カラーフル, ワシントントン, ローズ…, … |
-| 3 | 2 | `YS_S1301` | Tiny pole plates |
+| Pri | Episode | File(s) | Text | Status |
+| :-: | :-- | :-- | :-- | :-- |
+| 1 | 3 | `B_GR041` | Moguro's business card, full screen: 喪黒福造 もぐろふくぞう, ココロのスキマ♡お埋めします | Done: same English card as the Prologue |
+| 1 | 2 | `YS_S0526` | The same card, stored as two 40x14 halves | Done |
+| 1 | 3 | `B_GR011` | Two magazine spreads: 宴会 / ドンチャン騒ぎ ココ!! / 絶好の穴場30選 / 幹事さん必見の見せどころ, and 夜のプレイスポット / お好みしだい / 金髪ギャルも. Also the cover 世紀のトレード | Left |
+| 1 | 3 | `B_GR081` | Hand-drawn map card: スーパー, 公園, ココ, … | Left |
+| 2 | 3 | `B_GR050` | Bar sign: BAR 魔の巣 | Done: MA NO SU |
+| 2 | 3 | `B_GR020`, `BK_OPEN` | Stock board: 東証ダウ 終値 (as already done in `B_GR100`/`B_GR130`). `B_GR020` also has a tower sign | Done, also in `B_GR070`: TSE DOW / CLOSE; tower (also in `B_GRT02`) HASEGAWA KK |
+| 2 | 3 | `B_GR041` | Ticket gates: 出口 / 入口 | Done, with the hanging boards: EXIT / IN / ENTRY / OUT |
+| 2 | 3 | `B_GR070`, `B_GR076` | Yakitori stall: 焼とり, とり, menu slips モツ / レバ / ハツ / タン, shop curtain | Done: YAKITORI (reversed from inside), TRIPE / LIVER / HEART / TONGUE. Next door in `B_GR070`, キャバレー ジングルベル: CABARET JINGLE BELLS |
+| 2 | 3 | `BA_S2120`, `BA_S2132`, `B_GR290`, `B_GR340` | Hotel pillars: ほてる H | Done: HOTEL |
+| 2 | 3 | `B_GR080`, `B_GRB00`, `B_GRT02` | Street signs: 占い館, テレクラ | Done: TAROT, TELE CLUB. `B_GR080` alley, ホテル よこ… and しょんべんするな!: HOTEL YOKO…, NO PEEING |
+| 2 | 3 | `B_GR120` | Hotel sign: ホテル …, small posters | Done: same alley as `B_GR080` |
+| 2 | Prologue | `PRO_C02.CNS` | Hanging plate in the alley: BAR 魔の巣 (a 320x256 zoom picture in 32x32 stamps, not a tile map) | Done: MA NO SU |
+| 2 | 2 | `YS_S0701` | Shop board: ビデオテープ。 (third stream, five 16x28 map blocks) | Done: VIDEO TAPES |
+| 2 | 2 | `YS_S0205` | Hospital pillar: 町中外科医院 | Done: HOSPITAL |
+| 2 | 2 | `YS_S0501`, `YS_S0502` | Apartment sign: 日暮荘 | Done in `YS_S0500`, which holds the art: HIGURESO (reading assumed) |
+| 3 | 3 | `B_GR053` | Magazine pile (花よ蝶よ, 女性, クールガイ, 少年, …) and the 係長 desk nameplate | Left |
+| 3 | 3 | `B_GR075` | Sound effect: ぎゅうっ | Left |
+| 3 | 3 | `B_GR150`, `B_GR320`, `B_GR321`, `B_GR340` | Small alley, wall and neon signs | `B_GR340` done: PAPAYA, SQUALL, SAKE, WAI, (UD)ON; ディ and 竜ち… left. Others left |
+| 3 | 1 | `TN_SC02`, `TN_SC04` | More neon: サウナ, 桜, わい…, …人度 | Left |
+| 3 | Prologue | `HAIKEI1` | Street signs: カラーフル, ワシントントン, ローズ…, … | Done: COLORFUL, WASHINGTONTON, ROSE. 郷… poster and the big vertical sign left |
+| 3 | 2 | `YS_S1301` | Tiny pole plates | Left |
 
 ## Not settled by either pass
 
@@ -63,7 +65,7 @@ All still Japanese (the options screens, also found in this pass, are done; see 
   `B_GR150` (64x28), `B_GR160`-`B_GR162`, `B_GR076`, `B_GR077`, `B_GR081`/`B_GR082`,
   `B_GR110`-`B_GR112`, `B_GR350`/`B_GR351` and several `SEQ_*` pieces.
 - Used by the game but never rendered cleanly: `B_GRB02`, `B_GRB03`, `B_GRB05`, `B_GR073`,
-  `HAIKEI34`, `HAIKEI40`, `HAIKEI41`, `YS_END00`, `YS_END08`, `YS_S0500`, `YS_S0701`,
+  `HAIKEI34`, `HAIKEI40`, `HAIKEI41`, `YS_END00`, `YS_END08`, 
   `YS_S0702`, `YS_3DST0`, `3D_DEMO0/1/4`, `TN_OPEN`, `TN_TITLE`, `WSTTL0`, `WARASE0/1`.
 - Most `TN_SC*` and `BK_SC*` art was only sampled, by matching tile edges
   (`work/scripts/render_maps_by_edges.py`, noisy). Checking these in an emulator is the reliable way.

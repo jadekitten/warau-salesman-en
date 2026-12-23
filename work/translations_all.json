@@ -18634,11 +18634,23 @@
   },
   "KARA0010.": {
     "duration": 9.88,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        4.2,
+        "*Karaoke singing*"
+      ]
+    ]
   },
   "KARA0020.": {
     "duration": 11.43,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        4.2,
+        "*Karaoke singing*"
+      ]
+    ]
   },
   "KARA0021.": {
     "duration": 5.71,
@@ -18650,7 +18662,13 @@
   },
   "KARA0030.": {
     "duration": 11.43,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        4.2,
+        "*Karaoke singing*"
+      ]
+    ]
   },
   "KARA0032.": {
     "duration": 5.71,
@@ -18658,7 +18676,13 @@
   },
   "KARA0040.": {
     "duration": 11.43,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        4.2,
+        "*Karaoke singing*"
+      ]
+    ]
   },
   "KARA0041.": {
     "duration": 5.71,
@@ -18670,7 +18694,13 @@
   },
   "KARA0050.": {
     "duration": 11.43,
-    "cues": []
+    "cues": [
+      [
+        0.2,
+        4.2,
+        "*Karaoke singing*"
+      ]
+    ]
   },
   "OPEN0001.PCM": {
     "duration": 3.1,

@@ -16,6 +16,7 @@ SUBMAIN.BIN v2 fixes:
                    100% offscreen Plane A rows 28-31 in 128x32, offscreen rows 56-63 in 64x64!)
            Window = $F000 (Rows 26-27 = $FD00..$FDFF: 100% free in 64x32,
                    100% offscreen Plane B row 29 in 128x32, offscreen rows 58-59 in 64x64!)
+           Exception: scenes marked with SCROLL_MARK, see "Select collision-free VRAM slot"
        - PROLOGUE.BIN / SUB_SYS (SAT=$F800, HS=$FC00):
            Tiles = $D000..$D3FF (tile_base = $0680, 32 tiles: 100% free!)
            Window = $D000 (Rows 26-27 = $DD00..$DDFF: 100% free!)
@@ -35,6 +36,7 @@ from capstone import Cs, CS_ARCH_M68K, CS_MODE_M68K_000
 from font8x8 import get_font_bytes
 
 OUT_DIR = Path(r"H:\salesman\work\engine")
+SCROLL_MARK = 0x5753                        # see "Select collision-free VRAM slot"
 
 
 class Asm68k:
@@ -438,8 +440,8 @@ def build_submain() -> bytes:
       $FFF400 (l): saved_vblank
       $FFF404 (b): cur_gen
       $FFF405 (b): shown_gen
-      $FFF406 (b): sub_visible (0=off, 1=on)
-      $FFF407 (b): upload_state (0=idle, 1=uploading tiles, 2=writing nametable)
+      $FFF406 (b): sub_visible (0=off, $FF=on)
+      $FFF407 (b): upload_state (0=idle, $FF=uploading tiles, 2=writing nametable)
       $FFF408 (l): chunk_mask (32-bit bitmask for chunks 0..19)
       $FFF40C (w): win_v_reg ($929B or $929A)
       $FFF40E (w): pal_attr_base ($8000 | pal<<13)
@@ -449,9 +451,8 @@ def build_submain() -> bytes:
       $FFF414 (w): l1_len (0..38)
       $FFF416 (w): l2_len (0..38)
       $FFF418 (w): l2_off (offset of line 2 in $FFF380)
-      $FFF41A (w): tile_base ($06E0 gameplay [$DC00..$DFFF] / $0680 PROLOGUE [$D000..$D3FF])
-      $FFF41C (w): win_reg3 ($833C Window=$F000 / $8334 Window=$D000)
-      $FFF41E (w): win_r26_hi ($7D00 [$FD00] / $5D00 [$DD00])
+      $FFF41A (w): tile_base ($06E0 gameplay [$DC00..$DFFF] / $07A0 PROLOGUE [$F400..$F7FF] / $07E0 SCROLL_MARK scenes [$FC00..$FFFF])
+      $FFF41C (w): skip_mask (tiles 0..15 that must hold no letter)
       $FFF420 (w): uniq_cnt (0..31)
       $FFF422 (l): last_vbl (detects module switches)
       $FFF426 (b): pal_wait (retry counter waiting for Palette 0 fade-in to settle)
@@ -501,6 +502,7 @@ def build_submain() -> bytes:
     r.bne("chk_commit")
     r.dw(0xB238, 0xF405)                    # gen_id == shown_gen?
     r.beq("vbl_keepalive")
+    r.label("do_clear")
     r.dw(0x11C1, 0xF405)                    # shown_gen = gen_id
     r.dw(0x4278, 0xF406)                    # sub_visible=0, upload_state=0
     r.dw(0x4A55)                            # tst.w (a5)
@@ -563,14 +565,8 @@ def build_submain() -> bytes:
 
     r.label("chk_nul_ok")
     r.dw(0x4A42)                            # empty string?
-    r.bne("chk_mask_ok")
-    r.dw(0x11F8, 0xF404, 0xF405)
-    r.dw(0x4238, 0xF406)
-    r.dw(0x4A55)
-    r.dw(0x3ABC, 0x9200)
-    r.bra("vbl_exit")
+    r.beq("do_clear")                       # (d1 is still gen_id)
 
-    r.label("chk_mask_ok")
     r.dw(0xE44A)                            # lsr.w #2, d2
     r.dw(0x5242)                            # addq.w #1, d2
     r.dw(0x7601)                            # moveq #1, d3
@@ -637,9 +633,41 @@ def build_submain() -> bytes:
 
     # ===== Build deduplicated uniq_chars[0..uniq_cnt-1] (max 31 unique chars) =====
     r.label("do_dedup")
+    # Select collision-free VRAM slot:
+    #   1) All 50 gameplay modules (SAT=$BC00, HS=$B800, 64x32/128x32/64x64):
+    #        tile_base=$06E0 ($DC00..$DFFF), Window=$F000 (Rows 26-27=$FD00..$FDFF)
+    #      Some Episode 3 scenes scroll Plane A far enough to show those tiles. build_patched_disc.py marks their
+    #      register table (regs 8/9, unused in mode 5; shadow copy at $FFD08C), and they use tile_base=$07E0
+    #      ($FC00..$FFFF: Plane B rows 56-63 in 64x64, 28-31 in 128x32, never shown by them). The Window rows
+    #      ($FD00..$FD4F, $FD80..$FDCF) lie in the middle: skip_mask leaves out tiles 8-10 and 12-14, so there
+    #      is room for 25 different characters, the most any subtitle has.
+    #   2) PROLOGUE.BIN / SUB_SYS (SAT=$F800, HS=$FC00, Reg $0B=$00 full-screen HScroll = 4B @ $FC00..$FC03!):
+    #        Pattern tiles can reach $BFFF (3-char bar scene) and Plane A/B dynamically swap
+    #        between A=$C000/B=$E000 (64x64) and A=$A000/B=$C000 (128x32/64x64).
+    #        In ALL modes:
+    #          - $F400..$F7FF (tile_base=$07A0, 32 tiles) is 100% FREE (above p080's 12-tile sprite at $F000..$F17F,
+    #            offscreen Plane B rows 40-47 when B=$E000, unused gap when B=$C000, strictly below SAT=$F800!)
+    #          - $FD00..$FDFF (Window=$F000, Rows 26-27) is 100% FREE inside unused HScroll tail $FC04..$FFFF!
+    r.dw(0x21FC, 0x06E0, 0x0000, 0xF41A)    # tile_base=$06E0, skip_mask=0
+    r.dw(0x0C78, SCROLL_MARK, 0xD08C)       # Episode 3 module that scrolls Plane A rows 56-63 into view?
+    r.bne("not_scroller")
+    r.dw(0x21FC, 0x07E0, 0x7700, 0xF41A)    # tile_base=$07E0, skip_mask=$7700
+    r.bra("slot_done")
+    r.label("not_scroller")
+    r.dw(0x0CB9); r.dl(0x6000006E); r.dl(0x00FF0000)
+    r.beq("use_prologue_slot")
+    r.dw(0x0CB8); r.dl(0x0020047A); r.dw(0xF400)
+    r.beq("use_prologue_slot")
+    r.dw(0x0CB8); r.dl(0x00FF047A); r.dw(0xF400)
+    r.bne("slot_done")
+    r.label("use_prologue_slot")
+    r.dw(0x31FC, 0x07A0, 0xF41A)            # tile_base=$07A0 ($F400..$F7FF), Window stays $F000 ($FD00..$FDFF)!
+    r.label("slot_done")
+
     r.dw(0x41F8, 0xF380)                    # a0 = text_buf
     r.dw(0x43F8, 0xF360)                    # a1 = uniq_chars
     r.dw(0x7400)                            # d2 = uniq_cnt (0..31)
+    r.dw(0x7600)                            # d3 = 0 (its high word stays 0 below)
     r.label("dd_loop")
     r.dw(0x1018)                            # move.b (a0)+, d0
     r.beq("dd_done")
@@ -658,8 +686,14 @@ def build_submain() -> bytes:
     r.label("dd_add")
     r.dw(0x0C42, 0x001F)                    # max 31 unique chars
     r.bcc("dd_loop")
+    r.dw(0x5242)                            # d2++ (= the tile number this character gets)
+    r.dw(0x3638, 0xF41C)                    # d3 = skip_mask
+    r.dw(0x0503)                            # btst d2, d3: is that tile inside the Window rows?
+    r.beq("dd_store")
+    r.dw(0x4219)                            # clr.b (a1)+: leave it out, no text character matches 0
+    r.bra("dd_add")
+    r.label("dd_store")
     r.dw(0x12C0)                            # move.b d0, (a1)+
-    r.dw(0x5242)                            # d2++
     r.bra("dd_loop")
 
     r.label("dd_done")
@@ -687,35 +721,12 @@ def build_submain() -> bytes:
     r.dw(0x0C40, 0x0010)
     r.bcs("lut_outer")
 
-    # Select collision-free VRAM slot:
-    #   1) All 50 gameplay modules (SAT=$BC00, HS=$B800, 64x32/128x32/64x64):
-    #        tile_base=$06E0 ($DC00..$DFFF), Window=$F000 (Rows 26-27=$FD00..$FDFF)
-    #   2) PROLOGUE.BIN / SUB_SYS (SAT=$F800, HS=$FC00, Reg $0B=$00 full-screen HScroll = 4B @ $FC00..$FC03!):
-    #        Pattern tiles can reach $BFFF (3-char bar scene) and Plane A/B dynamically swap
-    #        between A=$C000/B=$E000 (64x64) and A=$A000/B=$C000 (128x32/64x64).
-    #        In ALL modes:
-    #          - $F400..$F7FF (tile_base=$07A0, 32 tiles) is 100% FREE (above p080's 12-tile sprite at $F000..$F17F,
-    #            offscreen Plane B rows 40-47 when B=$E000, unused gap when B=$C000, strictly below SAT=$F800!)
-    #          - $FD00..$FDFF (Window=$F000, Rows 26-27) is 100% FREE inside unused HScroll tail $FC04..$FFFF!
-    r.dw(0x31FC, 0x06E0, 0xF41A)
-    r.dw(0x31FC, 0x833C, 0xF41C)
-    r.dw(0x31FC, 0xFD00, 0xF41E)            # win_r26_addr = full 16-bit VRAM addr ($FD00)!
-    r.dw(0x0CB9); r.dl(0x6000006E); r.dl(0x00FF0000)
-    r.beq("use_prologue_slot")
-    r.dw(0x0CB8); r.dl(0x0020047A); r.dw(0xF400)
-    r.beq("use_prologue_slot")
-    r.dw(0x0CB8); r.dl(0x00FF047A); r.dw(0xF400)
-    r.bne("slot_done")
-    r.label("use_prologue_slot")
-    r.dw(0x31FC, 0x07A0, 0xF41A)            # tile_base=$07A0 ($F400..$F7FF), Window stays $F000 ($FD00..$FDFF)!
-    r.label("slot_done")
-
     # Hide old bar during 2-3 frame upload & arm upload_state = 1 (uploads start NEXT VBlank!)
     r.dw(0x4238, 0xF406)
     r.dw(0x4A55)
     r.dw(0x3ABC, 0x9200)
     r.dw(0x11F8, 0xF404, 0xF405)            # shown_gen = cur_gen
-    r.dw(0x11FC, 0x0001, 0xF407)            # upload_state = 1
+    r.dw(0x50F8, 0xF407)                    # st: upload_state = $FF (uploading tiles)
     r.dw(0x4278, 0xF412)                    # upload_idx = 0
     r.bra("vbl_exit")
 
@@ -786,23 +797,23 @@ def build_submain() -> bytes:
     r.dw(0x4A78, 0xF416)                    # tst.w l2_len
     r.bne("map_two_lines")
 
-    r.dw(0x3038, 0xF41E); r.dw(0x0640, 0x0080); r.bsr("set_vram_cmd")
+    r.dw(0x303C, 0xFD80); r.bsr("set_vram_cmd")
     r.dw(0x41F8, 0xF380); r.dw(0x3038, 0xF414)
     r.bsr("write_win_row")
     r.dw(0x31FC, 0x929B, 0xF40C)
     r.bra("map_enable_win")
 
     r.label("map_two_lines")
-    r.dw(0x3038, 0xF41E); r.bsr("set_vram_cmd")
+    r.dw(0x303C, 0xFD00); r.bsr("set_vram_cmd")
     r.dw(0x41F8, 0xF380); r.dw(0x3038, 0xF414)
     r.bsr("write_win_row")
-    r.dw(0x3038, 0xF41E); r.dw(0x0640, 0x0080); r.bsr("set_vram_cmd")
+    r.dw(0x303C, 0xFD80); r.bsr("set_vram_cmd")
     r.dw(0x41F8, 0xF380); r.dw(0xD0F8, 0xF418); r.dw(0x3038, 0xF416)
     r.bsr("write_win_row")
     r.dw(0x31FC, 0x929A, 0xF40C)
 
     r.label("map_enable_win")
-    r.dw(0x11FC, 0x0001, 0xF406)            # sub_visible = 1
+    r.dw(0x50F8, 0xF406)                    # st: sub_visible = on
 
     r.label("vbl_keepalive")
     r.dw(0x4A38, 0xF406)
@@ -815,14 +826,11 @@ def build_submain() -> bytes:
     r.dw(0x4238, 0xF405)                    # clr.b shown_gen -> force re-commit!
     r.dw(0x4238, 0xF426)                    # clr.b pal_wait
     r.dw(0x4238, 0xF406)                    # clr.b sub_visible
-    r.dw(0x4A55)
     r.dw(0x3ABC, 0x9200)                    # Window OFF
     r.bra("vbl_exit")
-    r.label("vbl_ka_show")
-    r.dw(0x4A55)
+    r.label("vbl_ka_show")                  # (read_bg_cram has just cleared the port's write latch)
     r.dw(0x3ABC, 0x8F02)
-    r.dw(0x3ABC, 0x9100)                    # Window H = 0
-    r.dw(0x3AB8, 0xF41C)                    # win_reg3
+    r.dw(0x2ABC, 0x9100, 0x833C)            # Window H = 0, Window = $F000
     r.dw(0x3AB8, 0xF40C)                    # win_v_reg
 
     r.label("vbl_exit")

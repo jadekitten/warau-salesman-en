@@ -40,11 +40,10 @@ English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega
 - **All 3 Ending Staff Rolls** (`TN_STAFF.TSK` + `WARASE2.TSK`, `YS_MOJI.CNS` + `SEQ_YSOP.SEQ`, `B_GRT01.` + `B_PRG39.`) — Every role and name re-typeset in English (yellow headers, white names, full voice cast), with the original timing, scrolling and artwork; both Episode 3 roll variants included.
 - **Prologue Business Card & Ending Title Logo** (`HAIKEI12.CNS`, `HAIKEI19.CNS`, `WS_TITLE.CNS`) — Redrawn Moguro business card (`FUKUZO MOGURO — Filling the Emptiness in Your Heart ♡`) held in Moguro's hand (Prologue, and again in Episodes 2 and 3: `YS_S0526.CNS`, `B_GR041`) and resting on the bar counter, plus the end-of-Prologue `FUJIKO FUJIO Ⓐ'S / THE LAUGHING SALESMAN` logo card and copyright line with the animated grinning mouth preserved.
 
-- **Background Signs, Posters & Story Pages** — Redrawn in the original art style: the three Episode 2 scene newspapers (`YS_S0401`, `YS_S0502`, `YS_S1102`) and the Episode 3 magazine (`B_GR021`); the `BAR MA NO SU` signboard in the Prologue and every Episode 3 camera angle; the Episode 3 stock board (`TSE DOW / CLOSE`), station sign (`MARUMARU STATION`, `EXIT` / `ENTRY`) and street signs (`SWEET♥HEART`, `TAROT`, `TELE CLUB`) by day and by night; the Episode 2 `HOSPITAL` sign and `B5 PAPER` box; the Episode 1 night-city neon (`PALACE`, `MICHINOKU`) and office poster (`NO WASTEFUL COPYING`); the Episode 3 yakitori stall and `CABARET JINGLE BELLS` front, `HOTEL` pillars and neon, `HASEGAWA KK` tower and ticket gates; the Episode 2 `HIGURESO` apartment and `VIDEO TAPES` shop signs; and the Prologue's shop signs (`COLORFUL`, `WASHINGTONTON`, `ROSE`).
+- **Background Signs, Posters & Story Pages** — Redrawn in the original art style: the three Episode 2 scene newspapers (`YS_S0401`, `YS_S0502`, `YS_S1102`) and the Episode 3 magazines (`B_GR021`, both spreads of `B_GR011`, the pile in `B_GR053`), map card (`B_GR082`), `CHIEF` desk plate, apartment name plates (`KITA KAZE SO`, `TOYAMA` / `TANABE`) and `CRUNCH` sound effect; the `BAR MA NO SU` signboard in the Prologue and every Episode 3 camera angle; the Episode 3 stock board (`TSE DOW / CLOSE`), station sign (`MARUMARU STATION`, `EXIT` / `ENTRY`) and street signs (`SWEET♥HEART`, `TAROT`, `TELE CLUB`) by day and by night; the Episode 2 `HOSPITAL` sign and `B5 PAPER` box; the Episode 1 night-city neon (`PALACE`, `MICHINOKU`) and office poster (`NO WASTEFUL COPYING`); the Episode 3 yakitori stall and `CABARET JINGLE BELLS` front, `HOTEL` pillars and neon, `HASEGAWA KK` tower and ticket gates; the Episode 2 `HIGURESO` apartment and `VIDEO TAPES` shop signs; and the Prologue's shop signs (`COLORFUL`, `WASHINGTONTON`, `ROSE`).
 
 ### Original Japanese graphics remaining
 
-- **Episode 3 magazine spreads and map card** (`B_GR011`, `B_GR081`) — still Japanese.
 - **Karaoke lyrics** — the five Episode 3 songs are captioned `*Karaoke singing*`; the lyrics are not translated.
 - **Small incidental artwork** — Tiny or partly hidden background details remain as drawn, and some layouts could not be rendered well enough to rule text out. See [`docs/BACKGROUND_ART_INVENTORY.md`](docs/BACKGROUND_ART_INVENTORY.md).
 
@@ -60,7 +59,7 @@ See [`docs/REMAINING_LOCALIZATION.md`](docs/REMAINING_LOCALIZATION.md) for the s
   - Hooks `SP.bin` usercall `d0=5` (`$6258`, Main CPU module launch) to cancel skipped-cutscene subtitles cleanly on module transitions.
 - **Main CPU (`SUBMAIN.BIN` → resident `$FFF340..$FFFC1F`)**:
   - Redirects VBlank vector installs (`$FFFD08 → $FFF400`) across all 51 Main CPU modules.
-  - Deduplicates unique ASCII characters per cue (max 25 unique characters across the entire disc → ≤ 32 tiles = 1,024 bytes) and renders into guaranteed zero-collision offscreen VRAM (`$DC00..$DFFF` tiles + `$FD00..$FDFF` Window rows in `64×32`, `128×32`, and `64×64` gameplay modes; `$F400..$F7FF` tiles + `$FD00..$FDFF` Window rows in `PROLOGUE.BIN`).
+  - Deduplicates unique ASCII characters per cue (max 25 unique characters across the entire disc → ≤ 32 tiles = 1,024 bytes) and renders into off-screen VRAM: `$DC00..$DFFF` tiles + `$FD00..$FDFF` Window rows in most gameplay modules; `$F400..$F7FF` tiles in `PROLOGUE.BIN`; `$FC00..$FFFF` (around the Window rows) in the nine Episode 3 modules with scenes that scroll Plane A far enough to show `$DC00` (marked by `build_patched_disc.py`).
   - Uses a precomputed 16-word 4-bit-to-16-bit nibble lookup table (~672 cycles/tile, ≤ 13 scanlines per VBlank) so cycle-accurate emulators (**Genesis Plus GX / RetroArch**) and real Mega-CD hardware never overflow VBlank.
   - Dynamically scans live CRAM for the highest-contrast foreground/background color pair per scene.
 - **Bit-Exact MODE1/2352 Disc Patcher (`iso_patcher.py`, `build_patched_disc.py`)**:
@@ -91,8 +90,8 @@ A pre-built **xdelta3** binary patch (~3 MB) is included in [`patch/`](patch/):
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `90C6E6C9E1B9ED75B31C8F1BC06BABA3F054803AB5969D6D07E3B8724B2A9EA6` | `B50A4C17EC13C6DC4247A193BB23D81E` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 3,122,246 B | `D1182CA57B0403786CD1828543BBD30D4AA1C79A0833658B05C0C8B9EEB77806` | `97CFD5FD158A9C62104A9CE63216F57C` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `15FD69A3F76AA6C9809A123D1A21EF18B6011A0808F93CD734C717E9D6A52E70` | `40B2BAB0D8A0ADC31DFC29BA575927CD` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 3,137,567 B | `0EF73B7B580B57AB9940B90FD85611DCD17A150315C40ABBC46218464F2803A0` | `4A6AD3FF38C39157A047030702CFE5D2` |
 
 ---
 

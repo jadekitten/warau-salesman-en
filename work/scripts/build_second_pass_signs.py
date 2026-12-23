@@ -6,7 +6,7 @@ Previews: work/ui_audit/second_signs/<name>.png, original above the English."""
 import struct, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
 from scene_patch import Pic, EXT, ENG, WORK
@@ -311,6 +311,17 @@ def B_GRT02():
     print("  tower match", round(float(s), 3), x, y)
     tower(v, x - 196, y - 230)
     show(v, (130, 0, 176, 120), 4); v.commit()
+    # the party spread, cut out of B_GR011 at (64, 48)
+    for tag in [k for k, m in p.maps.items() if m[0] in (0x3DC0, 0x13EF8)]:           # rendered with other tiles loaded
+        del p.maps[tag]
+    p.add("house", 0x3DC0, 24, 22, 0)
+    v = p.add("party", 0x13EF8, 32, 18, 0xFBB8); a = np.array(v.grid)
+    old, new = (np.array(Pic("B_GR011", chain=c).add("party", 0xD780, 40, 28, 0x6A00).grid)[48:192, 64:320] for c in (False, True))
+    assert (a == old).mean() > .99, "not the same picture"
+    m = (old != new); a[m] = new[m]
+    for y, row in enumerate(v.grid):
+        row[:] = [int(c) for c in a[y]]
+    show(v, (0, 0, 256, 144), 4); v.commit()
     return p
 
 
@@ -440,6 +451,14 @@ def B_GR340():
         for x in range(220, 256 if y < 168 else 261):
             g[y][x] = 2
     put(g, stretched("WAI", ARIALBD, 32, 13), 224, 168, 0xC)
+    for y in range(96, 104):                                             # D ディ: Dee
+        for x in range(33, 50):
+            g[y][x] = 0xC
+    put(g, stretched("ee", ARIALBD, 15, 7), 33, 96, 0xA, hi=110)
+    for y in range(201, 224):                                            # 竜ちゃ(ん), cut by the screen edge
+        for x in range(69, 92):
+            g[y][x] = 2
+    put(g, stretched("RYU", ARIALBD, 22, 9), 69, 202, 0xC, hi=110); put(g, stretched("CHAN", ARIALBD, 23, 9), 69, 213, 0xC, hi=110)
     show(v, (0, 0, 320, 224), 3); v.commit()
     return p
 
@@ -533,19 +552,336 @@ def YS_S0701():
     return p
 
 
-ALL = [B_GR041, B_GR120, PRO_C02, YS_S0701, YS_S0526, B_GR050, BK_OPEN, B_GR020, BA_S2120, BA_S2132, B_GR290, B_GR080, B_GRB00, B_GRT02,
-       YS_S0205, YS_S0500, B_GR070, B_GR076, B_GR340, HAIKEI1]
+# ---------------------------------------------------------------- Episode 3 printed matter
+WF = "C:/Windows/Fonts/"
+IMPACT, COMIC, ARIALBLK, TIMESBD, FRANKLIN = (WF + f for f in ("impact.ttf", "comicbd.ttf", "ariblk.ttf", "timesbd.ttf", "framd.ttf"))
+
+
+def quad(shape, txt, font, tl, tr, br, bl, thick=0, gap=0):
+    """`txt` stretched onto a quadrilateral (corners in reading order): a coverage mask, 0-255, of the whole picture"""
+    H, W = shape; S = 4
+    f = ImageFont.truetype(font, 120); x = 20
+    im = Image.new("L", (160 * len(txt) + 80, 260)); D = ImageDraw.Draw(im)
+    for ch in txt:
+        D.text((x, 40), ch, 255, f, stroke_width=thick); x += f.getlength(ch) + gap
+    im = im.crop(im.getbbox()); w, h = im.size
+    A, b = [], []
+    for (u, v), (X, Y) in zip(((0, 0), (w, 0), (w, h), (0, h)), (tl, tr, br, bl)):
+        X, Y = X * S, Y * S
+        A += [[X, Y, 1, 0, 0, 0, -u * X, -u * Y], [0, 0, 0, X, Y, 1, -v * X, -v * Y]]; b += [u, v]
+    c = np.linalg.solve(np.array(A, float), np.array(b, float))
+    im = im.transform((W * S, H * S), Image.PERSPECTIVE, tuple(c), Image.BICUBIC)
+    return np.array(im.resize((W, H), Image.BOX))
+
+
+def turned(x, y, w, h):
+    """corners of a line of text that reads downwards in the box (x, y, w, h)"""
+    return (x + w, y), (x + w, y + h), (x, y + h), (x, y)
+
+
+def area(shape, pts):
+    """the inside of a polygon as a boolean picture"""
+    im = Image.new("L", (shape[1], shape[0])); ImageDraw.Draw(im).polygon(pts, 1, 1)
+    return np.array(im, bool)
+
+
+def stroke(shape, pts, width):
+    """a smooth pen line as a coverage mask"""
+    im = Image.new("L", (shape[1] * 4, shape[0] * 4))
+    ImageDraw.Draw(im).line([(x * 4 + 2, y * 4 + 2) for x, y in pts], 255, round(width * 4), "curve")
+    return np.array(im.resize((shape[1], shape[0]), Image.BOX))
+
+
+def grow(m, n=1):
+    for _ in range(n):
+        q = m.copy(); q[1:] |= m[:-1]; q[:-1] |= m[1:]; r = q.copy(); r[:, 1:] |= q[:, :-1]; r[:, :-1] |= q[:, 1:]; m = r
+    return m
+
+
+def islands(m, box):
+    """the connected shapes of m that lie wholly inside box (a shape may run off the picture itself)"""
+    H, W = m.shape; x0, y0, x1, y1 = box; seen = np.zeros_like(m); out = np.zeros_like(m)
+    for sy, sx in zip(*np.nonzero(m)):
+        if seen[sy, sx] or not (y0 <= sy < y1 and x0 <= sx < x1):
+            continue
+        st = [(sy, sx)]; seen[sy, sx] = True; cells = []; ok = True
+        while st:
+            y, x = st.pop(); cells.append((y, x)); ok &= y0 <= y < y1 and x0 <= x < x1
+            for Y in range(max(0, y - 1), min(H, y + 2)):
+                for X in range(max(0, x - 1), min(W, x + 2)):
+                    if m[Y, X] and not seen[Y, X]:
+                        seen[Y, X] = True; st.append((Y, X))
+        if ok:
+            for c in cells:
+                out[c] = True
+    return out
+
+
+def ramp(a, m, steps, ok=None):
+    """steps: [(least coverage, colour)], strongest first"""
+    done = np.zeros(a.shape, bool) if ok is None else ~ok
+    for t, c in steps:
+        s = (m >= t) & ~done; a[s] = c; done |= s
+
+
+def heal(a, m):
+    """replace the pixels of m by the nearest other pixel on their row"""
+    for y in range(a.shape[0]):
+        good = np.nonzero(~m[y])[0]
+        for x in np.nonzero(m[y])[0]:
+            a[y, x] = a[y, good[np.argmin(abs(good - x))]]
+
+
+def back(v, a):
+    for y, row in enumerate(v.grid):
+        row[:] = [int(c) for c in a[y]]
+
+
+# black print on page colour 7, the colours between them fade evenly
+PRINT = [(215, 1), (170, 2), (130, 3), (90, 4), (55, 5), (25, 6)]
+
+
+def B_GR011():
+    """the magazine: party spread and night-life spread; the newspaper beside it"""
+    p = with_menus("B_GR011")
+    v = p.add("party", 0xD780, 40, 28, 0x6A00); a = np.array(v.grid); s = a.shape
+    for box in ((152, 26, 321, 90), (217, 150, 321, 174)):
+        a[grow(islands(a <= 5, box))] = 7
+    old = islands(a <= 3, (66, 52, 137, 104))      # these touch their frames
+    a[grow(old, 3) & ~grow((a <= 3) & ~old, 2)] = 7
+    m = area(s, [(74, 198), (93, 185), (127, 174), (160, 167), (175, 165), (175, 182), (160, 185), (125, 192), (100, 201), (77, 212)])
+    a[m & (a < 7)] = 6
+    a[163:178, 191:205] = 6
+    rim = [(75, 214), (100, 202), (125, 193), (160, 186), (176, 184)]                   # the banner's lower edge
+    ramp(a, stroke(s, rim, 1.6), [(150, 1), (80, 3), (30, 5)], area(s, [(74, 190), (176, 160), (176, 190), (74, 222)]))
+    for args in (("PARTY!", IMPACT, (69, 75), (131, 56), (134, 80), (72, 100)),
+                 ("GO WILD", ARIALBLK, (158, 43), (316, 30), (316, 60), (158, 74)),
+                 ("HERE!!", ARIALBLK, (222, 72), (308, 65), (308, 82), (222, 88)),
+                 ("30 SECRET", IMPACT, (79, 198), (127, 177), (127, 190), (80, 210)),
+                 ("SPOTS", IMPACT, (133, 175), (174, 168), (174, 181), (133, 188)),
+                 ("HOSTS, SHOW OFF!", ARIALBD, (219, 158), (315, 154), (315, 167), (219, 171)),
+                 ("!!", IMPACT, (195, 165), (203, 164), (203, 177), (195, 178))):
+        ramp(a, quad(s, *args), PRINT, a >= 6)
+    back(v, a); show(v, (60, 20, 320, 224), 3); v.commit()
+
+    v = p.add("night", 0xE040, 40, 28, 0); a = np.array(v.grid)
+    for box in ((44, 50, 80, 121), (268, 45, 308, 79), (243, 117, 270, 214)):
+        a[grow(islands(a <= 5, box))] = 7
+    m = area(s, [(274, 104), (308, 106), (314, 224), (280, 224)]); a[grow((a <= 5) & m) & m] = 6
+    m = area(s, [(59, 144), (134, 129), (136, 141), (110, 146), (66, 157), (61, 159)]); heal(a, grow((a <= 3) & m) & m)
+    ramp(a, quad(s, "WOO-HOO!", IMPACT, (74, 53), (57, 118), (48, 117), (64, 52)), PRINT, a >= 6)
+    red = [(190, 3), (130, 4), (80, 5), (35, 6)]
+    ramp(a, quad(s, "TOP", IMPACT, (275, 50), (300, 52), (299, 62), (274, 60)), red, a >= 6)
+    ramp(a, quad(s, "SECRET", IMPACT, (269, 63), (306, 66), (304, 76), (268, 72)), red, a >= 6)
+    ramp(a, quad(s, "TAKE YOUR PICK", COMIC, (262, 120), (265, 213), (250, 213), (247, 120)), PRINT, a >= 6)
+    ramp(a, quad(s, "NIGHT SPOTS", ARIALBLK, (305, 108), (310, 221), (285, 221), (279, 107)), PRINT, a >= 6)
+    ramp(a, quad(s, "BLONDES TOO!", ARIALBD, (65, 146), (131, 131), (132, 140), (67, 155)), [(170, 1), (110, 3)], (a >= 3) & (a <= 6))
+    back(v, a); show(v, (30, 30, 320, 224), 3); v.commit()
+
+    v = p.add("paper", 0x36E80, 40, 28, 0xE900); a = np.array(v.grid)
+    m = area(s, [(275, 141), (304, 145), (301, 162), (276, 158), (272, 153)])
+    a[m & ((a == 2) | (a == 12))] = 13
+    for args in (("BIG", IMPACT, (277, 142), (301, 145), (301, 152), (276, 149)), ("TRADE", IMPACT, (275, 151), (302, 155), (301, 162), (275, 158))):
+        ramp(a, quad(s, *args), [(120, 2)], m)
+    back(v, a); show(v, (236, 120, 320, 180), 5); v.commit()
+    return p
+
+
+def B_GR053():
+    """the pile of magazines (two layers) and the desk plate"""
+    p = with_menus("B_GR053")
+    v = p.add("pile", 0x2EDC2, 40, 28, 0x24842); o = p.add("pile over", 0x2F682, 40, 28, 0x2C2A2)
+    a, q = np.array(v.grid), np.array(o.grid); s = a.shape
+    # LONDON COLLECTION: the letters are holes in the upper layer that show colour 10 of the lower one
+    m = area(s, [(18, 92), (30, 74), (72, 48), (92, 62), (70, 82), (36, 104), (14, 98)])
+    skin = area(s, [(0, 70), (26, 74), (20, 100), (0, 100)])
+    old = m & (a == 10); hole = m & grow(old) & (q < 4)
+    arm = np.zeros(s, bool); arm[80:98, 10:28] = True; arm &= a == 10                  # the last letters run over the arm
+    heal(a, old & skin | arm); a[old & ~skin & ~arm] = 0
+    q[hole & ~grow(skin)] = 4
+    for args in (("LONDON", ARIALBD, (28, 85), (70, 53), (76, 62), (34, 94)), ("COLLECTION", ARIALBD, (32, 97), (80, 60), (85, 68), (37, 105))):
+        k = quad(s, *args); ok = q > 0
+        ramp(a, k, [(120, 10)], ok); ramp(q, k, [(120, 0), (50, 2)], ok)
+    # WOMAN
+    m = area(s, [(84, 0), (142, 0), (146, 27), (123, 38), (123, 58), (106, 62), (92, 50), (82, 20)])
+    a[m & (a < 14)] = 14
+    lim = m & (a == 14)
+    ramp(a, quad(s, "WOMAN", ARIALBD, (83, 17), (133, 2), (139, 24), (91, 40)), [(120, 5)], lim)
+    ramp(a, quad(s, "MAGAZINE", ARIALBD, (82, 49), (121, 37), (123, 45), (84, 57)), [(110, 2)], a >= 13)
+    m = area(s, [(42, 3), (60, 3), (78, 44), (74, 49), (62, 42)]); heal(a, grow(m & (a <= 12)))
+    ramp(a, quad(s, "DIET", ARIALBD, (45, 14), (72, 6), (77, 19), (50, 28)), [(150, 10), (70, 12)], a >= 13)
+    # FLOWER & BUTTERFLY
+    m = area(s, [(146, 38), (222, 19), (248, 19), (256, 40), (232, 46), (180, 58), (152, 66), (146, 50)])
+    a[grow(m & (a >= 5) & (a <= 8)) & (a != 9)] = 9
+    ramp(a, quad(s, "FLOWER &", ARIALBLK, (150, 38), (230, 20), (232, 33), (154, 51)), [(120, 5), (55, 8)], a == 9)
+    ramp(a, quad(s, "BUTTERFLY", ARIALBLK, (156, 53), (247, 32), (249, 44), (160, 66)), [(120, 5), (55, 8)], a == 9)
+    # HEIRESS
+    m = area(s, [(262, 124), (296, 111), (308, 111), (314, 123), (270, 137), (262, 134)]); heal(a, m & ((a == 11) | (a == 3)))
+    ramp(a, quad(s, "HEIRESS", ARIALBD, (264, 126), (307, 113), (309, 122), (267, 135)), [(105, 11)], (a == 8) | (a == 9))
+    # ACCESSORIES
+    m = area(s, [(278, 0), (296, 0), (294, 40), (288, 62), (290, 88), (272, 88), (274, 40)]); a[m & ((a == 10) | (a == 11))] = 12
+    ramp(a, quad(s, "ACCESSORIES", ARIALBD, (294, 2), (288, 87), (276, 86), (282, 1)), [(150, 10), (70, 11)], a == 12)
+    # COOL GUY
+    m = area(s, [(70, 106), (92, 108), (97, 109), (103, 111), (101, 125), (98, 126), (80, 124), (67, 122)]); a[m] = 12
+    m = area(s, [(109, 109), (150, 112), (168, 117), (176, 132), (109, 127)]); a[m & (a <= 11)] = 12
+    a[grow(islands((a <= 11), (56, 126, 178, 166)))] = 12
+    lim = a == 12
+    x = 69                                                  # too narrow for a font: drawn by hand, sloping with the cover
+    for g in (("10001", "11011", "11111", "10101", "10101", "10001"), ("0110", "1001", "1001", "1001", "1001", "0110"),
+              ("1001", "1101", "1111", "1011", "1001", "1001"), ("111", "010", "010", "010", "010", "010"), ("1001", "1001", "1111", "1001", "1001", "1001"),
+              ("100", "100", "100", "100", "100", "111"), ("101", "101", "101", "010", "010", "010")):
+        for y, row in enumerate([g[0], g[0], g[1], g[2], g[2], g[3], g[3], g[4], g[5], g[5]]):
+            for k, c in enumerate(row):
+                if c == "1":
+                    a[111 + y + (x + k - 69) // 9, x + k - y // 9] = 1
+        x += len(g[0]) + 1
+    ramp(a, quad(s, "SPECIAL ISSUE", ARIALBD, (109, 114), (166, 120), (166, 129), (108, 123)), [(110, 2)], lim)
+    k = ("COOL GUY", ARIALBLK, (62, 131), (172, 143), (170, 160), (60, 149))
+    k = quad(s, *k) >= 120; a[grow(k) & lim] = 1; a[k & lim] = 5
+    # MIRAGE, FEATURES
+    m = area(s, [(0, 131), (11, 130), (22, 133), (37, 163), (39, 178), (41, 186), (44, 196), (44, 204), (30, 209), (20, 212), (0, 216)]); a[m] = 14
+    k = quad(s, "MIRAGE", ARIALBLK, (21, 136), (42, 200), (30, 205), (8, 141)) >= 120; a[grow(k) & m] = 1; a[k & m] = 9
+    ramp(a, quad(s, "FEATURES", ARIALBD, (8, 160), (24, 208), (16, 210), (0, 163)), [(110, 2)], a == 14)
+    # BOYS, GAMES
+    m = area(s, [(178, 194), (212, 174), (246, 174), (266, 196), (264, 206), (222, 224), (180, 224)])
+    a[m & (a != 4)] = 4
+    a[area(s, [(250, 207), (264, 203), (276, 201), (293, 211), (298, 224), (250, 224)]) & (a != 4)] = 4
+    a[area(s, [(274, 198), (284, 198), (294, 206), (290, 212), (274, 206)]) & (a > 9) & (q == 0)] = 4
+    a[208:219, 245:254] = 4
+    k = ("BOYS", ARIALBLK, (184, 194), (250, 177), (257, 203), (191, 220))
+    lim = a == 4
+    big = grow(quad(s, *k, thick=6) > 110, 2)
+    a[big & lim] = 2; ramp(a, quad(s, *k), [(130, 12)], big & lim)
+    ramp(a, quad(s, "GAMES", ARIALBD, (257, 212), (294, 207), (296, 217), (259, 223)), [(110, 11)], a == 4)
+    # SPECIAL (over LADY)
+    m = area(s, [(242, 138), (250, 139), (287, 156), (285, 166), (276, 164), (242, 149)])
+    a[m] = 0; f = m & (q != 9) & (q != 7); q[f] = 9
+    k = quad(s, "SPECIAL", ARIALBD, (245, 140), (282, 156), (279, 164), (242, 148))
+    ramp(a, k, [(110, 1)], q == 9); ramp(q, k, [(110, 0), (55, 8)], q == 9)
+    back(v, a); back(o, q)
+    show(v, (0, 0, 320, 224), 3)
+    old = [np.array(x.old) for x in (v, o)]
+    for u, w in (old, (a, q)):
+        SHOTS.append(Image.fromarray((np.where(w > 0, w, u) * 17).astype(np.uint8)).resize((960, 672), 0))
+    v.commit(); o.commit()
+
+    v = p.add("desk", 0x12430, 40, 28, 0xA850); a = np.array(v.grid); s = a.shape
+    a[area(s, [(251, 187), (299, 187), (301, 205), (251, 205)]) & (a != 11)] = 11
+    ramp(a, quad(s, "CHIEF", ARIALBD, (254, 189), (297, 189), (297, 203), (253, 203)), [(150, 1), (90, 9), (45, 10)], a == 11)
+    back(v, a); show(v, (236, 176, 320, 216), 5); v.commit()
+    return p
+
+
+def B_GR082():
+    """the hand-drawn map card; the bar sign of build_bar_signs.py is in the same file"""
+    s0 = bar.variant("B_GR082", 28, 1152, 882, -8, 0, rot=128); s0.save()
+    p = Pic("B_GR082", chain=True); v = p.add("card", 0x35A18, 40, 28, 0x2FF60)
+    a = np.array(v.grid); s = a.shape
+    dark = a <= 5
+    for box in ((110, 68, 156, 87), (147, 110, 176, 128), (100, 124, 129, 142)):
+        a[islands(dark, box)] = 15
+    for poly in ([(112, 74), (136, 74), (140, 69), (155, 76), (155, 84), (137, 84), (137, 85), (125, 85), (125, 88), (112, 88)],
+                 [(149, 112), (175, 112), (175, 127), (148, 127), (147, 122), (150, 120)], [(104, 127), (112, 123), (128, 123), (128, 139), (104, 140)],
+                 [(124, 176), (149, 176), (149, 184), (146, 184), (140, 183), (124, 183)]):
+        a[area(s, poly) & (a <= 5)] = 15
+    a[area(s, [(198, 103), (225, 103), (225, 118), (198, 118)])] = 15
+    lim = a == 15
+    for args, pen in ((("MARKET", COMIC, (112, 72), (151, 72), (151, 82), (112, 82)), 2), (("RICE", COMIC, (152, 112), (175, 112), (175, 120), (152, 120)), 2),
+                      (("PARK", COMIC, (107, 128), (129, 128), (129, 136), (107, 136)), 2), (("POLICE", COMIC, (112, 168), (144, 168), (144, 176), (112, 176)), 2),
+                      (("HERE!", COMIC, (201, 105), (230, 105), (230, 116), (201, 116)), 10)):
+        ramp(a, quad(s, *args), [(165, 2), (110, 3), (70, 4), (35, 5)] if pen == 2 else [(130, 10), (80, 11), (35, 12)], lim)
+    ramp(a, stroke(s, [(98, 130), (107, 144)], 3.2), [(220, 2), (150, 3), (90, 4), (35, 5)], a == 15)        # the edge of the park
+    back(v, a); show(v, (64, 40, 240, 200), 5); v.commit()
+    # 北風荘, the name plate of the apartment house
+    v = p.add("plate", 0x35158, 40, 28, 0x2ABE0); a = np.array(v.grid); s = a.shape
+    m = area(s, [(177, 74), (200, 74), (200, 123), (195, 128), (195, 133), (182, 133), (177, 128)]); heal(a, m & (a <= 4)); a[120:128, 184:200] = 5
+    for txt, y in (("KITA", 77), ("KAZE", 92), ("SO", 107)):
+        w = 11 if len(txt) == 2 else 22
+        ramp(a, quad(s, txt, ARIALBD, (189 - w / 2, y), (189 + w / 2, y), (189 + w / 2, y + 11), (189 - w / 2, y + 11)), [(125, 1), (75, 4)], a >= 5)
+    back(v, a); show(v, (160, 56, 220, 150), 6); v.commit()
+    return p
+
+
+def B_GR075():
+    """the heel comes down: the drawn sound effect"""
+    p = with_menus("B_GR075"); v = p.add("sound", 0x2EC8A, 33, 12, 0x15420); a = np.array(v.grid); s = a.shape
+    keep = np.zeros(s, bool); keep[4:33, 111:141] = True; keep[32:61, 229:264] = True       # the white impact marks
+    keep &= grow(((a >= 6) & (a <= 8)) | (a == 15)); a[~keep] = 0
+    for ch, x, y, w, h in (("C", 2, 40, 38, 50), ("R", 40, 35, 38, 50), ("U", 78, 41, 36, 49), ("N", 116, 36, 37, 50), ("C", 154, 41, 36, 50), ("H", 190, 36, 37, 50)):
+        m = quad(s, ch, IMPACT, (x + 6, y), (x + w, y - 3), (x + w - 6, y + h - 5), (x, y + h)) >= 120; ok = a == 0
+        a[grow(m, 2) & ok] = 1; a[grow(m) & ok] = 5; a[m & ok] = 12
+    back(v, a); show(v, (0, 0, 264, 96), 4); v.commit()
+    return p
+
+
+def B_GR052():
+    """おでん on the box behind the shopkeeper"""
+    p = with_menus("B_GR052"); v = p.add("shop", 0x2BA82, 40, 28, 0x228C2); a = np.array(v.grid); s = a.shape
+    cover = area(s, [(22, 31), (59, 31), (47, 72), (10, 72)])
+    a[cover & grow(a == 7, 2) & (a >= 7) & (a <= 13) & ~area(s, [(46, 28), (60, 28), (60, 42), (50, 42)])] = 14
+    ramp(a, quad(s, "ODEN", ARIALBD, (21, 41), (55, 42), (52, 52), (18, 51)), [(140, 7), (85, 11), (45, 13)], cover)
+    back(v, a); show(v, (0, 16, 90, 90), 6); v.commit()
+    return p
+
+
+def B_GR090():
+    """the name plate beside the apartment door, one for each borrowed life: 富山宗吉, 田辺潤吉. Two sets of ten
+    tiles (2 across), which the game swaps; the surnames read downwards"""
+    p = Pic("B_GR090")
+    font = dict(T="11111 00100 00100 00100 00100 00100 00100", O="01110 10001 10001 10001 10001 10001 01110",
+                Y="10001 10001 01010 00100 00100 00100 00100", A="01110 10001 10001 11111 10001 10001 10001",
+                M="10001 11011 10101 10101 10001 10001 10001", N="10001 11001 11001 10101 10011 10011 10001",
+                B="11110 10001 10001 11110 10001 10001 11110", E="11111 10000 10000 11110 10000 10000 11111")
+    for off, name in ((0x2A80, "TOYAMA"), (0x2BC0, "TANABE")):
+        at = lambda x, y: off + (y // 8 * 2 + x // 8) * 32 + y % 8 * 4 + x % 8 // 2
+        a = np.array([[p.dec[at(x, y)] >> (0 if x & 1 else 4) & 15 for x in range(16)] for y in range(40)]); old = a.copy()
+        assert (a[:36, :3] == (3, 4, 0)).all() and (a[36] == 15).sum() == 13
+        a[:36, 3:] = 15
+        for k, ch in enumerate(name):
+            for v, row in enumerate(font[ch].split()):
+                for u, bit in enumerate(row):
+                    if bit == "1":
+                        a[1 + k * 6 + u, 12 - v] = 1
+        for y in range(40):
+            for x in range(0, 16, 2):
+                p.dec[at(x, y)] = int(a[y, x]) << 4 | int(a[y, x + 1])
+        for q in (old, a):
+            SHOTS.append(Image.fromarray(q.astype(np.uint8) * 17).resize((160, 400), 0))
+    return p
+
+
+def B_GR150():
+    """night street: ほてる H pillar and うまい.. board (its other signs and menus: build_ep3_signs.py, build_ep3_choices.py)"""
+    p = Pic("B_GR150", chain=True); v = p.add("street", 0xDA20, 40, 28, 0x5DA0); g = v.grid
+    for y in range(2, 53):
+        for x in range(186, 195):
+            g[y][x] = 5
+    for i, ch in enumerate("HOTEL"):
+        put(g, stretched(ch, ARIALBD, 9, 8), 186, 3 + i * 10, 0xF, hi=120)
+    for y in range(112, 124):
+        for x in range(252, 280):
+            g[y][x] = 9
+    put(g, stretched("YUM!", ARIALBD, 25, 10), 253, 113, 1, 0xB, 130, 70)
+    show(v, (170, 0, 300, 150), 5); v.commit()
+    return p
+
+
+ALL = [B_GR011, B_GR041, B_GR120, PRO_C02, YS_S0701, YS_S0526, B_GR050, BK_OPEN, B_GR020, BA_S2120, BA_S2132, B_GR290, B_GR080, B_GRB00, B_GRT02,
+       YS_S0205, YS_S0500, B_GR070, B_GR076, B_GR340, B_GR150, HAIKEI1, B_GR052, B_GR053, B_GR082, B_GR075, B_GR090]
 
 
 def one(name, save):
     SHOTS.clear(); print(name, flush=True)
-    p = globals()[name]()
-    OUT.mkdir(parents=True, exist_ok=True)
-    pairs = [(SHOTS[i], SHOTS[i + 1]) for i in range(0, len(SHOTS), 2)]
-    im = Image.new("L", (sum(a.width + 6 for a, _ in pairs), max(2 * a.height + 6 for a, _ in pairs)), 90); x = 0
-    for a, b in pairs:
-        im.paste(a, (x, 0)); im.paste(b, (x, a.height + 6)); x += a.width + 6
-    im.save(OUT / f"{name}.png")
+    try:
+        p = globals()[name]()
+    finally:                                                # the preview also helps when the tiles did not fit
+        OUT.mkdir(parents=True, exist_ok=True)
+        pairs = [(SHOTS[i], SHOTS[i + 1]) for i in range(0, len(SHOTS), 2)]
+        if pairs:
+            im = Image.new("L", (sum(a.width + 6 for a, _ in pairs), max(2 * a.height + 6 for a, _ in pairs)), 90); x = 0
+            for a, b in pairs:
+                im.paste(a, (x, 0)); im.paste(b, (x, a.height + 6)); x += a.width + 6
+            im.save(OUT / f"{name}.png")
     if save:
         p.save()
 

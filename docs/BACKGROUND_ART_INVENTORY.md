@@ -38,8 +38,8 @@ Redrawn by `build_second_pass_signs.py` where marked done. Text was read from th
 | :-: | :-- | :-- | :-- | :-- |
 | 1 | 3 | `B_GR041` | Moguro's business card, full screen: 喪黒福造 もぐろふくぞう, ココロのスキマ♡お埋めします | Done: same English card as the Prologue |
 | 1 | 2 | `YS_S0526` | The same card, stored as two 40x14 halves | Done |
-| 1 | 3 | `B_GR011` | Two magazine spreads: 宴会 / ドンチャン騒ぎ ココ!! / 絶好の穴場30選 / 幹事さん必見の見せどころ, and 夜のプレイスポット / お好みしだい / 金髪ギャルも. Also the cover 世紀のトレード | Left |
-| 1 | 3 | `B_GR081` | Hand-drawn map card: スーパー, 公園, ココ, … | Left |
+| 1 | 3 | `B_GR011`, `B_GRT02` | Two magazine spreads: 宴会 / ドンチャン騒ぎ ココ!! / 絶好の穴場30選 / 幹事さん必見の見せどころ, and 夜のプレイスポット / お好みしだい / 金髪ギャルも. Also the cover 世紀のトレード | Done: PARTY!, GO WILD HERE!!, 30 SECRET SPOTS, HOSTS, SHOW OFF!; NIGHT SPOTS, TAKE YOUR PICK, BLONDES TOO!, TOP SECRET, WOO-HOO!; newspaper BIG TRADE. The party spread is also in the staff roll (`B_GRT02`). Body-text squiggles left (not real text) |
+| 1 | 3 | `B_GR082` (not `B_GR081`) | Hand-drawn map card: スーパー, 公園, ココ, … | Done: MARKET, RICE, PARK, POLICE, HERE! |
 | 2 | 3 | `B_GR050` | Bar sign: BAR 魔の巣 | Done: MA NO SU |
 | 2 | 3 | `B_GR020`, `BK_OPEN` | Stock board: 東証ダウ 終値 (as already done in `B_GR100`/`B_GR130`). `B_GR020` also has a tower sign | Done, also in `B_GR070`: TSE DOW / CLOSE; tower (also in `B_GRT02`) HASEGAWA KK |
 | 2 | 3 | `B_GR041` | Ticket gates: 出口 / 入口 | Done, with the hanging boards: EXIT / IN / ENTRY / OUT |
@@ -51,9 +51,12 @@ Redrawn by `build_second_pass_signs.py` where marked done. Text was read from th
 | 2 | 2 | `YS_S0701` | Shop board: ビデオテープ。 (third stream, five 16x28 map blocks) | Done: VIDEO TAPES |
 | 2 | 2 | `YS_S0205` | Hospital pillar: 町中外科医院 | Done: HOSPITAL |
 | 2 | 2 | `YS_S0501`, `YS_S0502` | Apartment sign: 日暮荘 | Done in `YS_S0500`, which holds the art: HIGURESO (reading assumed) |
-| 3 | 3 | `B_GR053` | Magazine pile (花よ蝶よ, 女性, クールガイ, 少年, …) and the 係長 desk nameplate | Left |
-| 3 | 3 | `B_GR075` | Sound effect: ぎゅうっ | Left |
-| 3 | 3 | `B_GR150`, `B_GR320`, `B_GR321`, `B_GR340` | Small alley, wall and neon signs | `B_GR340` done: PAPAYA, SQUALL, SAKE, WAI, (UD)ON; ディ and 竜ち… left. Others left |
+| 3 | 3 | `B_GR053` | Magazine pile (花よ蝶よ, 女性, クールガイ, 少年, …) and the 係長 desk nameplate | Done on both layers: FLOWER & BUTTERFLY, WOMAN MAGAZINE, DIET, COOL GUY, BOYS, GAMES, LONDON COLLECTION, MIRAGE, ACCESSORIES, HEIRESS, …; nameplate CHIEF. The first letter of MIRAGE is cut off in the original, so that title is a guess |
+| 3 | 3 | `B_GR075` | Sound effect: ぎゅうっ | Done: CRUNCH |
+| 3 | 3 | `B_GR082` | Name plate on the apartment wall: 北風荘 | Done: KITA KAZE SO |
+| 3 | 3 | `B_GR090` | Name plate by the apartment door, two tile sets: 富山宗吉, 田辺潤吉 | Done: TOYAMA, TANABE |
+| 3 | 3 | `B_GR052` | Box behind the shopkeeper: おでん | Done: ODEN |
+| 3 | 3 | `B_GR150`, `B_GR320`, `B_GR321`, `B_GR340` | Small alley, wall and neon signs | Done: `B_GR340` PAPAYA, SQUALL, SAKE, WAI, (UD)ON, Dee, RYU-CHAN; `B_GR150` HOTEL, YUM!. `B_GR320` is already English (PUYO PUYO); no Japanese found in `B_GR321`. The smallest `B_GR150` shop signs are unreadable and left |
 | 3 | 1 | `TN_SC02`, `TN_SC04` | More neon: サウナ, 桜, わい…, …人度 | Left |
 | 3 | Prologue | `HAIKEI1` | Street signs: カラーフル, ワシントントン, ローズ…, … | Done: COLORFUL, WASHINGTONTON, ROSE. 郷… poster and the big vertical sign left |
 | 3 | 2 | `YS_S1301` | Tiny pole plates | Left |

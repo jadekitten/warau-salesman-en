@@ -19,6 +19,7 @@ import sys
 import textwrap
 from pathlib import Path
 
+from build_engine import SCROLL_MARK
 from iso_patcher import encode_mode1_sector
 
 ORIG_BIN = Path(r"H:\salesman\Warau Salesman (Japan) (Track 1).bin")
@@ -209,6 +210,20 @@ def patch_main_fd08(data: bytes, name: str) -> tuple[bytes, int]:
     return bytes(buf), count
 
 
+# Episode 3 modules that scroll Plane A far enough to show $DC00, where the subtitle letters normally sit,
+# with the plane size (reg $10) of the scenes that do
+SCROLLS_A = {**{f"B_PRG{n:02d}": 0x11 for n in (8, 10, 12, 13, 16, 26, 30, 32)}, "B_PRG09": 0x03}
+
+
+def mark_scroller(data: bytes, size: int) -> bytes:
+    """Mark the module's register table for that plane size: regs 8 and 9 do nothing in mode 5, and the game
+    keeps a shadow copy of them at $FFD08C, where the subtitle engine looks before it places its letters."""
+    old = bytes.fromhex("88008900" "8a008b008c818d2e8e008f0290") + bytes([size])
+    assert data.count(old) == 1
+    new = bytes((0x88, SCROLL_MARK >> 8, 0x89, SCROLL_MARK & 255)) + old[4:]
+    return data.replace(old, new)
+
+
 def patch_sub_5f78(data: bytes, name: str) -> tuple[bytes, int]:
     """Redirect Sub CPU $5F78 INT2 vector accesses -> $6014."""
     buf = bytearray(data)
@@ -350,12 +365,12 @@ def main():
             ("YS_S0524.CNS", "localized English Episode 2 copy-paper box"),
             ("YS_S0901.CNS", "localized English Episode 2 copy-paper box"),
             ("B_GR161",      "localized English Episode 3 Bar Ma no Su signboard"),
-            ("B_GR144",      "localized English Episode 3 Bar Ma no Su signboard (pan)"),
-            ("B_GR082",      "localized English Episode 3 Bar Ma no Su signboard (pan)"),
+            ("B_GR144",      "localized English Episode 3 Bar Ma no Su signboard (pan), map card and Kita Kaze So plate"),
+            ("B_GR082",      "localized English Episode 3 Bar Ma no Su signboard (pan), map card and Kita Kaze So plate"),
             ("B_GR010",      "localized English Episode 3 station sign"),
             ("B_GR100",      "localized English Episode 3 stock board + choice menus"),
             ("B_GR130",      "localized English Episode 3 stock board"),
-            ("B_GR150",      "localized English Episode 3 street signs (Tarot, Tele Club) + choice menus"),
+            ("B_GR150",      "localized English Episode 3 street signs (Tarot, Tele Club, Hotel, Yum!) + choice menus"),
             ("B_GR160",      "localized English Episode 3 street signs (Tarot, Tele Club) + choice menus"),
             ("B_GR077",      "localized English Episode 3 street signs (Tarot, Tele Club) + choice menus"),
             ("B_GR131",      "localized English Episode 3 street signs (Tarot, Tele Club) + choice menus"),
@@ -364,17 +379,18 @@ def main():
             ("BK_SC04.TSK",  "localized English Episode 3 street signs (Sweet Heart, Tarot)"),
             ("BK_SC05.TSK",  "localized English Episode 3 street signs (Sweet Heart, Tarot)"),
             ("BK_SC06.TSK",  "localized English Episode 3 street signs (Sweet Heart, Tarot)"),
-            ("B_GR011",      "localized English Episode 3 choice menus"),
+            ("B_GR011",      "localized English Episode 3 choice menus, magazine spreads and newspaper"),
             ("B_GR030",      "localized English Episode 3 choice menus"),
             ("B_GR051",      "localized English Episode 3 choice menus"),
-            ("B_GR052",      "localized English Episode 3 choice menus"),
-            ("B_GR053",      "localized English Episode 3 choice menus"),
+            ("B_GR052",      "localized English Episode 3 choice menus, oden box"),
+            ("B_GR053",      "localized English Episode 3 choice menus, magazine pile and desk plate"),
             ("B_GR070",      "localized English Episode 3 yakitori stall, cabaret, stock board + choice menus"),
             ("B_GR072",      "localized English Episode 3 choice menus"),
             ("B_GR074",      "localized English Episode 3 choice menus"),
-            ("B_GR075",      "localized English Episode 3 choice menus"),
+            ("B_GR075",      "localized English Episode 3 choice menus and CRUNCH sound effect"),
             ("B_GR076",      "localized English Episode 3 yakitori curtain + choice menus"),
             ("B_GR081",      "localized English Episode 3 choice menus"),
+            ("B_GR090",      "localized English Episode 3 apartment door name plates"),
             ("B_GR091",      "localized English Episode 3 choice menus"),
             ("B_GR102",      "localized English Episode 3 choice menus"),
             ("B_GR103",      "localized English Episode 3 choice menus"),
@@ -405,7 +421,7 @@ def main():
             ("B_PRG36",       "localized English Episode 3 fight menu layout"),
             ("B_PRG37",       "localized English Episode 3 fight menu layout"),
             ("B_PRG38",       "localized English Episode 3 fight menu layout"),
-            ("B_GRT02",       "localized English Episode 3 street sign (Tele Club) and Hasegawa tower"),
+            ("B_GRT02",       "localized English Episode 3 street sign (Tele Club), Hasegawa tower and magazine spread"),
             ("TN_SC031.TSK", "localized English Episode 1 choice menus"),
             ("TN_SC05.TSK", "localized English Episode 1 choice menus"),
             ("TN_SC06.TSK", "localized English Episode 1 choice menus"),
@@ -445,6 +461,8 @@ def main():
                 raw = (EXT_DIR / e["local_name"]).read_bytes()
             if b"\x00\xc0\x00\x04" in raw:
                 mod, mc = patch_main_fd08(raw, name)
+                if e["local_name"] in SCROLLS_A:
+                    mod = mark_scroller(mod, SCROLLS_A[e["local_name"]])
                 if name == "WSTITLE.TSK":
                     # Disable the +48px Plane B HScroll shift (y=72..135) used for the old Japanese 笑+ウ logo
                     mbuf = bytearray(mod)

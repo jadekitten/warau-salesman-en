@@ -5,10 +5,8 @@ localization and the original Japanese graphics that remain in the game.
 
 ## Still Japanese
 
-1. **Full-screen art:** the `B_GR011` magazine spreads and the `B_GR081` map card.
-2. **Small art:** magazine pile and desk nameplate (`B_GR053`), sound effect (`B_GR075`), a few tiny
-   neon and alley signs.
-3. **Karaoke lyrics:** the five Episode 3 songs (15 `KARA` clips) are captioned `*Karaoke singing*`
+1. **Small art:** a few tiny alley and shop signs that cannot be read.
+2. **Karaoke lyrics:** the five Episode 3 songs (15 `KARA` clips) are captioned `*Karaoke singing*`
    at the start of each song. The lyrics are deliberately left out: at least one song appears to be a
    real commercial hit, and the singing could not be transcribed reliably.
 

@@ -1,5 +1,5 @@
 """
-Crisp, high-legibility 8x8 1bpp ASCII subtitle font (0x20..0x7E, 95 chars = 760 bytes).
+Crisp, high-legibility 8x8 1bpp ASCII subtitle font (0x20..0x7E; the engine stores only SUB_CHARS).
 Each glyph uses columns 0..5 (or 0..6 for wide chars like M/W) and rows 0..6, leaving
 at least 1px right margin and 1px bottom margin for clean readability on Mega Drive TV/LCD.
 """
@@ -103,15 +103,32 @@ FONT_DATA = {
     '~': [0x00,0x32,0x4C,0x00,0x00,0x00,0x00,0x00],
 }
 
+# The characters stored in the engine's font. Subtitle packets hold code $21 + position in this string
+# (space and newline stay as they are), so the engine needs no table and the unused ones take no memory.
+# The ones that use the bottom row (and not the top one) come last: get_font_bytes().
+LOW_CHARS = "gpqy,"
+SUB_CHARS = ("ABCDEFGHIJKLMNOPQRSTUVWXYabcdefhijklmnorstuvwxz01234578"
+             "!\"'()*-./:?~" + LOW_CHARS)
+
+
+def encode_text(text: str) -> bytes:
+    bad = sorted({c for c in text if c not in SUB_CHARS and c not in " \n"})
+    if bad:
+        raise ValueError(f"characters missing from font8x8.SUB_CHARS: {bad} in {text!r}")
+    return bytes(ord(c) if c in " \n" else 0x21 + SUB_CHARS.index(c) for c in text)
+
+
 def get_font_bytes() -> bytes:
+    """7 bytes a character: rows 0-6 (row 7 is blank), but rows 1-7 for LOW_CHARS (row 0 is blank)."""
     out = bytearray()
-    for code in range(0x20, 0x7F):
-        rows = FONT_DATA[chr(code)]
-        assert len(rows) == 8
-        out.extend(rows)
-    assert len(out) == 95 * 8
+    for ch in SUB_CHARS:
+        rows = FONT_DATA[ch]
+        blank = 0 if ch in LOW_CHARS else 7
+        assert len(rows) == 8 and rows[blank] == 0, ch
+        out.extend(rows[1:] if ch in LOW_CHARS else rows[:7])
     return bytes(out)
+
 
 if __name__ == "__main__":
     fb = get_font_bytes()
-    print(f"Font bytes: {len(fb)} (95 chars x 8 bytes)")
+    print(f"Font bytes: {len(fb)} ({len(SUB_CHARS)} chars x 7 bytes)")

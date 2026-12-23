@@ -19,7 +19,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-from build_engine import SCROLL_MARK
+from font8x8 import encode_text
 from iso_patcher import encode_mode1_sector
 
 ORIG_BIN = Path(r"H:\salesman\Warau Salesman (Japan) (Track 1).bin")
@@ -28,6 +28,11 @@ OUT_CUE  = Path(r"H:\salesman\Warau Salesman (English Sub).cue")
 MANIFEST = json.loads(Path(r"H:\salesman\work\manifest.json").read_text(encoding="utf-8"))
 EXT_DIR  = Path(r"H:\salesman\work\extracted")
 ENG_DIR  = Path(r"H:\salesman\work\engine")
+# Scenes and lines whose letters must not go to the usual place in VRAM, because the picture uses it. Found by
+# running every scene; see "Select collision-free VRAM slot" in build_engine.py. Slots are first tiles, multiples of 32.
+#   "modules": {Episode 3 program: {plane size register, or "all": slot}},  "clips": {voice file, without its ending: slot}
+_SLOTS = json.loads(Path(r"H:\salesman\work\tile_slots.json").read_text(encoding="utf-8"))
+MODULE_SLOTS, CLIP_SLOTS = _SLOTS["modules"], _SLOTS["clips"]
 
 SUBSUB_LBA  = 149750
 SUBMAIN_LBA = 149751
@@ -79,15 +84,31 @@ def wrap_cue_text(text: str, max_cols: int = 38) -> str:
     return l1 + "\n" + l2
 
 
-def build_sub_packet(entry: dict) -> bytes | None:
+def encode_cue(text: str, slot: int | None) -> bytes:
+    """Text for the engine. If slot is given, an extra byte (shown as a space) places the letters there."""
+    lines = [encode_text(l) for l in text.split("\n")]
+    if slot is not None:
+        k = next((i for i, l in enumerate(lines) if len(l) % 2), len(lines) - 1)    # an odd line keeps its place
+        lines[k] += bytes([slot_byte(slot)])
+    return b"\n".join(lines) + b"\x00"
+
+
+def slot_byte(tile: int) -> int:
+    if tile % 32 or not 0 <= tile < 2048:
+        raise ValueError(f"bad tile slot {tile}")
+    return 0x80 + tile // 32
+
+
+def build_sub_packet(entry: dict, name: str = "") -> bytes | None:
     """
     Encodes a 256-byte 'SUB!WS93' packet:
       [0..7]   = b"SUB!WS93"
       [8]      = num_cues (1..4)
       [9]      = total_ticks (uint8, units of 4 frames = 1/15s, max 255 = 17.0s)
       [10..21] = 4 * (start_tick, end_tick, text_off)
-      [22..255]= null-terminated ASCII strings (234 bytes)
+      [22..255]= null-terminated strings, characters coded by font8x8.encode_text (234 bytes)
     """
+    slot = CLIP_SLOTS.get(name.split(".")[0])
     cues_in = entry.get("cues", [])
     dur = float(entry.get("duration", 3.0))
     # Filter & wrap non-empty cues
@@ -109,13 +130,13 @@ def build_sub_packet(entry: dict) -> bytes | None:
     actual_cues = 0
 
     for idx, (st, en, wtxt) in enumerate(cleaned):
-        b = wtxt.encode("ascii") + b"\x00"
+        b = encode_cue(wtxt, slot)
         if str_pos + len(b) > 256:
             # Truncate to fit remaining room
             avail = 256 - str_pos - 1
             if avail < 8:
                 break
-            b = wtxt[:avail].encode("ascii") + b"\x00"
+            b = encode_text(wtxt[:avail]) + b"\x00"
         st_tick = max(0, min(253, int(round(st * 15.0))))
         en_tick = max(st_tick + 6, min(255, int(round(en * 15.0)) + 2))
         if en_tick > total_ticks:
@@ -210,18 +231,16 @@ def patch_main_fd08(data: bytes, name: str) -> tuple[bytes, int]:
     return bytes(buf), count
 
 
-# Episode 3 modules that scroll Plane A far enough to show $DC00, where the subtitle letters normally sit,
-# with the plane size (reg $10) of the scenes that do
-SCROLLS_A = {**{f"B_PRG{n:02d}": 0x11 for n in (8, 10, 12, 13, 16, 26, 30, 32)}, "B_PRG09": 0x03}
-
-
-def mark_scroller(data: bytes, size: int) -> bytes:
-    """Mark the module's register table for that plane size: regs 8 and 9 do nothing in mode 5, and the game
-    keeps a shadow copy of them at $FFD08C, where the subtitle engine looks before it places its letters."""
-    old = bytes.fromhex("88008900" "8a008b008c818d2e8e008f0290") + bytes([size])
-    assert data.count(old) == 1
-    new = bytes((0x88, SCROLL_MARK >> 8, 0x89, SCROLL_MARK & 255)) + old[4:]
-    return data.replace(old, new)
+def mark_slots(data: bytes, slots: dict) -> bytes:
+    """Write the letters' place into the module's register tables: reg 8 does nothing in mode 5, and the game
+    keeps a shadow copy of it at $FFD08C, where the subtitle engine looks before it places its letters."""
+    head, tail = bytes.fromhex("88008900"), bytes.fromhex("8a008b008c818d2e8e008f0290")
+    for size, tile in slots.items():
+        new = bytes((0x88, slot_byte(tile))) + head[2:] + tail
+        key = b"" if size == "all" else bytes([int(size, 16)])
+        assert data.count(head + tail + key) >= 1, size
+        data = data.replace(head + tail + key, new + key)
+    return data
 
 
 def patch_sub_5f78(data: bytes, name: str) -> tuple[bytes, int]:
@@ -461,8 +480,8 @@ def main():
                 raw = (EXT_DIR / e["local_name"]).read_bytes()
             if b"\x00\xc0\x00\x04" in raw:
                 mod, mc = patch_main_fd08(raw, name)
-                if e["local_name"] in SCROLLS_A:
-                    mod = mark_scroller(mod, SCROLLS_A[e["local_name"]])
+                if e["local_name"] in MODULE_SLOTS:
+                    mod = mark_slots(mod, MODULE_SLOTS[e["local_name"]])
                 if name == "WSTITLE.TSK":
                     # Disable the +48px Plane B HScroll shift (y=72..135) used for the old Japanese 笑+ウ logo
                     mbuf = bytearray(mod)
@@ -480,6 +499,9 @@ def main():
         # 5. Embed 'SUB!WS93' 256-byte subtitle packets into sector 0 of each translated voice file!
         # Exclude non-dialogue system SFX banks loaded by SUB_SYS.BIN (e.g. YUKI0100.PCM)
         sfx_exclude = {"YUKI0100.PCM"}
+        stale = set(CLIP_SLOTS) - {name.split(".")[0] for name in translations}
+        if stale:
+            raise SystemExit(f"tile_slots.json names clips that do not exist: {stale}")
         embedded = 0
         skipped_empty = 0
         for name, entry in translations.items():
@@ -487,7 +509,7 @@ def main():
                 if name in sfx_exclude:
                     skipped_empty += 1
                 continue
-            pkt = build_sub_packet(entry)
+            pkt = build_sub_packet(entry, name)
             if pkt is None:
                 skipped_empty += 1
                 continue

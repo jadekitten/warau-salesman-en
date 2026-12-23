@@ -6668,7 +6668,8 @@ WARAU SALESMAN (SEGA MEGA-CD, 1993) - ENGLISH SUBTITLE SCRIPT
    0.30s -  3.20s : Stop leaning on me!
 
 [TANO0480.PCM] (8.06s)
-   0.30s -  7.40s : Urgh... Every single one of them...
+   0.30s -  2.40s : Urgh...
+   2.40s -  7.40s : Every single one of them...
 
 [TANO0481.PCM] (3.25s)
    0.40s -  3.00s : ...keeps leaning on me!

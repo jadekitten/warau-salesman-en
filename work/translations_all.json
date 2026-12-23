@@ -23163,8 +23163,13 @@
     "cues": [
       [
         0.3,
+        2.4,
+        "Urgh..."
+      ],
+      [
+        2.4,
         7.4,
-        "Urgh... Every single one of them..."
+        "Every single one of them..."
       ]
     ]
   },

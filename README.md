@@ -59,7 +59,9 @@ See [`docs/REMAINING_LOCALIZATION.md`](docs/REMAINING_LOCALIZATION.md) for the s
   - Hooks `SP.bin` usercall `d0=5` (`$6258`, Main CPU module launch) to cancel skipped-cutscene subtitles cleanly on module transitions.
 - **Main CPU (`SUBMAIN.BIN` → resident `$FFF340..$FFFC1F`)**:
   - Redirects VBlank vector installs (`$FFFD08 → $FFF400`) across all 51 Main CPU modules.
-  - Deduplicates unique ASCII characters per cue (max 25 unique characters across the entire disc → ≤ 32 tiles = 1,024 bytes) and renders into off-screen VRAM: `$DC00..$DFFF` tiles + `$FD00..$FDFF` Window rows in most gameplay modules; `$F400..$F7FF` tiles in `PROLOGUE.BIN`; `$FC00..$FFFF` (around the Window rows) in the nine Episode 3 modules with scenes that scroll Plane A far enough to show `$DC00` (marked by `build_patched_disc.py`).
+  - Deduplicates unique characters per cue (max 25 across the entire disc → 26 tiles) and renders them into VRAM the picture doesn't use: `$DC00..$DFFF` in most gameplay modules, `$F400..$F7FF` in `PROLOGUE.BIN` (prologue and Episode 2). Scenes that show those tiles themselves use another place, listed in `work/tile_slots.json`: per Episode 3 program (written into VDP register 8 of its register tables, which does nothing) or per voice clip (an extra byte in the text).
+  - Shows them in the Window at rows 26–27 (`$FD00..$FDCF`), and puts back what was in those rows when the line ends, because some pictures and choice menus use that VRAM too.
+  - Keeps the game's sprites off the subtitle lines, so figures in front of the scene don't cover the text: while a subtitle is up, two invisible sprites (table slots 78 and 79, which the game never uses) mask every other sprite on those lines. The code runs right after the game's own VBlank handler, which sends the sprite table.
   - Uses a precomputed 16-word 4-bit-to-16-bit nibble lookup table (~672 cycles/tile, ≤ 13 scanlines per VBlank) so cycle-accurate emulators (**Genesis Plus GX / RetroArch**) and real Mega-CD hardware never overflow VBlank.
   - Dynamically scans live CRAM for the highest-contrast foreground/background color pair per scene.
 - **Bit-Exact MODE1/2352 Disc Patcher (`iso_patcher.py`, `build_patched_disc.py`)**:
@@ -90,8 +92,8 @@ A pre-built **xdelta3** binary patch (~3 MB) is included in [`patch/`](patch/):
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `15FD69A3F76AA6C9809A123D1A21EF18B6011A0808F93CD734C717E9D6A52E70` | `40B2BAB0D8A0ADC31DFC29BA575927CD` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 3,137,567 B | `0EF73B7B580B57AB9940B90FD85611DCD17A150315C40ABBC46218464F2803A0` | `4A6AD3FF38C39157A047030702CFE5D2` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `85C6DB60E2525F60385374778BB35ADCDE8776167488839C55A2AD50AEC60DEE` | `E002BF06717FE5A749F71B41895C7313` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 3,138,828 B | `A94CE1B94D95CB94771D771E22F3972CB2ACF3AC40AC345278579F23AEB019AF` | `0F6B0EBB49C2174DE3BD1108EB3CB464` |
 
 ---
 

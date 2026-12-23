@@ -1,9 +1,10 @@
 # Background art with Japanese text — inventory
 
-Found by rendering every scene-graphics file (`work/scripts/render_all_backgrounds.py`,
-contact sheets via `work/scripts/bg_sheets.py`). Some files use layouts the renderer
-does not decode yet (many `B_GR*`, several `HAIKEI*`/`KOIKE*`/`YS_S*`), so this list
-may grow once those are decoded or checked in MAME.
+The first pass rendered every scene-graphics file on its own
+(`work/scripts/render_all_backgrounds.py`) and missed many layouts. A second pass
+(2026-12-22) rebuilds scenes from the scripts that draw them
+(`work/scripts/render_scenes_by_script.py`: `SEQ_*` and `B_PRG*`, about 40 s) and turned
+up the items under "Found in the second pass". Most of those are still Japanese.
 
 Priority: 1 = full-screen story text the player reads; 2 = large, prominent signs;
 3 = small or partly hidden text.
@@ -17,6 +18,7 @@ Builders: `build_ep2_papers2.py`, `build_ep3_magazine.py`, `build_bar_signs.py`,
 | 1 | 2 | `YS_S0502.CNS` (SEQ_YS20) | Newspaper: タッグマッチの… / 若いイラストレーター… | Done: TAG-TEAM ASSAILANTS!! |
 | 1 | 2 | `YS_S1102.CNS` (SEQ_YS50) | Newspaper: ビックリにストライク!! / 大手柄の少年名投手 | Done: STRIKE OUT ON THIEF!! |
 | 1 | 3 | `B_GR021` | Magazine: 水田町古狸暗躍 首相退陣 決意か 渡辺対竹下 | Done: PM TO QUIT |
+| 1 | 1, 2, 3 | `TN_OPT0`, `TN_OPT1`, `TN_OPT2` | In-game options / save screen, and its BAR 魔の巣 sign | Done (`build_options.py`), including the hidden test menu |
 | 2 | Prologue | `HAIKEI3.CNS` | Bar sign: BAR 魔の巣 | Done: MA NO SU |
 | 2 | 3 | `B_GR082`, `B_GR144`, `B_GR161` | Bar sign: BAR 魔の巣 (hanging + wall sign) | Done: MA NO SU (B_GR082 columns rotated 16) |
 | 2 | 3 | `B_GR100`, `B_GR130` | Stock board: 東証ダウ 終値 | Done: TSE DOW / CLOSE |
@@ -25,11 +27,46 @@ Builders: `build_ep2_papers2.py`, `build_ep3_magazine.py`, `build_bar_signs.py`,
 | 2 | 2 | `YS_S1101.CNS` | Hospital sign: 町中外科 | Done: HO SP IT AL |
 | 2 | 1 | `TN_SC02.TSK` | Night-street neon: カラオケ, パレス, みちのく | Done: PALACE, MICHINOKU. カラ (behind the GO disc) and the cut-off リー plate left |
 | 2 | 1 | `TN_SC14.TSK` | Office wall poster (vertical slogan) 無駄なコピーは厳禁 | Done: NO WASTEFUL COPYING |
-| 3 | 3 | `BA_S2120.CNS`, `BA_S2132.CNS` | Vertical shop signs on storefront (ほてる H) | Left: map layout not decoded cleanly (right pillar renders scrambled) |
-| 3 | 3 | `B_GR020` | Vertical building sign | Left: a shop name, cut off by the screen edge and not legible |
 | 3 | 3 | `B_GR143` | Door plaque | Left: 4–5 px kanji, not legible enough to translate |
-| 3 | 2 | `YS_S0205.CNS` | Vertical signs (pillar, 町…科病院) | Left: map layout not decoded cleanly |
 | 3 | 2 | `YS_S0524.CNS`, `YS_S0901.CNS` | Box label: コピー用紙 | Done: B5 / PAPER |
+
+## Found in the second pass
+
+All still Japanese (the options screens, also found in this pass, are done; see above). Text was read from the renders; "…" marks parts not read with confidence.
+
+| Pri | Episode | File(s) | Text |
+| :-: | :-- | :-- | :-- |
+| 1 | 3 | `B_GR041` | Moguro's business card, full screen: 喪黒福造 もぐろふくぞう, ココロのスキマ♡お埋めします |
+| 1 | 2 | `YS_S0526` | The same card, stored as two 40x14 halves |
+| 1 | 3 | `B_GR011` | Two magazine spreads: 宴会 / ドンチャン騒ぎ ココ!! / 絶好の穴場30選 / 幹事さん必見の見せどころ, and 夜のプレイスポット / お好みしだい / 金髪ギャルも. Also the cover 世紀のトレード |
+| 1 | 3 | `B_GR081` | Hand-drawn map card: スーパー, 公園, ココ, … |
+| 2 | 3 | `B_GR050` | Bar sign: BAR 魔の巣 |
+| 2 | 3 | `B_GR020`, `BK_OPEN` | Stock board: 東証ダウ 終値 (as already done in `B_GR100`/`B_GR130`). `B_GR020` also has a tower sign |
+| 2 | 3 | `B_GR041` | Ticket gates: 出口 / 入口 |
+| 2 | 3 | `B_GR070`, `B_GR076` | Yakitori stall: 焼とり, とり, menu slips モツ / レバ / ハツ / タン, shop curtain |
+| 2 | 3 | `BA_S2120`, `BA_S2132`, `B_GR290`, `B_GR340` | Hotel pillars: ほてる H |
+| 2 | 3 | `B_GR080`, `B_GRB00`, `B_GRT02` | Street signs: 占い館, テレクラ |
+| 2 | 3 | `B_GR120` | Hotel sign: ホテル …, small posters |
+| 2 | 2 | `YS_S0205` | Hospital pillar: 町中外科医院 |
+| 2 | 2 | `YS_S0501`, `YS_S0502` | Apartment sign: 日暮荘 |
+| 3 | 3 | `B_GR053` | Magazine pile (花よ蝶よ, 女性, クールガイ, 少年, …) and the 係長 desk nameplate |
+| 3 | 3 | `B_GR075` | Sound effect: ぎゅうっ |
+| 3 | 3 | `B_GR150`, `B_GR320`, `B_GR321`, `B_GR340` | Small alley, wall and neon signs |
+| 3 | 1 | `TN_SC02`, `TN_SC04` | More neon: サウナ, 桜, わい…, …人度 |
+| 3 | Prologue | `HAIKEI1` | Street signs: カラーフル, ワシントントン, ローズ…, … |
+| 3 | 2 | `YS_S1301` | Tiny pole plates |
+
+## Not settled by either pass
+
+- Some maps still render scrambled, because a subroutine loads their tiles and the renderer
+  does not follow it. Text there cannot be ruled out: parts of `B_GR140`/`B_GR142`,
+  `B_GR150` (64x28), `B_GR160`-`B_GR162`, `B_GR076`, `B_GR077`, `B_GR081`/`B_GR082`,
+  `B_GR110`-`B_GR112`, `B_GR350`/`B_GR351` and several `SEQ_*` pieces.
+- Used by the game but never rendered cleanly: `B_GRB02`, `B_GRB03`, `B_GRB05`, `B_GR073`,
+  `HAIKEI34`, `HAIKEI40`, `HAIKEI41`, `YS_END00`, `YS_END08`, `YS_S0500`, `YS_S0701`,
+  `YS_S0702`, `YS_3DST0`, `3D_DEMO0/1/4`, `TN_OPEN`, `TN_TITLE`, `WSTTL0`, `WARASE0/1`.
+- Most `TN_SC*` and `BK_SC*` art was only sampled, by matching tile edges
+  (`work/scripts/render_maps_by_edges.py`, noisy). Checking these in an emulator is the reliable way.
 
 Already English in the original art (no change needed): `TN_SC00` (DEIT EAL awning),
 `BK_SC020` (Half Moon), `B_GR150`/`B_GR160` (RED MOON), `B_GR010` (Kiyask).

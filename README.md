@@ -32,6 +32,8 @@ English localization and custom 68000 dual-CPU subtitle engine for the 1993 Sega
 - **Save / Load / Copy / Swap Data UI & Moguro Commercial** (`DCOPY0.TSK`, `DLOAD0.TSK`, `DCOPY.TSK`, `DLOAD.TSK`) — Metallic headers (`INTERNAL RAM` / `RAM CARTRIDGE`), all 9 save slots, slot stamps, `YES`/`NO` popup, all prompt/confirm/status/error dialogs, and Moguro's 6-page Backup RAM Cartridge commercial speech bubbles.
 - **All 3 Episode Title Cards & Character Intro Cards** (`TN_OPEN0.TSK`, `YS_OP_02.CNS`, `B_GR000.`) — Redrawn glowing English title cards (`RELIABLE FACE`, `COSTLY COURAGE`, `MAN IN DISGUISE`) and character bio overlays (`Yusuke Tanomo (41) / Department Chief`, `Isamu Kumai (24) / Illustrator`, `Kin'ichi Isobe (36) / Salaryman`).
 - **Episode 2 Story Choices & All 4 Newspapers** (`YS_FONT0.DAT`, `YS_FONT1.DAT`, `FONT.DAT`, `KIJI_1.CNS`, `YS_KIJI4.CNS`, `YS_KIJI7.CNS`, `YS_KIJI8.CNS`) — All 16 interactive story choices and every newspaper article & hero-clipping collage headline.
+- **In-Game Options Screen** (`TN_OPT0.TSK`, `TN_OPT1.TSK`, `TN_OPT2.TSK`) — The load / save / cursor-speed screen opened with Start in all three episodes: every plaque, prompt and error message, plus the *Ma no Su* bar sign behind them.
+- **Hidden Test Menu** — The developers left a button code in the game. On the main menu, press **Left, Left, Left, B, Left, Left, Left, B, B, Up, Down**; until you turn the console off, the Start-button options screen has an extra **Test** entry with a CRT test, an input test and a scene select. Its text is in English too.
 - **Episode 1 Story Choices** (choice-menu text blocks in 10 `TN_SC*.TSK` scene files) — All 10 in-scene choice menus (34 options) re-rendered in English inside the original menu sprites.
 - **Episode 3 Story Choices** (choice-menu glyph blocks in 26 `B_GR*` scene files) — All 42 in-scene choice menus (98 options) re-rendered in English inside the original menu sprites.
 - **All 3 Ending Staff Rolls** (`TN_STAFF.TSK` + `WARASE2.TSK`, `YS_MOJI.CNS` + `SEQ_YSOP.SEQ`, `B_GRT01.` + `B_PRG39.`) — Every role and name re-typeset in English (yellow headers, white names, full voice cast), with the original timing, scrolling and artwork; both Episode 3 roll variants included.
@@ -86,8 +88,8 @@ A pre-built **xdelta3** binary patch (~2.7 MB) is included in [`patch/`](patch/)
 | File | Size | SHA-256 | MD5 |
 | :--- | :---: | :--- | :--- |
 | `Warau Salesman (Japan) (Track 1).bin` *(source)* | 353,251,584 B | `15A701219C1096B21BF6934414A55AF2F8ADDC17F354D360631722779553450E` | `A849844819BDA782314CADE7469408E8` |
-| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `7FD682821CD1635A2B4BDA7E0DEF60863D9D75B8F47D65E20C5DDA3B14A5AB9D` | `056E9F85B1997C091852E6328D5A6273` |
-| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 2,684,537 B | `D2587A94D2940857A2C6726E386706C975133268255C5B984AD65D8D9AC69810` | `2BB494062016040F9450417BBB1D0014` |
+| `Warau Salesman (English Sub) (Track 1).bin` *(output)* | 353,251,584 B | `54841EAB0DB9A98AF83FA33FFBC7534F302003E26C7E4F1CDF31CB037CCC42AD` | `4DA4A7DF6D5E64A837F24FFFC9A075D6` |
+| `Warau Salesman (English Sub) (Track 1).xdelta` *(patch)* | 2,746,657 B | `6061ECCC0E6C7D2FF511103E15D8F31BAE1CF43A4ADC8E602274562916C25891` | `4BF455D704ADFA32DE42F58EBDA6CCE1` |
 
 ---
 

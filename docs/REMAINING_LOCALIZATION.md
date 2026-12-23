@@ -3,6 +3,16 @@
 This note records the verified boundary between the completed dialogue/UI
 localization and the original Japanese graphics that remain in the game.
 
+## Still Japanese
+
+1. **Full-screen art:** Moguro's business card in Episodes 2 and 3, the `B_GR011` magazine
+   spreads, and the `B_GR081` map card.
+2. **Signs:** about a dozen prominent ones, mostly Episode 3, then the small ones.
+3. **`KARA` song clips:** 15 fragments with no subtitles.
+
+`docs/BACKGROUND_ART_INVENTORY.md` has the file-by-file list, including art that could not
+be rendered well enough to rule text out.
+
 ## Completed and verified
 
 - `work/translations_all.json` contains all 2,794 catalogued audio entries.
@@ -33,10 +43,30 @@ How each roll was made to fit:
 
 To test a roll, use `work/scripts/make_credit_test_disc.py` with `work/scripts/mame_credits_ep2.lua`. VRAM can be dumped through `vdp_shadow.lua`.
 
+## In-game options screen (done)
+
+Start during an episode opens a load / save / cursor-speed screen, one file per episode
+(`TN_OPT0`/`1`/`2`). `work/scripts/build_options.py` redraws it and documents the layout.
+Checked in MAME with `work/scripts/run_options.sh` + `mame_options.lua` (saving in all three
+episodes; loading, an empty slot and cursor speed in Episode 1). The game needs formatted backup
+RAM to save; `make_bram.py` makes an image for test runs. Not triggered in a test: the damaged-data,
+unable-to-save and write-failure messages, the RAM-cartridge choice, and the four dialect speed sets.
+
+Hidden test menu: on the main menu, Left Left Left B Left Left Left B B Up Down. This is the original
+developers' code, not something the patch adds. `SEQ_MENU.SEQ` checks it at 0x3076 (table at 0x3062)
+and sets `$FFC008`; the options code (`OPTION_B`/`OPTION_Y`, `WARASE0`/`1`) then shows its five-item menu
+with Test: CRT test, input test, scene select. Checked in MAME in all three episodes.
+
+## Choice menus (done)
+
+The in-scene choice menus of all three episodes are in English. A scan of the Episode 1
+`TN_SC*` files for other blocks of two-colour text tiles found only the 10 known menus.
+
 ## Background artwork
 
-Signs, posters and story pages drawn into the backgrounds have been redrawn in
-English; `docs/BACKGROUND_ART_INVENTORY.md` lists every item with its status.
+The signs, posters and story pages found in the first pass have been redrawn in
+English. A second pass found more, still Japanese; `docs/BACKGROUND_ART_INVENTORY.md`
+lists both.
 The builders edit one screen at a time through `work/scripts/scene_edit.py`:
 
 - Only the file's first compressed stream is decoded; it is re-encoded to exactly
@@ -49,10 +79,8 @@ The builders edit one screen at a time through `work/scripts/scene_edit.py`:
   Episode 3 street panorama by 0/1/30 columns, `TN_SC02` wraps at 40 columns, and
   `BK_SC05` holds two camera positions side by side.
 
-Still Japanese (priority 3): the `BA_S2120`/`BA_S2132` and `YS_S0205` pillar signs
-(map layouts not decoded cleanly), the `B_GR143` door plaque and `B_GR020`
-building sign (not legible), a tiny awning label, and the カラ part of the
-Episode 1 karaoke sign hidden behind its "GO" disc.
+Left from the first pass (priority 3): the `B_GR143` door plaque (not legible), a tiny
+awning label, and the カラ part of the Episode 1 karaoke sign hidden behind its "GO" disc.
 
 ## Reference capture
 
